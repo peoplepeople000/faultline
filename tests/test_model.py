@@ -1,0 +1,37 @@
+import io
+import json
+from urllib.error import HTTPError
+import pytest
+from faultline.model import ChatClient, ModelError
+
+
+def test_chat_request_has_no_tools_or_private_credentials(monkeypatch):
+    class Opener:
+        def open(self, request, timeout):
+            body = json.loads(request.data)
+            assert body['model'] == 'test-model'
+            assert body['max_completion_tokens'] == 123
+            assert 'tools' not in body and 'temperature' not in body
+            assert 'test-key' not in request.data.decode()
+            return io.StringIO('{"id":"offline-test"}')
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
+    client = ChatClient(model='test-model', api_key='test-key')
+    assert client.complete([], max_output_tokens=123)['id'] == 'offline-test'
+
+
+def test_http_failure_does_not_expose_response_or_retry(monkeypatch):
+    class Opener:
+        calls = 0
+        def open(self, *args, **kwargs):
+            self.calls += 1
+            raise HTTPError('https://secret.example', 429, 'secret', {}, None)
+    opener = Opener()
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: opener)
+    with pytest.raises(ModelError, match='429') as exc:
+        ChatClient(model='m', api_key='key').complete([], max_output_tokens=10)
+    assert 'secret' not in str(exc.value) and opener.calls == 1
+
+
+def test_nonlocal_plain_http_is_rejected():
+    with pytest.raises(ValueError):
+        ChatClient(model='m', api_key='key', base_url='http://example.com/v1')

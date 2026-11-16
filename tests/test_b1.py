@@ -3,6 +3,7 @@ import pytest
 from faultline.b1 import build_summary, evidence_ids, serialize
 from faultline.perturb import perturb
 from faultline.telemetry import TelemetryView
+from faultline.b1 import infer_b1, parse_diagnosis
 
 
 def test_summary_is_deterministic_bounded_and_model_safe(case):
@@ -43,3 +44,49 @@ def test_long_unicode_logs_are_explicitly_truncated(case):
 def test_invalid_or_insufficient_budget(case, kwargs):
     with pytest.raises(ValueError):
         build_summary(TelemetryView(case), **kwargs)
+
+
+def valid_output(packet):
+    return {'top_service': 'checkoutservice', 'abstain': False,
+            'evidence_ids': [sorted(evidence_ids(packet))[0]], 'explanation': 'Observed anomaly.',
+            'unreliable_evidence': False}
+
+
+@pytest.mark.parametrize('change', [{'top_service': 'invented'}, {'evidence_ids': ['invented']},
+                                   {'abstain': 'false'}, {'evidence_ids': []}, {'explanation': ''}])
+def test_reject_invalid_diagnoses(case, change):
+    packet = build_summary(TelemetryView(case))
+    data = {**valid_output(packet), **change}
+    with pytest.raises((ValueError, TypeError)):
+        parse_diagnosis(json.dumps(data), packet)
+
+
+def test_single_call_and_retained_usage_on_bad_json(case):
+    packet = build_summary(TelemetryView(case))
+
+    class Fake:
+        calls = 0
+        def complete(self, messages, *, max_output_tokens):
+            self.calls += 1
+            assert len(messages) == 2 and max_output_tokens == 100
+            return {'usage': {'prompt_tokens': 123, 'completion_tokens': 20},
+                    'choices': [{'finish_reason': 'stop', 'message': {'content': 'not json'}}]}
+
+    fake = Fake()
+    result = infer_b1(packet, fake, max_output_tokens=100)
+    assert fake.calls == 1 and result['status'] == 'error'
+    assert result['raw_response'] and result['diagnosis'] is None
+    assert result['usage']['input_tokens'] == 123
+    assert result['usage']['estimated_cost_usd'] is None
+
+
+def test_valid_and_abstaining_outputs(case):
+    packet = build_summary(TelemetryView(case))
+    data = {**valid_output(packet), 'abstain': True, 'evidence_ids': []}
+    assert parse_diagnosis(json.dumps(data), packet).top_service == 'checkoutservice'
+
+    class Fake:
+        def complete(self, *args, **kwargs):
+            return {'usage': {'prompt_tokens': 123, 'completion_tokens': 20},
+                    'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(data)}}]}
+    assert infer_b1(packet, Fake())['status'] == 'ok'

@@ -1,0 +1,45 @@
+"""Small replaceable Chat Completions client; standard library only, no retries."""
+import json
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+
+class ModelError(RuntimeError):
+    pass
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+class ChatClient:
+    def __init__(self, *, model, api_key, base_url='https://api.openai.com/v1',
+                 temperature=None, timeout=120):
+        url = urlsplit(base_url)
+        if url.scheme != 'https' and not (url.scheme == 'http' and url.hostname in ('localhost', '127.0.0.1', '::1')):
+            raise ValueError('Use HTTPS or an explicit localhost HTTP endpoint')
+        if url.username or url.password or url.query or url.fragment or not url.hostname:
+            raise ValueError('Invalid API base URL')
+        if not model or not api_key or timeout <= 0:
+            raise ValueError('Model, API key and positive timeout are required')
+        self.model, self.api_key = model, api_key
+        self.base_url, self.temperature, self.timeout = base_url.rstrip('/'), temperature, timeout
+
+    def complete(self, messages, *, max_output_tokens):
+        payload = {'model': self.model, 'messages': messages,
+                   'max_completion_tokens': max_output_tokens,
+                   'response_format': {'type': 'json_object'}}
+        if self.temperature is not None:
+            payload['temperature'] = self.temperature
+        req = Request(self.base_url + '/chat/completions',
+                      data=json.dumps(payload, allow_nan=False).encode(),
+                      headers={'Authorization': 'Bearer ' + self.api_key, 'Content-Type': 'application/json'})
+        try:
+            with build_opener(NoRedirect()).open(req, timeout=self.timeout) as response:
+                return json.load(response)
+        except HTTPError as exc:
+            raise ModelError(f'API HTTP status {exc.code}; no automatic retry') from None
+        except (URLError, TimeoutError, OSError, ValueError):
+            raise ModelError('API transport or JSON response failure; no automatic retry') from None
