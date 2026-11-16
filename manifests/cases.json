@@ -1,0 +1,909 @@
+{
+  "cases": [
+    {
+      "fault": "cpu",
+      "group_id": "checkoutservice|cpu",
+      "incident_id": "i_55ad95685f109d10",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_cpu_1",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "checkoutservice|cpu",
+      "incident_id": "i_b683db05acbd023a",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_cpu_2",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "checkoutservice|cpu",
+      "incident_id": "i_31c9723824974aa4",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_cpu_3",
+      "split": "development"
+    },
+    {
+      "fault": "delay",
+      "group_id": "checkoutservice|delay",
+      "incident_id": "i_66e7c04c6f52d597",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_delay_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "checkoutservice|delay",
+      "incident_id": "i_38371654ae26a4c8",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_delay_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "checkoutservice|delay",
+      "incident_id": "i_14cbbcae11a86cea",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_delay_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "checkoutservice|disk",
+      "incident_id": "i_d8e193694eb7bd37",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_disk_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "checkoutservice|disk",
+      "incident_id": "i_e49928d52bce993d",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_disk_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "checkoutservice|disk",
+      "incident_id": "i_1bba53561d01ffa2",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_disk_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "checkoutservice|loss",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_loss_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "checkoutservice|loss",
+      "incident_id": "i_81207711183a0fdc",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_loss_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "checkoutservice|loss",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_loss_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "checkoutservice|mem",
+      "incident_id": "i_efb7244ea748982e",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_mem_1",
+      "split": "development"
+    },
+    {
+      "fault": "mem",
+      "group_id": "checkoutservice|mem",
+      "incident_id": "i_1e379d332f7e953c",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_mem_2",
+      "split": "development"
+    },
+    {
+      "fault": "mem",
+      "group_id": "checkoutservice|mem",
+      "incident_id": "i_ad64c67f73a4aaf3",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_mem_3",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "checkoutservice|socket",
+      "incident_id": "i_211ae7da1d4db8b2",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_socket_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "checkoutservice|socket",
+      "incident_id": "i_09a131bb6b1afc5a",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_socket_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "checkoutservice|socket",
+      "incident_id": "i_bfa2bc139116385d",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "checkoutservice",
+      "source_case": "re2ob_checkoutservice_socket_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "currencyservice|cpu",
+      "incident_id": "i_e8cbbeae8ba766d2",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_cpu_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "currencyservice|cpu",
+      "incident_id": "i_bf7743207d9c207e",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_cpu_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "currencyservice|cpu",
+      "incident_id": "i_21474201cffc5048",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_cpu_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "currencyservice|delay",
+      "incident_id": "i_99457ccfa6253f70",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_delay_1",
+      "split": "development"
+    },
+    {
+      "fault": "delay",
+      "group_id": "currencyservice|delay",
+      "incident_id": "i_436a6580fc20eba0",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_delay_2",
+      "split": "development"
+    },
+    {
+      "fault": "delay",
+      "group_id": "currencyservice|delay",
+      "incident_id": "i_6feaa93dd819fa1e",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_delay_3",
+      "split": "development"
+    },
+    {
+      "fault": "disk",
+      "group_id": "currencyservice|disk",
+      "incident_id": "i_6644fc0cb491c869",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_disk_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "currencyservice|disk",
+      "incident_id": "i_62b1f4012f6ee309",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_disk_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "currencyservice|disk",
+      "incident_id": "i_36d2d9faf79d5943",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_disk_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "currencyservice|loss",
+      "incident_id": "i_d9f10e14536b58b7",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_loss_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "currencyservice|loss",
+      "incident_id": "i_9891bc48bcc6d5f0",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_loss_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "currencyservice|loss",
+      "incident_id": "i_0e6246a5f253577d",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_loss_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "currencyservice|mem",
+      "incident_id": "i_7d811d87da703889",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_mem_1",
+      "split": "development"
+    },
+    {
+      "fault": "mem",
+      "group_id": "currencyservice|mem",
+      "incident_id": "i_c5c0694170317248",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_mem_2",
+      "split": "development"
+    },
+    {
+      "fault": "mem",
+      "group_id": "currencyservice|mem",
+      "incident_id": "i_c9bbddb560cd801f",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_mem_3",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "currencyservice|socket",
+      "incident_id": "i_385a2109b5758f07",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_socket_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "currencyservice|socket",
+      "incident_id": "i_7c0b8fc2a40e9c22",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_socket_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "currencyservice|socket",
+      "incident_id": "i_863914dbd82b341d",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "currencyservice",
+      "source_case": "re2ob_currencyservice_socket_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "emailservice|cpu",
+      "incident_id": "i_bf13e0efa4407c97",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_cpu_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "emailservice|cpu",
+      "incident_id": "i_c5d4769ae23c0cd5",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_cpu_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "emailservice|cpu",
+      "incident_id": "i_22a268b121afa314",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_cpu_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "emailservice|delay",
+      "incident_id": "i_600d5017f812a41d",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_delay_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "emailservice|delay",
+      "incident_id": "i_aef1066043b4967e",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_delay_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "emailservice|delay",
+      "incident_id": "i_3704e801d5d86cae",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_delay_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "emailservice|disk",
+      "incident_id": "i_a1992041b64608bb",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_disk_1",
+      "split": "development"
+    },
+    {
+      "fault": "disk",
+      "group_id": "emailservice|disk",
+      "incident_id": "i_f675733262dcc967",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_disk_2",
+      "split": "development"
+    },
+    {
+      "fault": "disk",
+      "group_id": "emailservice|disk",
+      "incident_id": "i_afdc171af7559a09",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_disk_3",
+      "split": "development"
+    },
+    {
+      "fault": "loss",
+      "group_id": "emailservice|loss",
+      "incident_id": "i_2a500a069333a8b9",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_loss_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "emailservice|loss",
+      "incident_id": "i_97812b76855b1109",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_loss_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "emailservice|loss",
+      "incident_id": "i_ee728c3573a3a872",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_loss_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "emailservice|mem",
+      "incident_id": "i_7faa290d42435b06",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_mem_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "emailservice|mem",
+      "incident_id": "i_6a811539deba8bad",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_mem_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "emailservice|mem",
+      "incident_id": "i_241fb0e28e98802c",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_mem_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "emailservice|socket",
+      "incident_id": "i_bfb82a89009fe769",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_socket_1",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "emailservice|socket",
+      "incident_id": "i_81e520a2efc775c6",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_socket_2",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "emailservice|socket",
+      "incident_id": "i_ca071df1f166ae6a",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "emailservice",
+      "source_case": "re2ob_emailservice_socket_3",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "productcatalogservice|cpu",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_cpu_1",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "productcatalogservice|cpu",
+      "incident_id": "i_ed99607ad94db50b",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_cpu_2",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "productcatalogservice|cpu",
+      "incident_id": "i_8783c7a401413861",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_cpu_3",
+      "split": "development"
+    },
+    {
+      "fault": "delay",
+      "group_id": "productcatalogservice|delay",
+      "incident_id": "i_a782800d6606c1ca",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_delay_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "productcatalogservice|delay",
+      "incident_id": "i_e11200a643f19a60",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_delay_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "productcatalogservice|delay",
+      "incident_id": "i_b85bd8fd6b2d2f7a",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_delay_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "productcatalogservice|disk",
+      "incident_id": "i_04b0549efd1f3508",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_disk_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "productcatalogservice|disk",
+      "incident_id": "i_50082bfc285f69bc",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_disk_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "productcatalogservice|disk",
+      "incident_id": "i_bfe9fc2760666d37",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_disk_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "productcatalogservice|loss",
+      "incident_id": "i_5674242b3fcf8010",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_loss_1",
+      "split": "development"
+    },
+    {
+      "fault": "loss",
+      "group_id": "productcatalogservice|loss",
+      "incident_id": "i_adbe11c0a768edba",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_loss_2",
+      "split": "development"
+    },
+    {
+      "fault": "loss",
+      "group_id": "productcatalogservice|loss",
+      "incident_id": "i_fd2b1c1f67ec553a",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_loss_3",
+      "split": "development"
+    },
+    {
+      "fault": "mem",
+      "group_id": "productcatalogservice|mem",
+      "incident_id": "i_e7a6b3674619a17a",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_mem_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "productcatalogservice|mem",
+      "incident_id": "i_979873d8c7f76f60",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_mem_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "productcatalogservice|mem",
+      "incident_id": "i_e8e8a25019cd7f8d",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_mem_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "productcatalogservice|socket",
+      "incident_id": "i_d4965f34d1084680",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_socket_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "productcatalogservice|socket",
+      "incident_id": "i_b57b4e6c187502f2",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_socket_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "productcatalogservice|socket",
+      "incident_id": "i_c66f46215571eb28",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "productcatalogservice",
+      "source_case": "re2ob_productcatalogservice_socket_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "recommendationservice|cpu",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_cpu_1",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "recommendationservice|cpu",
+      "incident_id": "i_c34054847b1e5240",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_cpu_2",
+      "split": "development"
+    },
+    {
+      "fault": "cpu",
+      "group_id": "recommendationservice|cpu",
+      "incident_id": "i_f58f8889d18370f3",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_cpu_3",
+      "split": "development"
+    },
+    {
+      "fault": "delay",
+      "group_id": "recommendationservice|delay",
+      "incident_id": "i_fb551b8f86f07628",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_delay_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "recommendationservice|delay",
+      "incident_id": "i_2d2e0f839d8d1553",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_delay_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "delay",
+      "group_id": "recommendationservice|delay",
+      "incident_id": "i_da1e66d65909d0c9",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_delay_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "recommendationservice|disk",
+      "incident_id": "i_0450afcc85df13a7",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_disk_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "recommendationservice|disk",
+      "incident_id": "i_f1f6fd4dbcdbe214",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_disk_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "disk",
+      "group_id": "recommendationservice|disk",
+      "incident_id": "i_64f41d67a94601dc",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_disk_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "recommendationservice|loss",
+      "incident_id": "i_a6cca551affb8823",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_loss_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "recommendationservice|loss",
+      "incident_id": "i_d89c5be74b7d058c",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_loss_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "loss",
+      "group_id": "recommendationservice|loss",
+      "incident_id": "i_c34c7eb2328b68eb",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_loss_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "recommendationservice|mem",
+      "incident_id": "i_4cbb26316eabd549",
+      "pilot": false,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_mem_1",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "recommendationservice|mem",
+      "incident_id": "i_3c012063737fd924",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_mem_2",
+      "split": "held_out"
+    },
+    {
+      "fault": "mem",
+      "group_id": "recommendationservice|mem",
+      "incident_id": "i_3d790b066e68647e",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_mem_3",
+      "split": "held_out"
+    },
+    {
+      "fault": "socket",
+      "group_id": "recommendationservice|socket",
+      "incident_id": "i_4f496d56403a687c",
+      "pilot": true,
+      "repetition": 1,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_socket_1",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "recommendationservice|socket",
+      "incident_id": "i_a13d44758c603c0e",
+      "pilot": false,
+      "repetition": 2,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_socket_2",
+      "split": "development"
+    },
+    {
+      "fault": "socket",
+      "group_id": "recommendationservice|socket",
+      "incident_id": "i_5ec9db132e166f5d",
+      "pilot": false,
+      "repetition": 3,
+      "root_cause_service": "recommendationservice",
+      "source_case": "re2ob_recommendationservice_socket_3",
+      "split": "development"
+    }
+  ],
+  "manifest_sha256": "019232d4418077957345b16c846790ddab4db44308f47415dbebe37c09f9431f",
+  "schema_version": 1,
+  "seed": 20261115,
+  "source_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "status": "fixed_before_agent_experiments"
+}

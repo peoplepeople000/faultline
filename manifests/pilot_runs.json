@@ -1,0 +1,727 @@
+{
+  "config_sha256": "1d0805c256f3f741bdf9e15156146769fff99fca6583a945c39adc0b36312173",
+  "manifest_sha256": "019232d4418077957345b16c846790ddab4db44308f47415dbebe37c09f9431f",
+  "runs": [
+    {
+      "condition": "clean",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_5a5339cd056ba3d8b7ee",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_459ef558aa5d1bd8baea",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_2d4f8789cad869b7d10c",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_8f2346130ba0723273b1",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_e869b920e933bba3ebd6",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_4c5846c42b6b79200143",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_4f3b2b42d2fcb3884c98",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_12ca0d54846efa1dd0f8",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_55ad95685f109d10",
+      "run_id": "r_36f9ba4ce35f8644cd71",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_dd09b6456db0b7086784",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_878e00a1a42bebe1de13",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_d2312f75721ed77a60a9",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_e1ca4ca414921546c1e7",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_4c84e30c89c56f6c4439",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_0e7174c26d18f1199a87",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_6b42fe4dc5d7e34e31fc",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_040a509450930cbd880b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_efb7244ea748982e",
+      "run_id": "r_6ab4665f49acdc3dcecd",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_54f4a50a165a1197e85e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_df26d9d3d6627f79856d",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_ecd7a94496c05b067ad1",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_c3086a8bc610b59b91c1",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_b96fc5b990e12b2b99af",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_54ce8b081ac527f72a3a",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_5d51a5fc6693136698ab",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_2811d5f320dd7a8efaaf",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_99457ccfa6253f70",
+      "run_id": "r_483bd8d8840c71a2efad",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_a61cc8d7c2a9d0848f46",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_bda10e8f4e5caa9e42de",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_8c1bcaa668700e01a1e7",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_74883ab7b35f57c68bdd",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_8cc95d5c09512be1ba1f",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_6c09d49b79d67b0cedad",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_a8a58474d3f06b49d574",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_0e2fa1bd87f51fc50643",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_7d811d87da703889",
+      "run_id": "r_cf55cbde2d32f0311055",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_d3eeb3d8deef6704efdd",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_39a77472e9b2a95c126d",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_fb63bc3c2b8d266c0a2b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_dfc2be86fb5b199b3ad1",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_467063bdaa70ab02dea8",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_df52811e99d2958cd150",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_6adec730fae8dec7115e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_07128f458c8b8bd25e8b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_a1992041b64608bb",
+      "run_id": "r_c06b34d6e7bef7bc4df8",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_38807a7ec0e8250d1f91",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_be6e58d53e1c8f91adec",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_73d6c22926f38ad6abd2",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_983e89e1162087e3f74b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_88f31274bd3226db78fd",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_e59dc73e4e6eff837013",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_a1f56d520bf2da00ff5a",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_091a2af8918375474762",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_bfb82a89009fe769",
+      "run_id": "r_0d0c94798540c07d21c4",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_0a42c60d9b275b60a4e8",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_932ba4b9a263948a215b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_848217391354f4e32f64",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_7290777bde708111d601",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_2e4e2e836429dc9465a5",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_eb54df92e377a01aa347",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_e2f02dffef1d7b592dc7",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_c150bc7d60f126f3669e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_47cd73ee7239ba5e",
+      "run_id": "r_cd072558c303b78e3c93",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_f3b23a807b608c24ba11",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_979c045cf15d0c2c8b9c",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_10e748b723d304e30ee4",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_dade3a910077c0dc12bf",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_e45a6e512019192b0473",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_40f82b01971db96b3128",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_7692132cbf587e39ac33",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_9a5a34ad2e0e35552472",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_5674242b3fcf8010",
+      "run_id": "r_3e5e70ae11aadcd8c1ba",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_e871fe0e312c5ce7ae6c",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_250fd1e4e540ecd4548e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_1d836565eb544bbc71ce",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_79d5a4b6706df67d38d7",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_4f927570e2837cbf30a9",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_300551f7e37ba3e8e370",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_10fba277da0f0af36bba",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_ee462373106b7ff099fe",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "run_id": "r_c72e6fa55659955143f1",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_8cc730ff381666d9a7a9",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_e3c4d9f8f3887372526d",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_4f930de695447fd1840b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_df6301b86939a94ca5cb",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_6fd973c0eb3cf638ee4e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "missing_logs",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_6896bea43f183e1e38f8",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_caee50cc3440a0205e8e",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B1"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_c9f8e33fb3858670df0b",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B2"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_4f496d56403a687c",
+      "run_id": "r_d7153dfd978528bb5100",
+      "seed": 20261115,
+      "split": "development",
+      "system": "B3"
+    }
+  ],
+  "selection": "pilot"
+}

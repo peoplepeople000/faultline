@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "seed": 20261115,
+  "conditions": ["clean", "missing_logs", "stale_metrics"],
+  "systems": ["B1", "B2", "B3"],
+  "missing_logs": {"fraction": 0.25, "scope": "all_services_post_fault"},
+  "stale_metrics": {"target_policy": "offline_root_cause_service", "scope": "all_target_metrics_post_fault", "value": "last_finite_pre_fault", "preserve_nulls": true},
+  "inference": {"model": null, "model_version": null, "temperature": 0, "max_diagnostic_tool_calls": 12, "max_records_per_tool_call": 50, "max_output_tokens": 1200, "max_verifier_tool_calls": 4, "status": "budget_defaults_proposed; model_and_total_context_budget_must_be_frozen_by_team"},
+  "b3_initial_diagnosis": "reuse_cached_B2_output_for_same_incident_and_condition",
+  "notes": "Offline runner configuration. Never pass condition, split, source_case, target policy, or ground truth into model context. These defaults are not measured performance results."
+}
