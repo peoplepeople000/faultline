@@ -4,7 +4,10 @@ Jim Lo's Milestone 3 contribution for Ta-Chun Tai and Siva Srinivas Venigalla.
 
 **Implemented:** pinned RCAEval ingestion, normalized telemetry, reproducible
 missing/stale views, grouped splits, evidence access, paired scoring and validation.
-**Not implemented:** B1/B2 LLM agents, the B3 semantic verifier, an inference runner,
+**B1 implementation added:** bounded deterministic summaries, a replaceable
+single-call model client, strict diagnosis validation, and a preview/execution
+runner. Offline tests are not LLM performance results.
+**Not implemented:** B2, the B3 semantic verifier, the joint inference runner,
 actual LLM experiments, or the final Milestone 3 report.
 
 ## Quick start
@@ -107,9 +110,89 @@ No secrets or large telemetry are tracked. The LLM must not have filesystem acce
 to the repository or private metadata. The source manifest contains answers because
 it serves the offline runner/evaluator, not the model.
 
+## B1 direct LLM baseline
+
+After preparing the pilot, inspect B1 inputs without a model or API key:
+
+```bash
+faultline b1 --selection pilot --output outputs/b1-preview
+```
+
+This creates 30 **preview** records (10 incidents × three conditions), not
+diagnoses or accuracy results. Output directories must be new; existing results
+are never overwritten. The runner checks prepared-file hashes and their frozen
+data configuration before processing any case. The source configuration and
+preparation receipts are not changed by inference settings.
+
+The summary uses only `TelemetryView` public methods on the selected condition.
+It visits services/modalities round-robin, selects up to two metric series per
+service by absolute relative pre/post mean change, and samples the first two
+post-onset logs and traces per service within the metric coverage window. Metric
+summaries retain pre/post counts, means, extrema and cited maximum observations.
+Long observation strings are explicitly marked as truncated. JSON items that do
+not fit are omitted intact. The summary is incomplete: chronological sampling,
+service ordering, metric ranking and the common window can hide useful evidence.
+These are baseline limitations to investigate, not a learned anomaly detector.
+
+The default packet cap is **24,000 UTF-8 bytes**, not 24,000 model tokens. System
+instructions and JSON message framing add input beyond this packet. Choose the
+packet budget conservatively for the selected model's context limit and record
+actual provider usage; no tokenizer or total-token enforcement is claimed here.
+`--max-summary-bytes`, `--records-per-source` (per service, maximum 100), and
+`--max-output-tokens` are recorded in each run configuration.
+
+For a real run, explicitly select a provider/model and set `FAULTLINE_API_KEY`
+privately in your shell. Never commit the key. Set `FAULTLINE_MODEL` to your
+chosen model ID. Only the following explicit flag sends data to the API:
+
+```bash
+faultline b1 --execute --model "$FAULTLINE_MODEL" --output outputs/b1-run
+```
+
+The default endpoint is `https://api.openai.com/v1`; `--base-url` can select a
+compatible endpoint. This small standard-library adapter uses Chat Completions
+with JSON-object output and `max_completion_tokens`; providers must support that
+request shape and report `prompt_tokens`/`completion_tokens`. Compatibility with
+every model/provider is not asserted. Temperature is omitted unless explicitly
+set with `--temperature`; freeze that choice before held-out evaluation. Request
+format reference: [official API documentation](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+There is exactly one diagnostic request per incident/condition, with no tools,
+automatic retries or JSON repair. Transport errors, incomplete output, missing
+usage, unknown services, invalid JSON and citations outside the packet remain
+failed records. A definitive answer requires a citation. These mechanical guards
+do **not** judge causal support and are not B3 verification. An abstention still
+requires a candidate service.
+
+Artifacts in the new output directory:
+
+- `config.json` / `plan.json`: inference settings, frozen data hashes, prompt and
+  summary versions, implementation file hashes and B1-only run plan.
+- `r_*.json`: exact packet/messages, raw provider reply, diagnosis or failure,
+  prompt/summary hashes, provider IDs/model metadata where returned, and usage.
+- `results.jsonl`: compact per-run records, including failures.
+- `summary.json`: counts and preview/execution mode.
+
+Execution latency includes view loading, summary construction and inference;
+API latency is also retained separately. B1 model tool calls are zero; deterministic
+preprocessing queries are not agent tool calls. Missing usage/cost is unknown,
+never fabricated as zero. To estimate cost, supply both `--input-usd-per-million`
+and `--output-usd-per-million` using your verified provider rates. This simple
+uncached token estimate does not account for cached-token discounts or actual
+invoices. Without prices, `estimated_cost_usd` is null and the strict paired
+scorer will reject those records.
+
+B1-only JSONL is intentionally not a completed paired evaluation: the existing
+scorer requires actual B2/B3 pairs with the same configuration hash. Joint
+execution/configuration integration belongs to the next stage; do not insert fake
+B2/B3 rows to score B1. Preview and test-double outputs must never appear as real
+Milestone 3 results. Execution can send private telemetry to the selected API.
+
 ## What teammates implement next
 
-Ta-Chun: B1/B2, tool adapters, model integration, trajectories and inference runner.
+Ta-Chun: validate B1 on the selected provider, then B2, tool adapters, trajectories
+and the joint inference runner. The B1 code is present; real-model validation and
+diagnostic performance remain unmeasured.
 Siva: verifier policy, B3 integration, reliability/grounding review.
 Both: actual paired experiments, failure-driven iteration, report integration and
 submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.

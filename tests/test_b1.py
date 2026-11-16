@@ -90,3 +90,15 @@ def test_valid_and_abstaining_outputs(case):
             return {'usage': {'prompt_tokens': 123, 'completion_tokens': 20},
                     'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(data)}}]}
     assert infer_b1(packet, Fake())['status'] == 'ok'
+
+
+@pytest.mark.parametrize('finish,usage', [('length', {'prompt_tokens': 10, 'completion_tokens': 20}),
+                                        ('stop', {}), ('stop', {'prompt_tokens': True, 'completion_tokens': 20})])
+def test_incomplete_reply_or_unknown_usage_is_not_success(case, finish, usage):
+    packet = build_summary(TelemetryView(case))
+    class Fake:
+        def complete(self, *args, **kwargs):
+            return {'usage': usage, 'choices': [{'finish_reason': finish,
+                    'message': {'content': json.dumps(valid_output(packet))}}]}
+    result = infer_b1(packet, Fake())
+    assert result['status'] == 'error' and result['diagnosis'] is None

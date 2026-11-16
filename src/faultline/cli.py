@@ -1,9 +1,10 @@
-"""Data-only command line entry point."""
+"""Data preparation and baseline execution entry point."""
 import argparse
 import json
 from pathlib import Path
 from .prepare import prepare
 from .telemetry import TelemetryView
+from .b1_runner import add_parser, from_args
 
 
 def main():
@@ -19,7 +20,17 @@ def main():
     inspect = sub.add_parser('inspect')
     inspect.add_argument('directory', type=Path)
     inspect.add_argument('--condition', choices=['clean','missing_logs','stale_metrics'], default='clean')
+    add_parser(sub)
     a = parser.parse_args()
+    if a.command == 'b1':
+        try:
+            result = from_args(a)
+        except (ValueError, OSError) as exc:
+            parser.exit(2, f'B1 setup failed ({type(exc).__name__}); check settings and input preparation.\n')
+        print(json.dumps(result))
+        if result['failures']:
+            raise SystemExit(1)
+        return
     if a.command == 'prepare':
         read = lambda p: json.loads(p.read_text())
         result = prepare(a.raw, a.output, read(a.manifest), read(a.source_lock), read(a.config), a.selection)

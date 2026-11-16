@@ -35,6 +35,8 @@ def build_summary(view, *, max_bytes=24000, records_per_source=2, max_text_chars
                         ('max_text_chars', max_text_chars)]:
         if type(value) is not int or value < 1:
             raise ValueError(f'{name} must be a positive integer')
+    if records_per_source > 100:
+        raise ValueError('At most 100 records per service and source')
     desc = view.describe()
     descriptor = {k: desc[k] for k in ('schema_version', 'incident_id', 'incident_time_us',
                                       'window_start_us', 'window_end_us', 'time_unit', 'services')}
