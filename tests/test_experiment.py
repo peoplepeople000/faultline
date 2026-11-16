@@ -69,3 +69,11 @@ def test_frozen_manifest_tampering_rejected():
     manifest['cases'][0]['split'] = 'held_out'
     with pytest.raises(ValueError, match='hash'):
         select_cases(manifest, 'pilot')
+
+
+def test_missing_view_roundtrip_keeps_stable_row_identity(case, tmp_path):
+    altered, _ = perturb(case, 'missing_logs', missing_fraction=.5)
+    path = tmp_path/'logs.parquet'
+    altered.logs.to_parquet(path, index=False)
+    pd.testing.assert_frame_equal(altered.logs, pd.read_parquet(path))
+    assert set(altered.logs._row).issubset(set(case.logs._row))

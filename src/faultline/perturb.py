@@ -23,7 +23,7 @@ def perturb(case: NormalizedCase, condition: str, *, seed: int = 20261115,
         # Hash-ranked sampling has no dependence on dataframe order or Python hash seed.
         ranked = sorted(eligible, key=lambda row: digest(f'{seed}:{case.incident_id}:log:{row}'))
         selected = ranked[:math.floor(len(eligible) * missing_fraction)]
-        logs = case.logs.loc[~case.logs._row.isin(selected)].copy()
+        logs = case.logs.loc[~case.logs._row.isin(selected)].copy().reset_index(drop=True)
         audit.update({'eligible_rows': len(eligible), 'removed_rows': len(selected),
                       'requested_fraction': missing_fraction,
                       'actual_fraction': len(selected)/len(eligible) if eligible else 0,
