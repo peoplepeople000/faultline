@@ -1,0 +1,6762 @@
+{
+  "cases": [
+    {
+      "incident_id": "i_55ad95685f109d10",
+      "incident_time_us": 1705354566000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705355286000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85655,
+          "pre_fault_rows": 85667,
+          "rows": 171322,
+          "start_us": 1705353846000000
+        },
+        "metrics": {
+          "end_us": 1705355286000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705353846000000
+        },
+        "traces": {
+          "end_us": 1705355285970988,
+          "null_cells": 60716,
+          "outside_metric_window": 0,
+          "post_fault_rows": 195425,
+          "pre_fault_rows": 196572,
+          "rows": 391997,
+          "start_us": 1705353846065431
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705355286000000,
+      "window_start_us": 1705353846000000
+    },
+    {
+      "incident_id": "i_b683db05acbd023a",
+      "incident_time_us": 1708475361000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "InboundPassthroughClusterIpv4",
+          "PassthroughCluster",
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1708475533000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 19899,
+          "pre_fault_rows": 90168,
+          "rows": 110067,
+          "start_us": 1708474641000000
+        },
+        "metrics": {
+          "end_us": 1708475570000000,
+          "null_cells": 1974,
+          "outside_metric_window": 0,
+          "post_fault_rows": 210,
+          "pre_fault_rows": 720,
+          "rows": 930,
+          "start_us": 1708474641000000
+        },
+        "traces": {
+          "end_us": 1708475399561999,
+          "null_cells": 30951,
+          "outside_metric_window": 0,
+          "post_fault_rows": 10846,
+          "pre_fault_rows": 189114,
+          "rows": 199960,
+          "start_us": 1708474641000683
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1708475570000000,
+      "window_start_us": 1708474641000000
+    },
+    {
+      "incident_id": "i_31c9723824974aa4",
+      "incident_time_us": 1705623539000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705624259000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89516,
+          "pre_fault_rows": 88945,
+          "rows": 178461,
+          "start_us": 1705622819000000
+        },
+        "metrics": {
+          "end_us": 1705624259000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705622819000000
+        },
+        "traces": {
+          "end_us": 1705624258911834,
+          "null_cells": 63131,
+          "outside_metric_window": 0,
+          "post_fault_rows": 205553,
+          "pre_fault_rows": 202658,
+          "rows": 408211,
+          "start_us": 1705622819007913
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705624259000000,
+      "window_start_us": 1705622819000000
+    },
+    {
+      "incident_id": "i_66e7c04c6f52d597",
+      "incident_time_us": 1705666511000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705667231000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88073,
+          "pre_fault_rows": 89795,
+          "rows": 177868,
+          "start_us": 1705665791000000
+        },
+        "metrics": {
+          "end_us": 1705667231000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705665791000000
+        },
+        "traces": {
+          "end_us": 1705667231000000,
+          "null_cells": 63048,
+          "outside_metric_window": 0,
+          "post_fault_rows": 200716,
+          "pre_fault_rows": 204513,
+          "rows": 405229,
+          "start_us": 1705665791000027
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705667231000000,
+      "window_start_us": 1705665791000000
+    },
+    {
+      "incident_id": "i_38371654ae26a4c8",
+      "incident_time_us": 1705668921000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705669641000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86691,
+          "pre_fault_rows": 88872,
+          "rows": 175563,
+          "start_us": 1705668201000000
+        },
+        "metrics": {
+          "end_us": 1705669641000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705668201000000
+        },
+        "traces": {
+          "end_us": 1705669640999262,
+          "null_cells": 61913,
+          "outside_metric_window": 0,
+          "post_fault_rows": 198173,
+          "pre_fault_rows": 204281,
+          "rows": 402454,
+          "start_us": 1705668201000359
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705669641000000,
+      "window_start_us": 1705668201000000
+    },
+    {
+      "incident_id": "i_14cbbcae11a86cea",
+      "incident_time_us": 1705671342000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705672062000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87908,
+          "pre_fault_rows": 89374,
+          "rows": 177282,
+          "start_us": 1705670622000000
+        },
+        "metrics": {
+          "end_us": 1705672062000000,
+          "null_cells": 1,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705670622000000
+        },
+        "traces": {
+          "end_us": 1705672062000866,
+          "null_cells": 62630,
+          "outside_metric_window": 1,
+          "post_fault_rows": 200441,
+          "pre_fault_rows": 204466,
+          "rows": 404907,
+          "start_us": 1705670622025552
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705672062000000,
+      "window_start_us": 1705670622000000
+    },
+    {
+      "incident_id": "i_d8e193694eb7bd37",
+      "incident_time_us": 1705373910000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705374630000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86353,
+          "pre_fault_rows": 84823,
+          "rows": 171176,
+          "start_us": 1705373190000000
+        },
+        "metrics": {
+          "end_us": 1705374630000000,
+          "null_cells": 748,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705373190000000
+        },
+        "traces": {
+          "end_us": 1705374629990007,
+          "null_cells": 60615,
+          "outside_metric_window": 0,
+          "post_fault_rows": 197008,
+          "pre_fault_rows": 194045,
+          "rows": 391053,
+          "start_us": 1705373190000537
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705374630000000,
+      "window_start_us": 1705373190000000
+    },
+    {
+      "incident_id": "i_e49928d52bce993d",
+      "incident_time_us": 1705765528000000,
+      "metric_columns": 69,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705766248000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88981,
+          "pre_fault_rows": 90500,
+          "rows": 179481,
+          "start_us": 1705764808000000
+        },
+        "metrics": {
+          "end_us": 1705766248000000,
+          "null_cells": 901,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705764808000000
+        },
+        "traces": {
+          "end_us": 1705766247860309,
+          "null_cells": 63583,
+          "outside_metric_window": 0,
+          "post_fault_rows": 202789,
+          "pre_fault_rows": 204819,
+          "rows": 407608,
+          "start_us": 1705764808054680
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705766248000000,
+      "window_start_us": 1705764808000000
+    },
+    {
+      "incident_id": "i_1bba53561d01ffa2",
+      "incident_time_us": 1705767825000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705768545000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89144,
+          "pre_fault_rows": 90232,
+          "rows": 179376,
+          "start_us": 1705767105000000
+        },
+        "metrics": {
+          "end_us": 1705768545000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705767105000000
+        },
+        "traces": {
+          "end_us": 1705768545000696,
+          "null_cells": 63355,
+          "outside_metric_window": 1,
+          "post_fault_rows": 203766,
+          "pre_fault_rows": 206576,
+          "rows": 410342,
+          "start_us": 1705767105000400
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705768545000000,
+      "window_start_us": 1705767105000000
+    },
+    {
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "incident_time_us": 1705376266000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705376986000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 81446,
+          "pre_fault_rows": 87021,
+          "rows": 168467,
+          "start_us": 1705375546000000
+        },
+        "metrics": {
+          "end_us": 1705376986000000,
+          "null_cells": 227,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705375546000000
+        },
+        "traces": {
+          "end_us": 1705376985990310,
+          "null_cells": 59626,
+          "outside_metric_window": 0,
+          "post_fault_rows": 186438,
+          "pre_fault_rows": 199355,
+          "rows": 385793,
+          "start_us": 1705375546035752
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705376986000000,
+      "window_start_us": 1705375546000000
+    },
+    {
+      "incident_id": "i_81207711183a0fdc",
+      "incident_time_us": 1705673762000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705674482000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88265,
+          "pre_fault_rows": 88928,
+          "rows": 177193,
+          "start_us": 1705673042000000
+        },
+        "metrics": {
+          "end_us": 1705674482000000,
+          "null_cells": 3,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705673042000000
+        },
+        "traces": {
+          "end_us": 1705674481998000,
+          "null_cells": 62524,
+          "outside_metric_window": 0,
+          "post_fault_rows": 202392,
+          "pre_fault_rows": 203700,
+          "rows": 406092,
+          "start_us": 1705673042000511
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705674482000000,
+      "window_start_us": 1705673042000000
+    },
+    {
+      "incident_id": "i_c2dd671c78fb3e27",
+      "incident_time_us": 1708489141000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-check",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1708489861000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87062,
+          "pre_fault_rows": 89953,
+          "rows": 177015,
+          "start_us": 1708488421000000
+        },
+        "metrics": {
+          "end_us": 1708489861000000,
+          "null_cells": 5412,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1708488421000000
+        },
+        "traces": {
+          "end_us": 1708489860999772,
+          "null_cells": 62421,
+          "outside_metric_window": 0,
+          "post_fault_rows": 198961,
+          "pre_fault_rows": 203698,
+          "rows": 402659,
+          "start_us": 1708488421033536
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1708489861000000,
+      "window_start_us": 1708488421000000
+    },
+    {
+      "incident_id": "i_efb7244ea748982e",
+      "incident_time_us": 1705462070000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705462790000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88607,
+          "pre_fault_rows": 89413,
+          "rows": 178020,
+          "start_us": 1705461350000000
+        },
+        "metrics": {
+          "end_us": 1705462790000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705461350000000
+        },
+        "traces": {
+          "end_us": 1705462789950788,
+          "null_cells": 63019,
+          "outside_metric_window": 0,
+          "post_fault_rows": 201093,
+          "pre_fault_rows": 204824,
+          "rows": 405917,
+          "start_us": 1705461350015000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705462790000000,
+      "window_start_us": 1705461350000000
+    },
+    {
+      "incident_id": "i_1e379d332f7e953c",
+      "incident_time_us": 1705626077000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705626345000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 33654,
+          "pre_fault_rows": 89251,
+          "rows": 122905,
+          "start_us": 1705625357000000
+        },
+        "metrics": {
+          "end_us": 1705626360000000,
+          "null_cells": 1230,
+          "outside_metric_window": 0,
+          "post_fault_rows": 284,
+          "pre_fault_rows": 720,
+          "rows": 1004,
+          "start_us": 1705625357000000
+        },
+        "traces": {
+          "end_us": 1705626508963000,
+          "null_cells": 50845,
+          "outside_metric_window": 42969,
+          "post_fault_rows": 123802,
+          "pre_fault_rows": 203346,
+          "rows": 327148,
+          "start_us": 1705625357002094
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705626360000000,
+      "window_start_us": 1705625357000000
+    },
+    {
+      "incident_id": "i_ad64c67f73a4aaf3",
+      "incident_time_us": 1705627856000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705628576000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88749,
+          "pre_fault_rows": 90048,
+          "rows": 178797,
+          "start_us": 1705627136000000
+        },
+        "metrics": {
+          "end_us": 1705628576000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705627136000000
+        },
+        "traces": {
+          "end_us": 1705628576000888,
+          "null_cells": 63062,
+          "outside_metric_window": 1,
+          "post_fault_rows": 202555,
+          "pre_fault_rows": 205616,
+          "rows": 408171,
+          "start_us": 1705627136013724
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705628576000000,
+      "window_start_us": 1705627136000000
+    },
+    {
+      "incident_id": "i_211ae7da1d4db8b2",
+      "incident_time_us": 1705656313000000,
+      "metric_columns": 77,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "istio-init",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705657033000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88349,
+          "pre_fault_rows": 89027,
+          "rows": 177376,
+          "start_us": 1705655593000000
+        },
+        "metrics": {
+          "end_us": 1705657033000000,
+          "null_cells": 4480,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705655593000000
+        },
+        "traces": {
+          "end_us": 1705657032820000,
+          "null_cells": 62921,
+          "outside_metric_window": 0,
+          "post_fault_rows": 201353,
+          "pre_fault_rows": 202936,
+          "rows": 404289,
+          "start_us": 1705655593000907
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705657033000000,
+      "window_start_us": 1705655593000000
+    },
+    {
+      "incident_id": "i_09a131bb6b1afc5a",
+      "incident_time_us": 1705660355000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705661075000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86781,
+          "pre_fault_rows": 90118,
+          "rows": 176899,
+          "start_us": 1705659635000000
+        },
+        "metrics": {
+          "end_us": 1705661075000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705659635000000
+        },
+        "traces": {
+          "end_us": 1705661074999000,
+          "null_cells": 62877,
+          "outside_metric_window": 0,
+          "post_fault_rows": 198783,
+          "pre_fault_rows": 205816,
+          "rows": 404599,
+          "start_us": 1705659635212707
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705661075000000,
+      "window_start_us": 1705659635000000
+    },
+    {
+      "incident_id": "i_bfa2bc139116385d",
+      "incident_time_us": 1705664091000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705664811000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89385,
+          "pre_fault_rows": 89675,
+          "rows": 179060,
+          "start_us": 1705663371000000
+        },
+        "metrics": {
+          "end_us": 1705664811000000,
+          "null_cells": 5,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705663371000000
+        },
+        "traces": {
+          "end_us": 1705664810999000,
+          "null_cells": 63221,
+          "outside_metric_window": 0,
+          "post_fault_rows": 204156,
+          "pre_fault_rows": 204228,
+          "rows": 408384,
+          "start_us": 1705663371041532
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705664811000000,
+      "window_start_us": 1705663371000000
+    },
+    {
+      "incident_id": "i_e8cbbeae8ba766d2",
+      "incident_time_us": 1705682817000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705683537000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85636,
+          "pre_fault_rows": 89953,
+          "rows": 175589,
+          "start_us": 1705682097000000
+        },
+        "metrics": {
+          "end_us": 1705683537000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705682097000000
+        },
+        "traces": {
+          "end_us": 1705683536912999,
+          "null_cells": 62152,
+          "outside_metric_window": 0,
+          "post_fault_rows": 196605,
+          "pre_fault_rows": 204937,
+          "rows": 401542,
+          "start_us": 1705682097057680
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705683537000000,
+      "window_start_us": 1705682097000000
+    },
+    {
+      "incident_id": "i_bf7743207d9c207e",
+      "incident_time_us": 1705685216000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705685936000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86551,
+          "pre_fault_rows": 89042,
+          "rows": 175593,
+          "start_us": 1705684496000000
+        },
+        "metrics": {
+          "end_us": 1705685936000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705684496000000
+        },
+        "traces": {
+          "end_us": 1705685936000097,
+          "null_cells": 62013,
+          "outside_metric_window": 1,
+          "post_fault_rows": 198078,
+          "pre_fault_rows": 202939,
+          "rows": 401017,
+          "start_us": 1705684496021765
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705685936000000,
+      "window_start_us": 1705684496000000
+    },
+    {
+      "incident_id": "i_21474201cffc5048",
+      "incident_time_us": 1705687618000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705688338000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85974,
+          "pre_fault_rows": 90486,
+          "rows": 176460,
+          "start_us": 1705686898000000
+        },
+        "metrics": {
+          "end_us": 1705688338000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705686898000000
+        },
+        "traces": {
+          "end_us": 1705688337983411,
+          "null_cells": 62468,
+          "outside_metric_window": 0,
+          "post_fault_rows": 197417,
+          "pre_fault_rows": 206383,
+          "rows": 403800,
+          "start_us": 1705686898001096
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705688338000000,
+      "window_start_us": 1705686898000000
+    },
+    {
+      "incident_id": "i_99457ccfa6253f70",
+      "incident_time_us": 1705702012000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705702732000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 71285,
+          "pre_fault_rows": 89939,
+          "rows": 161224,
+          "start_us": 1705701292000000
+        },
+        "metrics": {
+          "end_us": 1705702732000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705701292000000
+        },
+        "traces": {
+          "end_us": 1705702731966000,
+          "null_cells": 59863,
+          "outside_metric_window": 0,
+          "post_fault_rows": 179060,
+          "pre_fault_rows": 204523,
+          "rows": 383583,
+          "start_us": 1705701292034364
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705702732000000,
+      "window_start_us": 1705701292000000
+    },
+    {
+      "incident_id": "i_436a6580fc20eba0",
+      "incident_time_us": 1705704343000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705705063000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 53131,
+          "pre_fault_rows": 61870,
+          "rows": 115001,
+          "start_us": 1705703623000000
+        },
+        "metrics": {
+          "end_us": 1705705063000000,
+          "null_cells": 8,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705703623000000
+        },
+        "traces": {
+          "end_us": 1705705062988000,
+          "null_cells": 59884,
+          "outside_metric_window": 0,
+          "post_fault_rows": 178657,
+          "pre_fault_rows": 207258,
+          "rows": 385915,
+          "start_us": 1705703623107579
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705705063000000,
+      "window_start_us": 1705703623000000
+    },
+    {
+      "incident_id": "i_6feaa93dd819fa1e",
+      "incident_time_us": 1705706604000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705707324000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 52429,
+          "pre_fault_rows": 61329,
+          "rows": 113758,
+          "start_us": 1705705884000000
+        },
+        "metrics": {
+          "end_us": 1705707324000000,
+          "null_cells": 10,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705705884000000
+        },
+        "traces": {
+          "end_us": 1705707324000795,
+          "null_cells": 59217,
+          "outside_metric_window": 1,
+          "post_fault_rows": 175049,
+          "pre_fault_rows": 204183,
+          "rows": 379232,
+          "start_us": 1705705884062003
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705707324000000,
+      "window_start_us": 1705705884000000
+    },
+    {
+      "incident_id": "i_6644fc0cb491c869",
+      "incident_time_us": 1705386669000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705387389000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 70928,
+          "pre_fault_rows": 86765,
+          "rows": 157693,
+          "start_us": 1705385949000000
+        },
+        "metrics": {
+          "end_us": 1705387389000000,
+          "null_cells": 744,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705385949000000
+        },
+        "traces": {
+          "end_us": 1705387388975245,
+          "null_cells": 56220,
+          "outside_metric_window": 0,
+          "post_fault_rows": 163398,
+          "pre_fault_rows": 197890,
+          "rows": 361288,
+          "start_us": 1705385949075554
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705387389000000,
+      "window_start_us": 1705385949000000
+    },
+    {
+      "incident_id": "i_62b1f4012f6ee309",
+      "incident_time_us": 1705692434000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705693154000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84601,
+          "pre_fault_rows": 88580,
+          "rows": 173181,
+          "start_us": 1705691714000000
+        },
+        "metrics": {
+          "end_us": 1705693154000000,
+          "null_cells": 3,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705691714000000
+        },
+        "traces": {
+          "end_us": 1705693154000892,
+          "null_cells": 61497,
+          "outside_metric_window": 1,
+          "post_fault_rows": 193077,
+          "pre_fault_rows": 203020,
+          "rows": 396097,
+          "start_us": 1705691714000000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705693154000000,
+      "window_start_us": 1705691714000000
+    },
+    {
+      "incident_id": "i_36d2d9faf79d5943",
+      "incident_time_us": 1705694833000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705695553000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86331,
+          "pre_fault_rows": 89513,
+          "rows": 175844,
+          "start_us": 1705694113000000
+        },
+        "metrics": {
+          "end_us": 1705695553000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705694113000000
+        },
+        "traces": {
+          "end_us": 1705695552990000,
+          "null_cells": 62289,
+          "outside_metric_window": 0,
+          "post_fault_rows": 197291,
+          "pre_fault_rows": 206033,
+          "rows": 403324,
+          "start_us": 1705694113000999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705695553000000,
+      "window_start_us": 1705694113000000
+    },
+    {
+      "incident_id": "i_d9f10e14536b58b7",
+      "incident_time_us": 1705388941000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705389661000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 45069,
+          "pre_fault_rows": 86767,
+          "rows": 131836,
+          "start_us": 1705388221000000
+        },
+        "metrics": {
+          "end_us": 1705389661000000,
+          "null_cells": 1214,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705388221000000
+        },
+        "traces": {
+          "end_us": 1705389660895141,
+          "null_cells": 52067,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87959,
+          "pre_fault_rows": 198241,
+          "rows": 286200,
+          "start_us": 1705388221062000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705389661000000,
+      "window_start_us": 1705388221000000
+    },
+    {
+      "incident_id": "i_9891bc48bcc6d5f0",
+      "incident_time_us": 1705708871000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705709591000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 62391,
+          "pre_fault_rows": 62327,
+          "rows": 124718,
+          "start_us": 1705708151000000
+        },
+        "metrics": {
+          "end_us": 1705709591000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705708151000000
+        },
+        "traces": {
+          "end_us": 1705709590864538,
+          "null_cells": 57018,
+          "outside_metric_window": 0,
+          "post_fault_rows": 157113,
+          "pre_fault_rows": 208196,
+          "rows": 365309,
+          "start_us": 1705708151000212
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705709591000000,
+      "window_start_us": 1705708151000000
+    },
+    {
+      "incident_id": "i_0e6246a5f253577d",
+      "incident_time_us": 1705711158000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705711878000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 65694,
+          "pre_fault_rows": 88930,
+          "rows": 154624,
+          "start_us": 1705710438000000
+        },
+        "metrics": {
+          "end_us": 1705711878000000,
+          "null_cells": 80,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705710438000000
+        },
+        "traces": {
+          "end_us": 1705711877896999,
+          "null_cells": 55135,
+          "outside_metric_window": 0,
+          "post_fault_rows": 150393,
+          "pre_fault_rows": 203910,
+          "rows": 354303,
+          "start_us": 1705710438230093
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705711878000000,
+      "window_start_us": 1705710438000000
+    },
+    {
+      "incident_id": "i_7d811d87da703889",
+      "incident_time_us": 1705464519000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705465239000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 76922,
+          "pre_fault_rows": 88774,
+          "rows": 165696,
+          "start_us": 1705463799000000
+        },
+        "metrics": {
+          "end_us": 1705465239000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705463799000000
+        },
+        "traces": {
+          "end_us": 1705465238992133,
+          "null_cells": 58790,
+          "outside_metric_window": 0,
+          "post_fault_rows": 175624,
+          "pre_fault_rows": 203460,
+          "rows": 379084,
+          "start_us": 1705463799098373
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705465239000000,
+      "window_start_us": 1705463799000000
+    },
+    {
+      "incident_id": "i_c5c0694170317248",
+      "incident_time_us": 1705749889000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705750609000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 80973,
+          "pre_fault_rows": 88381,
+          "rows": 169354,
+          "start_us": 1705749169000000
+        },
+        "metrics": {
+          "end_us": 1705750609000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705749169000000
+        },
+        "traces": {
+          "end_us": 1705750608998734,
+          "null_cells": 59978,
+          "outside_metric_window": 0,
+          "post_fault_rows": 184461,
+          "pre_fault_rows": 202663,
+          "rows": 387124,
+          "start_us": 1705749169002061
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705750609000000,
+      "window_start_us": 1705749169000000
+    },
+    {
+      "incident_id": "i_c9bbddb560cd801f",
+      "incident_time_us": 1705690057000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705690777000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 79366,
+          "pre_fault_rows": 89457,
+          "rows": 168823,
+          "start_us": 1705689337000000
+        },
+        "metrics": {
+          "end_us": 1705690777000000,
+          "null_cells": 750,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705689337000000
+        },
+        "traces": {
+          "end_us": 1705690776947951,
+          "null_cells": 59821,
+          "outside_metric_window": 0,
+          "post_fault_rows": 180730,
+          "pre_fault_rows": 204324,
+          "rows": 385054,
+          "start_us": 1705689337000411
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705690777000000,
+      "window_start_us": 1705689337000000
+    },
+    {
+      "incident_id": "i_385a2109b5758f07",
+      "incident_time_us": 1705479661000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705480381000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89262,
+          "pre_fault_rows": 88977,
+          "rows": 178239,
+          "start_us": 1705478941000000
+        },
+        "metrics": {
+          "end_us": 1705480381000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705478941000000
+        },
+        "traces": {
+          "end_us": 1705480381000028,
+          "null_cells": 62992,
+          "outside_metric_window": 1,
+          "post_fault_rows": 202089,
+          "pre_fault_rows": 204342,
+          "rows": 406431,
+          "start_us": 1705478941018130
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705480381000000,
+      "window_start_us": 1705478941000000
+    },
+    {
+      "incident_id": "i_7c0b8fc2a40e9c22",
+      "incident_time_us": 1705697241000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705697961000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85915,
+          "pre_fault_rows": 88844,
+          "rows": 174759,
+          "start_us": 1705696521000000
+        },
+        "metrics": {
+          "end_us": 1705697961000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705696521000000
+        },
+        "traces": {
+          "end_us": 1705697960913368,
+          "null_cells": 61641,
+          "outside_metric_window": 0,
+          "post_fault_rows": 195420,
+          "pre_fault_rows": 204544,
+          "rows": 399964,
+          "start_us": 1705696521129389
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705697961000000,
+      "window_start_us": 1705696521000000
+    },
+    {
+      "incident_id": "i_863914dbd82b341d",
+      "incident_time_us": 1705699619000000,
+      "metric_columns": 76,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705700339000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84083,
+          "pre_fault_rows": 90534,
+          "rows": 174617,
+          "start_us": 1705698899000000
+        },
+        "metrics": {
+          "end_us": 1705700339000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705698899000000
+        },
+        "traces": {
+          "end_us": 1705700339000770,
+          "null_cells": 61727,
+          "outside_metric_window": 2,
+          "post_fault_rows": 190918,
+          "pre_fault_rows": 207416,
+          "rows": 398334,
+          "start_us": 1705698899000980
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705700339000000,
+      "window_start_us": 1705698899000000
+    },
+    {
+      "incident_id": "i_bf13e0efa4407c97",
+      "incident_time_us": 1705350165000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705350885000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84922,
+          "pre_fault_rows": 86290,
+          "rows": 171212,
+          "start_us": 1705349445000000
+        },
+        "metrics": {
+          "end_us": 1705350885000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705349445000000
+        },
+        "traces": {
+          "end_us": 1705350885000987,
+          "null_cells": 60590,
+          "outside_metric_window": 1,
+          "post_fault_rows": 194241,
+          "pre_fault_rows": 198179,
+          "rows": 392420,
+          "start_us": 1705349445111283
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705350885000000,
+      "window_start_us": 1705349445000000
+    },
+    {
+      "incident_id": "i_c5d4769ae23c0cd5",
+      "incident_time_us": 1705592998000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705593718000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90281,
+          "pre_fault_rows": 89683,
+          "rows": 179964,
+          "start_us": 1705592278000000
+        },
+        "metrics": {
+          "end_us": 1705593718000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705592278000000
+        },
+        "traces": {
+          "end_us": 1705593717969086,
+          "null_cells": 63915,
+          "outside_metric_window": 0,
+          "post_fault_rows": 205489,
+          "pre_fault_rows": 204650,
+          "rows": 410139,
+          "start_us": 1705592278000603
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705593718000000,
+      "window_start_us": 1705592278000000
+    },
+    {
+      "incident_id": "i_22a268b121afa314",
+      "incident_time_us": 1705595469000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705596189000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90754,
+          "pre_fault_rows": 90171,
+          "rows": 180925,
+          "start_us": 1705594749000000
+        },
+        "metrics": {
+          "end_us": 1705596189000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705594749000000
+        },
+        "traces": {
+          "end_us": 1705596188985213,
+          "null_cells": 63694,
+          "outside_metric_window": 0,
+          "post_fault_rows": 206588,
+          "pre_fault_rows": 206153,
+          "rows": 412741,
+          "start_us": 1705594749000375
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705596189000000,
+      "window_start_us": 1705594749000000
+    },
+    {
+      "incident_id": "i_600d5017f812a41d",
+      "incident_time_us": 1705733346000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705734066000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90330,
+          "pre_fault_rows": 87928,
+          "rows": 178258,
+          "start_us": 1705732626000000
+        },
+        "metrics": {
+          "end_us": 1705734066000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705732626000000
+        },
+        "traces": {
+          "end_us": 1705734065923000,
+          "null_cells": 62846,
+          "outside_metric_window": 0,
+          "post_fault_rows": 205640,
+          "pre_fault_rows": 200481,
+          "rows": 406121,
+          "start_us": 1705732626000961
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705734066000000,
+      "window_start_us": 1705732626000000
+    },
+    {
+      "incident_id": "i_aef1066043b4967e",
+      "incident_time_us": 1705735702000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705736422000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89211,
+          "pre_fault_rows": 89532,
+          "rows": 178743,
+          "start_us": 1705734982000000
+        },
+        "metrics": {
+          "end_us": 1705736422000000,
+          "null_cells": 12,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705734982000000
+        },
+        "traces": {
+          "end_us": 1705736422000068,
+          "null_cells": 62939,
+          "outside_metric_window": 1,
+          "post_fault_rows": 202769,
+          "pre_fault_rows": 203250,
+          "rows": 406019,
+          "start_us": 1705734982000525
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705736422000000,
+      "window_start_us": 1705734982000000
+    },
+    {
+      "incident_id": "i_3704e801d5d86cae",
+      "incident_time_us": 1705738059000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705738779000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90404,
+          "pre_fault_rows": 88426,
+          "rows": 178830,
+          "start_us": 1705737339000000
+        },
+        "metrics": {
+          "end_us": 1705738779000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705737339000000
+        },
+        "traces": {
+          "end_us": 1705738778927068,
+          "null_cells": 63212,
+          "outside_metric_window": 0,
+          "post_fault_rows": 205591,
+          "pre_fault_rows": 201715,
+          "rows": 407306,
+          "start_us": 1705737339009950
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705738779000000,
+      "window_start_us": 1705737339000000
+    },
+    {
+      "incident_id": "i_a1992041b64608bb",
+      "incident_time_us": 1705370095000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705370815000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84209,
+          "pre_fault_rows": 84789,
+          "rows": 168998,
+          "start_us": 1705369375000000
+        },
+        "metrics": {
+          "end_us": 1705370815000000,
+          "null_cells": 8,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705369375000000
+        },
+        "traces": {
+          "end_us": 1705370814899875,
+          "null_cells": 59803,
+          "outside_metric_window": 0,
+          "post_fault_rows": 193236,
+          "pre_fault_rows": 193798,
+          "rows": 387034,
+          "start_us": 1705369375062000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705370815000000,
+      "window_start_us": 1705369375000000
+    },
+    {
+      "incident_id": "i_f675733262dcc967",
+      "incident_time_us": 1705602964000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705603684000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90346,
+          "pre_fault_rows": 89682,
+          "rows": 180028,
+          "start_us": 1705602244000000
+        },
+        "metrics": {
+          "end_us": 1705603684000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705602244000000
+        },
+        "traces": {
+          "end_us": 1705603683872999,
+          "null_cells": 63489,
+          "outside_metric_window": 0,
+          "post_fault_rows": 205733,
+          "pre_fault_rows": 203797,
+          "rows": 409530,
+          "start_us": 1705602244023691
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705603684000000,
+      "window_start_us": 1705602244000000
+    },
+    {
+      "incident_id": "i_afdc171af7559a09",
+      "incident_time_us": 1705719294000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705719884000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 73288,
+          "pre_fault_rows": 89452,
+          "rows": 162740,
+          "start_us": 1705718574000000
+        },
+        "metrics": {
+          "end_us": 1705720014000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705718574000000
+        },
+        "traces": {
+          "end_us": 1705719884376999,
+          "null_cells": 57352,
+          "outside_metric_window": 0,
+          "post_fault_rows": 167091,
+          "pre_fault_rows": 202657,
+          "rows": 369748,
+          "start_us": 1705718574002869
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705720014000000,
+      "window_start_us": 1705718574000000
+    },
+    {
+      "incident_id": "i_2a500a069333a8b9",
+      "incident_time_us": 1705351632000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705352352000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84649,
+          "pre_fault_rows": 85267,
+          "rows": 169916,
+          "start_us": 1705350912000000
+        },
+        "metrics": {
+          "end_us": 1705352352000000,
+          "null_cells": 135,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705350912000000
+        },
+        "traces": {
+          "end_us": 1705352351993910,
+          "null_cells": 60037,
+          "outside_metric_window": 0,
+          "post_fault_rows": 193271,
+          "pre_fault_rows": 193196,
+          "rows": 386467,
+          "start_us": 1705350912191971
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705352352000000,
+      "window_start_us": 1705350912000000
+    },
+    {
+      "incident_id": "i_97812b76855b1109",
+      "incident_time_us": 1705740414000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705741134000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89702,
+          "pre_fault_rows": 89507,
+          "rows": 179209,
+          "start_us": 1705739694000000
+        },
+        "metrics": {
+          "end_us": 1705741134000000,
+          "null_cells": 22,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705739694000000
+        },
+        "traces": {
+          "end_us": 1705741134000914,
+          "null_cells": 63211,
+          "outside_metric_window": 1,
+          "post_fault_rows": 205268,
+          "pre_fault_rows": 204795,
+          "rows": 410063,
+          "start_us": 1705739694215378
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705741134000000,
+      "window_start_us": 1705739694000000
+    },
+    {
+      "incident_id": "i_ee728c3573a3a872",
+      "incident_time_us": 1705742773000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705743493000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88547,
+          "pre_fault_rows": 88697,
+          "rows": 177244,
+          "start_us": 1705742053000000
+        },
+        "metrics": {
+          "end_us": 1705743493000000,
+          "null_cells": 62,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705742053000000
+        },
+        "traces": {
+          "end_us": 1705743493000999,
+          "null_cells": 62644,
+          "outside_metric_window": 1,
+          "post_fault_rows": 200641,
+          "pre_fault_rows": 202290,
+          "rows": 402931,
+          "start_us": 1705742053000014
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705743493000000,
+      "window_start_us": 1705742053000000
+    },
+    {
+      "incident_id": "i_7faa290d42435b06",
+      "incident_time_us": 1705475505000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705476225000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88744,
+          "pre_fault_rows": 88643,
+          "rows": 177387,
+          "start_us": 1705474785000000
+        },
+        "metrics": {
+          "end_us": 1705476225000000,
+          "null_cells": 3,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705474785000000
+        },
+        "traces": {
+          "end_us": 1705476225000576,
+          "null_cells": 62698,
+          "outside_metric_window": 2,
+          "post_fault_rows": 201680,
+          "pre_fault_rows": 202977,
+          "rows": 404657,
+          "start_us": 1705474785283804
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705476225000000,
+      "window_start_us": 1705474785000000
+    },
+    {
+      "incident_id": "i_6a811539deba8bad",
+      "incident_time_us": 1705597985000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705598705000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89824,
+          "pre_fault_rows": 88637,
+          "rows": 178461,
+          "start_us": 1705597265000000
+        },
+        "metrics": {
+          "end_us": 1705598705000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705597265000000
+        },
+        "traces": {
+          "end_us": 1705598705000636,
+          "null_cells": 62835,
+          "outside_metric_window": 1,
+          "post_fault_rows": 203114,
+          "pre_fault_rows": 202934,
+          "rows": 406048,
+          "start_us": 1705597265001102
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705598705000000,
+      "window_start_us": 1705597265000000
+    },
+    {
+      "incident_id": "i_241fb0e28e98802c",
+      "incident_time_us": 1705600502000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705601222000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89464,
+          "pre_fault_rows": 87707,
+          "rows": 177171,
+          "start_us": 1705599782000000
+        },
+        "metrics": {
+          "end_us": 1705601222000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705599782000000
+        },
+        "traces": {
+          "end_us": 1705601221999233,
+          "null_cells": 60814,
+          "outside_metric_window": 0,
+          "post_fault_rows": 193381,
+          "pre_fault_rows": 202142,
+          "rows": 395523,
+          "start_us": 1705599782087344
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705601222000000,
+      "window_start_us": 1705599782000000
+    },
+    {
+      "incident_id": "i_bfb82a89009fe769",
+      "incident_time_us": 1705726260000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705726980000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 90313,
+          "pre_fault_rows": 88994,
+          "rows": 179307,
+          "start_us": 1705725540000000
+        },
+        "metrics": {
+          "end_us": 1705726980000000,
+          "null_cells": 504,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705725540000000
+        },
+        "traces": {
+          "end_us": 1705726980000999,
+          "null_cells": 63375,
+          "outside_metric_window": 1,
+          "post_fault_rows": 205337,
+          "pre_fault_rows": 203303,
+          "rows": 408640,
+          "start_us": 1705725540002232
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705726980000000,
+      "window_start_us": 1705725540000000
+    },
+    {
+      "incident_id": "i_81e520a2efc775c6",
+      "incident_time_us": 1705728625000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705729345000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 91489,
+          "pre_fault_rows": 88932,
+          "rows": 180421,
+          "start_us": 1705727905000000
+        },
+        "metrics": {
+          "end_us": 1705729345000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705727905000000
+        },
+        "traces": {
+          "end_us": 1705729344996000,
+          "null_cells": 63749,
+          "outside_metric_window": 0,
+          "post_fault_rows": 208147,
+          "pre_fault_rows": 202520,
+          "rows": 410667,
+          "start_us": 1705727905001060
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705729345000000,
+      "window_start_us": 1705727905000000
+    },
+    {
+      "incident_id": "i_ca071df1f166ae6a",
+      "incident_time_us": 1705730978000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705731698000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89142,
+          "pre_fault_rows": 88709,
+          "rows": 177851,
+          "start_us": 1705730258000000
+        },
+        "metrics": {
+          "end_us": 1705731698000000,
+          "null_cells": 1,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705730258000000
+        },
+        "traces": {
+          "end_us": 1705731697999527,
+          "null_cells": 62939,
+          "outside_metric_window": 0,
+          "post_fault_rows": 203577,
+          "pre_fault_rows": 203045,
+          "rows": 406622,
+          "start_us": 1705730258003120
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705731698000000,
+      "window_start_us": 1705730258000000
+    },
+    {
+      "incident_id": "i_47cd73ee7239ba5e",
+      "incident_time_us": 1705340542000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705341262000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85037,
+          "pre_fault_rows": 87183,
+          "rows": 172220,
+          "start_us": 1705339822000000
+        },
+        "metrics": {
+          "end_us": 1705341262000000,
+          "null_cells": 3,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705339822000000
+        },
+        "traces": {
+          "end_us": 1705341262000000,
+          "null_cells": 60805,
+          "outside_metric_window": 0,
+          "post_fault_rows": 193907,
+          "pre_fault_rows": 199359,
+          "rows": 393266,
+          "start_us": 1705339822000999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705341262000000,
+      "window_start_us": 1705339822000000
+    },
+    {
+      "incident_id": "i_ed99607ad94db50b",
+      "incident_time_us": 1705486848000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705487568000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86424,
+          "pre_fault_rows": 88856,
+          "rows": 175280,
+          "start_us": 1705486128000000
+        },
+        "metrics": {
+          "end_us": 1705487568000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705486128000000
+        },
+        "traces": {
+          "end_us": 1705487567999679,
+          "null_cells": 61907,
+          "outside_metric_window": 0,
+          "post_fault_rows": 196313,
+          "pre_fault_rows": 203974,
+          "rows": 400287,
+          "start_us": 1705486128000999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705487568000000,
+      "window_start_us": 1705486128000000
+    },
+    {
+      "incident_id": "i_8783c7a401413861",
+      "incident_time_us": 1705489222000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705489942000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87547,
+          "pre_fault_rows": 89619,
+          "rows": 177166,
+          "start_us": 1705488502000000
+        },
+        "metrics": {
+          "end_us": 1705489942000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705488502000000
+        },
+        "traces": {
+          "end_us": 1705489942000098,
+          "null_cells": 62634,
+          "outside_metric_window": 1,
+          "post_fault_rows": 199803,
+          "pre_fault_rows": 205119,
+          "rows": 404922,
+          "start_us": 1705488502000230
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705489942000000,
+      "window_start_us": 1705488502000000
+    },
+    {
+      "incident_id": "i_a782800d6606c1ca",
+      "incident_time_us": 1705394578000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705395298000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 69305,
+          "pre_fault_rows": 91012,
+          "rows": 160317,
+          "start_us": 1705393858000000
+        },
+        "metrics": {
+          "end_us": 1705395298000000,
+          "null_cells": 7,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705393858000000
+        },
+        "traces": {
+          "end_us": 1705395298000113,
+          "null_cells": 56944,
+          "outside_metric_window": 1,
+          "post_fault_rows": 158104,
+          "pre_fault_rows": 206919,
+          "rows": 365023,
+          "start_us": 1705393858000496
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705395298000000,
+      "window_start_us": 1705393858000000
+    },
+    {
+      "incident_id": "i_e11200a643f19a60",
+      "incident_time_us": 1705514496000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705515216000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 69659,
+          "pre_fault_rows": 89046,
+          "rows": 158705,
+          "start_us": 1705513776000000
+        },
+        "metrics": {
+          "end_us": 1705515216000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705513776000000
+        },
+        "traces": {
+          "end_us": 1705515215998000,
+          "null_cells": 56798,
+          "outside_metric_window": 0,
+          "post_fault_rows": 160216,
+          "pre_fault_rows": 203984,
+          "rows": 364200,
+          "start_us": 1705513776001432
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705515216000000,
+      "window_start_us": 1705513776000000
+    },
+    {
+      "incident_id": "i_b85bd8fd6b2d2f7a",
+      "incident_time_us": 1705516829000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705517549000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 69148,
+          "pre_fault_rows": 90444,
+          "rows": 159592,
+          "start_us": 1705516109000000
+        },
+        "metrics": {
+          "end_us": 1705517549000000,
+          "null_cells": 876,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705516109000000
+        },
+        "traces": {
+          "end_us": 1705517548994882,
+          "null_cells": 56871,
+          "outside_metric_window": 0,
+          "post_fault_rows": 158208,
+          "pre_fault_rows": 207276,
+          "rows": 365484,
+          "start_us": 1705516109000241
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705517549000000,
+      "window_start_us": 1705516109000000
+    },
+    {
+      "incident_id": "i_04b0549efd1f3508",
+      "incident_time_us": 1705360699000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705361419000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 83602,
+          "pre_fault_rows": 84182,
+          "rows": 167784,
+          "start_us": 1705359979000000
+        },
+        "metrics": {
+          "end_us": 1705361419000000,
+          "null_cells": 745,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705359979000000
+        },
+        "traces": {
+          "end_us": 1705361418969515,
+          "null_cells": 59582,
+          "outside_metric_window": 0,
+          "post_fault_rows": 190138,
+          "pre_fault_rows": 193378,
+          "rows": 383516,
+          "start_us": 1705359979000436
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705361419000000,
+      "window_start_us": 1705359979000000
+    },
+    {
+      "incident_id": "i_50082bfc285f69bc",
+      "incident_time_us": 1705496111000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705496831000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84611,
+          "pre_fault_rows": 91780,
+          "rows": 176391,
+          "start_us": 1705495391000000
+        },
+        "metrics": {
+          "end_us": 1705496831000000,
+          "null_cells": 756,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705495391000000
+        },
+        "traces": {
+          "end_us": 1705496831000933,
+          "null_cells": 62263,
+          "outside_metric_window": 2,
+          "post_fault_rows": 193617,
+          "pre_fault_rows": 209052,
+          "rows": 402669,
+          "start_us": 1705495391000000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705496831000000,
+      "window_start_us": 1705495391000000
+    },
+    {
+      "incident_id": "i_bfe9fc2760666d37",
+      "incident_time_us": 1708472972000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1708473692000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 86287,
+          "pre_fault_rows": 88893,
+          "rows": 175180,
+          "start_us": 1708472252000000
+        },
+        "metrics": {
+          "end_us": 1708473692000000,
+          "null_cells": 1699,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1708472252000000
+        },
+        "traces": {
+          "end_us": 1708473691982556,
+          "null_cells": 62091,
+          "outside_metric_window": 0,
+          "post_fault_rows": 197066,
+          "pre_fault_rows": 202910,
+          "rows": 399976,
+          "start_us": 1708472252000710
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1708473692000000,
+      "window_start_us": 1708472252000000
+    },
+    {
+      "incident_id": "i_5674242b3fcf8010",
+      "incident_time_us": 1705342830000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705343548000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 32732,
+          "pre_fault_rows": 84869,
+          "rows": 117601,
+          "start_us": 1705342110000000
+        },
+        "metrics": {
+          "end_us": 1705343550000000,
+          "null_cells": 916,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705342110000000
+        },
+        "traces": {
+          "end_us": 1705343549558894,
+          "null_cells": 42376,
+          "outside_metric_window": 0,
+          "post_fault_rows": 61423,
+          "pre_fault_rows": 193466,
+          "rows": 254889,
+          "start_us": 1705342110001999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705343550000000,
+      "window_start_us": 1705342110000000
+    },
+    {
+      "incident_id": "i_adbe11c0a768edba",
+      "incident_time_us": 1705519114000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705519830000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 30945,
+          "pre_fault_rows": 89256,
+          "rows": 120201,
+          "start_us": 1705518394000000
+        },
+        "metrics": {
+          "end_us": 1705519834000000,
+          "null_cells": 2179,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705518394000000
+        },
+        "traces": {
+          "end_us": 1705519833621374,
+          "null_cells": 43126,
+          "outside_metric_window": 0,
+          "post_fault_rows": 55213,
+          "pre_fault_rows": 205144,
+          "rows": 260357,
+          "start_us": 1705518394002453
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705519834000000,
+      "window_start_us": 1705518394000000
+    },
+    {
+      "incident_id": "i_fd2b1c1f67ec553a",
+      "incident_time_us": 1705717097000000,
+      "metric_columns": 75,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705717817000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 57024,
+          "pre_fault_rows": 90863,
+          "rows": 147887,
+          "start_us": 1705716377000000
+        },
+        "metrics": {
+          "end_us": 1705717817000000,
+          "null_cells": 1290,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705716377000000
+        },
+        "traces": {
+          "end_us": 1705717816732147,
+          "null_cells": 52775,
+          "outside_metric_window": 0,
+          "post_fault_rows": 127350,
+          "pre_fault_rows": 206389,
+          "rows": 333739,
+          "start_us": 1705716377001147
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705717817000000,
+      "window_start_us": 1705716377000000
+    },
+    {
+      "incident_id": "i_e7a6b3674619a17a",
+      "incident_time_us": 1705357616000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705358336000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 53807,
+          "pre_fault_rows": 85267,
+          "rows": 139074,
+          "start_us": 1705356896000000
+        },
+        "metrics": {
+          "end_us": 1705358336000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705356896000000
+        },
+        "traces": {
+          "end_us": 1705358335962638,
+          "null_cells": 49880,
+          "outside_metric_window": 0,
+          "post_fault_rows": 122695,
+          "pre_fault_rows": 194390,
+          "rows": 317085,
+          "start_us": 1705356896271480
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705358336000000,
+      "window_start_us": 1705356896000000
+    },
+    {
+      "incident_id": "i_979873d8c7f76f60",
+      "incident_time_us": 1705491651000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705492371000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 70587,
+          "pre_fault_rows": 91074,
+          "rows": 161661,
+          "start_us": 1705490931000000
+        },
+        "metrics": {
+          "end_us": 1705492371000000,
+          "null_cells": 858,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705490931000000
+        },
+        "traces": {
+          "end_us": 1705492370759107,
+          "null_cells": 49649,
+          "outside_metric_window": 0,
+          "post_fault_rows": 148057,
+          "pre_fault_rows": 172604,
+          "rows": 320661,
+          "start_us": 1705490931000587
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705492371000000,
+      "window_start_us": 1705490931000000
+    },
+    {
+      "incident_id": "i_e8e8a25019cd7f8d",
+      "incident_time_us": 1705493908000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705494628000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 65950,
+          "pre_fault_rows": 89960,
+          "rows": 155910,
+          "start_us": 1705493188000000
+        },
+        "metrics": {
+          "end_us": 1705494628000000,
+          "null_cells": 6,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705493188000000
+        },
+        "traces": {
+          "end_us": 1705494627995941,
+          "null_cells": 42506,
+          "outside_metric_window": 0,
+          "post_fault_rows": 70154,
+          "pre_fault_rows": 205949,
+          "rows": 276103,
+          "start_us": 1705493188003397
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705494628000000,
+      "window_start_us": 1705493188000000
+    },
+    {
+      "incident_id": "i_d4965f34d1084680",
+      "incident_time_us": 1705392233000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705392953000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 78946,
+          "pre_fault_rows": 89411,
+          "rows": 168357,
+          "start_us": 1705391513000000
+        },
+        "metrics": {
+          "end_us": 1705392953000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705391513000000
+        },
+        "traces": {
+          "end_us": 1705392952988686,
+          "null_cells": 59889,
+          "outside_metric_window": 0,
+          "post_fault_rows": 180167,
+          "pre_fault_rows": 203459,
+          "rows": 383626,
+          "start_us": 1705391513125177
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705392953000000,
+      "window_start_us": 1705391513000000
+    },
+    {
+      "incident_id": "i_b57b4e6c187502f2",
+      "incident_time_us": 1705509677000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705510397000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87728,
+          "pre_fault_rows": 89298,
+          "rows": 177026,
+          "start_us": 1705508957000000
+        },
+        "metrics": {
+          "end_us": 1705510397000000,
+          "null_cells": 217,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705508957000000
+        },
+        "traces": {
+          "end_us": 1705510396642427,
+          "null_cells": 62444,
+          "outside_metric_window": 0,
+          "post_fault_rows": 200095,
+          "pre_fault_rows": 202436,
+          "rows": 402531,
+          "start_us": 1705508957000065
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705510397000000,
+      "window_start_us": 1705508957000000
+    },
+    {
+      "incident_id": "i_c66f46215571eb28",
+      "incident_time_us": 1705512067000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705512787000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89454,
+          "pre_fault_rows": 89352,
+          "rows": 178806,
+          "start_us": 1705511347000000
+        },
+        "metrics": {
+          "end_us": 1705512787000000,
+          "null_cells": 8,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705511347000000
+        },
+        "traces": {
+          "end_us": 1705512786999142,
+          "null_cells": 63001,
+          "outside_metric_window": 0,
+          "post_fault_rows": 203367,
+          "pre_fault_rows": 204164,
+          "rows": 407531,
+          "start_us": 1705511347001717
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705512787000000,
+      "window_start_us": 1705511347000000
+    },
+    {
+      "incident_id": "i_2ac2eca0e9cb3e28",
+      "incident_time_us": 1705345765000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705346485000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85427,
+          "pre_fault_rows": 86002,
+          "rows": 171429,
+          "start_us": 1705345045000000
+        },
+        "metrics": {
+          "end_us": 1705346485000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705345045000000
+        },
+        "traces": {
+          "end_us": 1705346485000999,
+          "null_cells": 60802,
+          "outside_metric_window": 1,
+          "post_fault_rows": 194465,
+          "pre_fault_rows": 196592,
+          "rows": 391057,
+          "start_us": 1705345045000000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705346485000000,
+      "window_start_us": 1705345045000000
+    },
+    {
+      "incident_id": "i_c34054847b1e5240",
+      "incident_time_us": 1705525832000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705526552000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88331,
+          "pre_fault_rows": 89784,
+          "rows": 178115,
+          "start_us": 1705525112000000
+        },
+        "metrics": {
+          "end_us": 1705526552000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705525112000000
+        },
+        "traces": {
+          "end_us": 1705526551982456,
+          "null_cells": 62789,
+          "outside_metric_window": 0,
+          "post_fault_rows": 201144,
+          "pre_fault_rows": 205149,
+          "rows": 406293,
+          "start_us": 1705525112041541
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705526552000000,
+      "window_start_us": 1705525112000000
+    },
+    {
+      "incident_id": "i_f58f8889d18370f3",
+      "incident_time_us": 1705528257000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705528977000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88705,
+          "pre_fault_rows": 90859,
+          "rows": 179564,
+          "start_us": 1705527537000000
+        },
+        "metrics": {
+          "end_us": 1705528977000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705527537000000
+        },
+        "traces": {
+          "end_us": 1705528977000825,
+          "null_cells": 63295,
+          "outside_metric_window": 1,
+          "post_fault_rows": 202376,
+          "pre_fault_rows": 207919,
+          "rows": 410295,
+          "start_us": 1705527537004870
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705528977000000,
+      "window_start_us": 1705527537000000
+    },
+    {
+      "incident_id": "i_fb551b8f86f07628",
+      "incident_time_us": 1705400377000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705401097000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 83294,
+          "pre_fault_rows": 89110,
+          "rows": 172404,
+          "start_us": 1705399657000000
+        },
+        "metrics": {
+          "end_us": 1705401097000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705399657000000
+        },
+        "traces": {
+          "end_us": 1705401097000180,
+          "null_cells": 61087,
+          "outside_metric_window": 1,
+          "post_fault_rows": 189829,
+          "pre_fault_rows": 203859,
+          "rows": 393688,
+          "start_us": 1705399657133152
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705401097000000,
+      "window_start_us": 1705399657000000
+    },
+    {
+      "incident_id": "i_2d2e0f839d8d1553",
+      "incident_time_us": 1705545315000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705546035000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 83777,
+          "pre_fault_rows": 89983,
+          "rows": 173760,
+          "start_us": 1705544595000000
+        },
+        "metrics": {
+          "end_us": 1705546035000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705544595000000
+        },
+        "traces": {
+          "end_us": 1705546034985555,
+          "null_cells": 61438,
+          "outside_metric_window": 0,
+          "post_fault_rows": 191645,
+          "pre_fault_rows": 204555,
+          "rows": 396200,
+          "start_us": 1705544595017350
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705546035000000,
+      "window_start_us": 1705544595000000
+    },
+    {
+      "incident_id": "i_da1e66d65909d0c9",
+      "incident_time_us": 1705547762000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705548482000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85450,
+          "pre_fault_rows": 88750,
+          "rows": 174200,
+          "start_us": 1705547042000000
+        },
+        "metrics": {
+          "end_us": 1705548482000000,
+          "null_cells": 5,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705547042000000
+        },
+        "traces": {
+          "end_us": 1705548481998666,
+          "null_cells": 61579,
+          "outside_metric_window": 0,
+          "post_fault_rows": 194464,
+          "pre_fault_rows": 202317,
+          "rows": 396781,
+          "start_us": 1705547042084569
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705548482000000,
+      "window_start_us": 1705547042000000
+    },
+    {
+      "incident_id": "i_0450afcc85df13a7",
+      "incident_time_us": 1705366522000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705367242000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 83944,
+          "pre_fault_rows": 86206,
+          "rows": 170150,
+          "start_us": 1705365802000000
+        },
+        "metrics": {
+          "end_us": 1705367242000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705365802000000
+        },
+        "traces": {
+          "end_us": 1705367241667890,
+          "null_cells": 60475,
+          "outside_metric_window": 0,
+          "post_fault_rows": 193535,
+          "pre_fault_rows": 197642,
+          "rows": 391177,
+          "start_us": 1705365802006888
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705367242000000,
+      "window_start_us": 1705365802000000
+    },
+    {
+      "incident_id": "i_f1f6fd4dbcdbe214",
+      "incident_time_us": 1705535461000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705536181000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 87505,
+          "pre_fault_rows": 89766,
+          "rows": 177271,
+          "start_us": 1705534741000000
+        },
+        "metrics": {
+          "end_us": 1705536181000000,
+          "null_cells": 13,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705534741000000
+        },
+        "traces": {
+          "end_us": 1705536180991096,
+          "null_cells": 62736,
+          "outside_metric_window": 0,
+          "post_fault_rows": 199570,
+          "pre_fault_rows": 204487,
+          "rows": 404057,
+          "start_us": 1705534741118499
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705536181000000,
+      "window_start_us": 1705534741000000
+    },
+    {
+      "incident_id": "i_64f41d67a94601dc",
+      "incident_time_us": 1705537934000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705538654000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89562,
+          "pre_fault_rows": 89390,
+          "rows": 178952,
+          "start_us": 1705537214000000
+        },
+        "metrics": {
+          "end_us": 1705538654000000,
+          "null_cells": 2,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705537214000000
+        },
+        "traces": {
+          "end_us": 1705538653981495,
+          "null_cells": 63317,
+          "outside_metric_window": 0,
+          "post_fault_rows": 204138,
+          "pre_fault_rows": 205437,
+          "rows": 409575,
+          "start_us": 1705537214003020
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705538654000000,
+      "window_start_us": 1705537214000000
+    },
+    {
+      "incident_id": "i_a6cca551affb8823",
+      "incident_time_us": 1705347231000000,
+      "metric_columns": 73,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705347951000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 62539,
+          "pre_fault_rows": 84874,
+          "rows": 147413,
+          "start_us": 1705346511000000
+        },
+        "metrics": {
+          "end_us": 1705347951000000,
+          "null_cells": 4232,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705346511000000
+        },
+        "traces": {
+          "end_us": 1705347950992809,
+          "null_cells": 54689,
+          "outside_metric_window": 0,
+          "post_fault_rows": 105725,
+          "pre_fault_rows": 193783,
+          "rows": 299508,
+          "start_us": 1705346511000000
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705347951000000,
+      "window_start_us": 1705346511000000
+    },
+    {
+      "incident_id": "i_d89c5be74b7d058c",
+      "incident_time_us": 1705583459000000,
+      "metric_columns": 72,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705584179000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 78761,
+          "pre_fault_rows": 89615,
+          "rows": 168376,
+          "start_us": 1705582739000000
+        },
+        "metrics": {
+          "end_us": 1705584179000000,
+          "null_cells": 1015,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705582739000000
+        },
+        "traces": {
+          "end_us": 1705584178967341,
+          "null_cells": 59369,
+          "outside_metric_window": 0,
+          "post_fault_rows": 167769,
+          "pre_fault_rows": 203142,
+          "rows": 370911,
+          "start_us": 1705582739097064
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705584179000000,
+      "window_start_us": 1705582739000000
+    },
+    {
+      "incident_id": "i_c34c7eb2328b68eb",
+      "incident_time_us": 1705757332000000,
+      "metric_columns": 69,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705758052000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 76327,
+          "pre_fault_rows": 88570,
+          "rows": 164897,
+          "start_us": 1705756612000000
+        },
+        "metrics": {
+          "end_us": 1705758052000000,
+          "null_cells": 1785,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705756612000000
+        },
+        "traces": {
+          "end_us": 1705758051994623,
+          "null_cells": 58651,
+          "outside_metric_window": 0,
+          "post_fault_rows": 160986,
+          "pre_fault_rows": 202910,
+          "rows": 363896,
+          "start_us": 1705756612028999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705758052000000,
+      "window_start_us": 1705756612000000
+    },
+    {
+      "incident_id": "i_4cbb26316eabd549",
+      "incident_time_us": 1705458232000000,
+      "metric_columns": 70,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705458952000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 85096,
+          "pre_fault_rows": 89140,
+          "rows": 174236,
+          "start_us": 1705457512000000
+        },
+        "metrics": {
+          "end_us": 1705458952000000,
+          "null_cells": 77,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705457512000000
+        },
+        "traces": {
+          "end_us": 1705458951945485,
+          "null_cells": 61536,
+          "outside_metric_window": 0,
+          "post_fault_rows": 195524,
+          "pre_fault_rows": 203352,
+          "rows": 398876,
+          "start_us": 1705457512017888
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705458952000000,
+      "window_start_us": 1705457512000000
+    },
+    {
+      "incident_id": "i_3c012063737fd924",
+      "incident_time_us": 1705530692000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705531412000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 84265,
+          "pre_fault_rows": 88920,
+          "rows": 173185,
+          "start_us": 1705529972000000
+        },
+        "metrics": {
+          "end_us": 1705531412000000,
+          "null_cells": 1,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705529972000000
+        },
+        "traces": {
+          "end_us": 1705531411944000,
+          "null_cells": 61157,
+          "outside_metric_window": 0,
+          "post_fault_rows": 192113,
+          "pre_fault_rows": 202908,
+          "rows": 395021,
+          "start_us": 1705529972000018
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705531412000000,
+      "window_start_us": 1705529972000000
+    },
+    {
+      "incident_id": "i_3d790b066e68647e",
+      "incident_time_us": 1705533073000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705533793000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 83383,
+          "pre_fault_rows": 88792,
+          "rows": 172175,
+          "start_us": 1705532353000000
+        },
+        "metrics": {
+          "end_us": 1705533793000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705532353000000
+        },
+        "traces": {
+          "end_us": 1705533792881999,
+          "null_cells": 60940,
+          "outside_metric_window": 0,
+          "post_fault_rows": 190505,
+          "pre_fault_rows": 203992,
+          "rows": 394497,
+          "start_us": 1705532353000110
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705533793000000,
+      "window_start_us": 1705532353000000
+    },
+    {
+      "incident_id": "i_4f496d56403a687c",
+      "incident_time_us": 1705398242000000,
+      "metric_columns": 71,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705398962000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 43118,
+          "pre_fault_rows": 88790,
+          "rows": 131908,
+          "start_us": 1705397522000000
+        },
+        "metrics": {
+          "end_us": 1705398962000000,
+          "null_cells": 3,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705397522000000
+        },
+        "traces": {
+          "end_us": 1705398961872640,
+          "null_cells": 47138,
+          "outside_metric_window": 0,
+          "post_fault_rows": 102306,
+          "pre_fault_rows": 201529,
+          "rows": 303835,
+          "start_us": 1705397522237458
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705398962000000,
+      "window_start_us": 1705397522000000
+    },
+    {
+      "incident_id": "i_a13d44758c603c0e",
+      "incident_time_us": 1705540396000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705541116000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 89656,
+          "pre_fault_rows": 89119,
+          "rows": 178775,
+          "start_us": 1705539676000000
+        },
+        "metrics": {
+          "end_us": 1705541116000000,
+          "null_cells": 19,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705539676000000
+        },
+        "traces": {
+          "end_us": 1705541115514233,
+          "null_cells": 62955,
+          "outside_metric_window": 0,
+          "post_fault_rows": 203963,
+          "pre_fault_rows": 203737,
+          "rows": 407700,
+          "start_us": 1705539676151453
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705541116000000,
+      "window_start_us": 1705539676000000
+    },
+    {
+      "incident_id": "i_5ec9db132e166f5d",
+      "incident_time_us": 1705542843000000,
+      "metric_columns": 74,
+      "schema_version": 1,
+      "services_by_source": {
+        "logs": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "metrics": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "frontend-external",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "redis",
+          "shippingservice"
+        ],
+        "traces": [
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "frontend",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ]
+      },
+      "sources": {
+        "logs": {
+          "end_us": 1705543563000000,
+          "null_cells": 0,
+          "outside_metric_window": 0,
+          "post_fault_rows": 88513,
+          "pre_fault_rows": 88740,
+          "rows": 177253,
+          "start_us": 1705542123000000
+        },
+        "metrics": {
+          "end_us": 1705543563000000,
+          "null_cells": 4,
+          "outside_metric_window": 0,
+          "post_fault_rows": 721,
+          "pre_fault_rows": 720,
+          "rows": 1441,
+          "start_us": 1705542123000000
+        },
+        "traces": {
+          "end_us": 1705543562939468,
+          "null_cells": 62906,
+          "outside_metric_window": 0,
+          "post_fault_rows": 203054,
+          "pre_fault_rows": 203859,
+          "rows": 406913,
+          "start_us": 1705542123000999
+        }
+      },
+      "time_unit": "unix_microseconds_utc",
+      "window_end_us": 1705543563000000,
+      "window_start_us": 1705542123000000
+    }
+  ],
+  "failed": 0,
+  "failures": [],
+  "passed": 90,
+  "source_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e"
+}

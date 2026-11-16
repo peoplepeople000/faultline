@@ -1,0 +1,24 @@
+{
+  "LLM_experiments_run": 0,
+  "clean_environment_real_examples": "inspect_incident.py and lookup_evidence.py passed on a real stale view; missing-view lookup passed",
+  "clean_environment_tests_passed": 25,
+  "dependency_check": "pip check passed in primary and clean environments",
+  "incidents_with_traces_outside_metric_window": 22,
+  "metric_null_cells": 35333,
+  "normalized_rows": {
+    "logs": 15053223,
+    "metrics": 128742,
+    "traces": 34461235
+  },
+  "platform": "macOS arm64",
+  "python_version": "3.10.10",
+  "raw_bytes": 922514305,
+  "raw_files_verified": 361,
+  "removed_logs": 1785746,
+  "stale_changed_cells": 356397,
+  "stale_columns_skipped_no_prefault_value": 8,
+  "tested_code_commit": "f13972c266923e9b1f4813bd0a987b8df340f3cd",
+  "trace_null_cells": 5367772,
+  "traces_outside_metric_window": 42993,
+  "unit_tests_passed": 25
+}

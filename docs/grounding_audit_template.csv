@@ -1,0 +1,1 @@
+incident_id,condition,system,reviewer,evidence_ids,ids_exist,time_relevant,service_relationship,support_verdict,contradicting_evidence,insufficient_evidence,agent_top_service,agent_abstain,verifier_decision,review_before_ground_truth,root_correct_after_unblinding,notes
