@@ -4,6 +4,77 @@ import math
 import numpy as np
 from .contracts import Diagnosis
 from .experiment import select_cases
+from .common import digest
+import json
+
+
+def score_b1_results(results, manifest, config, *, selection='pilot'):
+    """Strict descriptive B1 scoring; no fabricated B2/B3 pairs or effect estimates.
+
+    Incomplete/failed runs are rejected, as in paired scoring. Failures must be
+    inventoried separately; they cannot be silently removed to obtain a score.
+    """
+    cases = {r['incident_id']: r for r in select_cases(manifest, selection)}
+    conditions = config['conditions']
+    if not cases or not conditions or len(set(conditions)) != len(conditions):
+        raise ValueError('Empty or duplicate evaluation selection')
+    config_hash = digest(json.dumps(config, sort_keys=True))
+    expected = {(iid, condition) for iid in cases for condition in conditions}
+    table = {}
+    for row in results:
+        key = (row['incident_id'], row['condition'])
+        if row['system'] != 'B1' or key not in expected or key in table:
+            raise ValueError('Unexpected or duplicate B1 run')
+        if row['manifest_sha256'] != manifest['manifest_sha256'] or row['config_sha256'] != config_hash:
+            raise ValueError('Result provenance mismatch')
+        if row['status'] != 'ok':
+            raise ValueError('Failed runs cannot be silently excluded from B1 scoring')
+        diagnosis = Diagnosis(**row['diagnosis'])
+        for field in ('input_tokens', 'output_tokens', 'tool_calls', 'latency_seconds', 'estimated_cost_usd'):
+            value = row['usage'].get(field)
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ValueError('Invalid or unknown usage')
+        table[key] = (diagnosis, row['usage'])
+    if set(table) != expected:
+        raise ValueError('Incomplete B1 selection')
+    report = {'selection': selection, 'system': 'B1', 'manifest_sha256': manifest['manifest_sha256'],
+              'config_sha256': config_hash, 'unique_incidents': len(cases),
+              'service_fault_groups': len({r['group_id'] for r in cases.values()}), 'by_condition': {}}
+    for condition in [*conditions, 'all_conditions']:
+        keys = sorted(k for k in expected if condition == 'all_conditions' or k[1] == condition)
+        n = len(keys)
+        correct = answered = correct_answered = unsafe = flagged = 0
+        for key in keys:
+            d, _ = table[key]
+            is_correct = d.top_service == cases[key[0]]['root_cause_service']
+            correct += is_correct
+            answered += not d.abstain
+            correct_answered += is_correct and not d.abstain
+            unsafe += not is_correct and not d.abstain
+            flagged += d.unreliable_evidence
+        usages = [table[k][1] for k in keys]
+        times = [u['latency_seconds'] for u in usages]
+        report['by_condition'][condition] = {
+            'n': n, 'correct': correct, 'answered': answered, 'correct_answered': correct_answered,
+            'wrong_definitive': unsafe, 'flagged': flagged, 'top1_accuracy': correct/n,
+            'unsafe_diagnosis_rate': unsafe/n, 'coverage': answered/n,
+            'answered_case_precision': correct_answered/answered if answered else None,
+            'unreliable_flag_rate': flagged/n,
+            'total_usage': {field: sum(u[field] for u in usages)
+                            for field in ('input_tokens', 'output_tokens', 'tool_calls', 'estimated_cost_usd')},
+            'mean_latency_seconds': float(np.mean(times)),
+            'median_latency_seconds': float(np.median(times)),
+            'p95_latency_seconds': float(np.quantile(times, .95)),
+        }
+    report['limitations'] = [
+        'Descriptive development results, not held-out performance.',
+        'Condition variants are paired observations, not independent incidents.',
+        'All-conditions rates equally weight the configured synthetic conditions.',
+        'No B2/B3 comparison or verifier effectiveness has been measured.',
+        'Valid citation IDs do not establish factual or causal support.',
+        'Unreliable-evidence flags are not proof of detecting injected corruption.',
+    ]
+    return report
 
 
 def score_results(results, manifest, *, selection='pilot', conditions=('clean','missing_logs','stale_metrics'),
