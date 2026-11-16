@@ -202,6 +202,23 @@ execution/configuration integration belongs to the next stage; do not insert fak
 B2/B3 rows to score B1. Preview and test-double outputs must never appear as real
 Milestone 3 results. Execution can send private telemetry to the selected API.
 
+### Completed Luna development pilot
+
+The first full B1 pilot contains 30 real calls, 29 accepted outputs and one
+invalid-citation rejection. Read [the results and failure analysis](docs/b1_luna_pilot_report.md)
+and [aggregate provenance](docs/results/b1_luna_pilot_v1.json). A raw-decision audit
+separates correct candidate selection from citation acceptance; it never repairs
+or replaces failed records. Strict scoring remains unchanged.
+
+```bash
+# Audit all original decisions, including rejected application outputs.
+python scripts/audit_b1_results.py outputs/b1-luna-pilot-v1
+# Strict B1 scoring: intentionally rejects this v1 run's failed citation row.
+python scripts/score_b1_results.py outputs/b1-luna-pilot-v1
+```
+
+These are development findings, not held-out results or evidence of B3 benefit.
+
 ## What teammates implement next
 
 Ta-Chun: validate B1 on the selected provider, then B2, tool adapters, trajectories
