@@ -141,9 +141,10 @@ actual provider usage; no tokenizer or total-token enforcement is claimed here.
 `--max-summary-bytes`, `--records-per-source` (per service, maximum 100), and
 `--max-output-tokens` are recorded in each run configuration.
 
-For a real run, explicitly select a provider/model and set `FAULTLINE_API_KEY`
+For a real run, explicitly select a provider/model and set `OPENAI_API_KEY`
 privately in your shell. Never commit the key. Set `FAULTLINE_MODEL` to your
-chosen model ID. Only the following explicit flag sends data to the API:
+chosen model ID. To use another key variable, specify `--api-key-env VARIABLE_NAME`.
+Only the following explicit flag sends data to the API:
 
 ```bash
 faultline b1 --execute --model "$FAULTLINE_MODEL" --output outputs/b1-run

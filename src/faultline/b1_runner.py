@@ -106,7 +106,7 @@ def add_parser(sub):
     p.add_argument('--execute', action='store_true', help='Actually send telemetry to the configured API')
     p.add_argument('--model')
     p.add_argument('--base-url', default='https://api.openai.com/v1')
-    p.add_argument('--api-key-env', default='FAULTLINE_API_KEY')
+    p.add_argument('--api-key-env', default='OPENAI_API_KEY')
     p.add_argument('--temperature', type=float, default=None)
     p.add_argument('--max-summary-bytes', type=int, default=24000)
     p.add_argument('--records-per-source', type=int, default=2)
