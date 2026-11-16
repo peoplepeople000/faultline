@@ -7,7 +7,7 @@ from .experiment import select_cases
 
 
 def score_results(results, manifest, *, selection='pilot', conditions=('clean','missing_logs','stale_metrics'),
-                  bootstrap_samples=2000, seed=20261115):
+                  bootstrap_samples=2000, seed=20261115, expected_config_sha256=None):
     cases = {r['incident_id']: r for r in select_cases(manifest, selection)}
     conditions = tuple(conditions)
     if not cases or not conditions or len(set(conditions)) != len(conditions):
@@ -20,6 +20,10 @@ def score_results(results, manifest, *, selection='pilot', conditions=('clean','
         raise ValueError('Complete B2 and B3 required; B1 is optional')
     tables = {s: {} for s in systems}
     for row in results:
+        if row.get('manifest_sha256') != manifest['manifest_sha256']:
+            raise ValueError('Result uses a different or unspecified case manifest')
+        if expected_config_sha256 is not None and row.get('config_sha256') != expected_config_sha256:
+            raise ValueError('Result uses a different or unspecified experiment config')
         key = (row['incident_id'], row['condition'])
         if key not in expected or key in tables[row['system']]:
             raise ValueError('Unexpected or duplicate incident/condition/system row')
@@ -56,6 +60,10 @@ def score_results(results, manifest, *, selection='pilot', conditions=('clean','
                                'unreliable_flag_rate': sum(v['flagged'] for v in values)/n,
                                'usage_mean': {f: sum(v['usage'][f] for v in values)/n for f in values[0]['usage']
                                               if f in ('input_tokens','output_tokens','tool_calls','latency_seconds','estimated_cost_usd')}}
+        if condition != 'all_conditions':
+            for system in summary:
+                label = 'clean_false_alarm_rate' if condition == 'clean' else 'corruption_detection_recall'
+                summary[system][label] = summary[system]['unreliable_flag_rate']
         groups = sorted({cases[k[0]]['group_id'] for k in keys})
         grouped_keys = [[k for k in keys if cases[k[0]]['group_id'] == group] for group in groups]
         rng = np.random.default_rng(seed)

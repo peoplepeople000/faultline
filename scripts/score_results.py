@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from faultline.common import write_json
+from faultline.common import write_json, digest
 from faultline.evaluation import score_results
 
 p = argparse.ArgumentParser()
@@ -15,6 +15,7 @@ a = p.parse_args()
 config = json.loads(a.config.read_text())
 rows = [json.loads(line) for line in a.results.read_text().splitlines() if line.strip()]
 report = score_results(rows, json.loads(a.manifest.read_text()), selection=a.selection,
-                       conditions=config['conditions'], seed=config['seed'])
+                       conditions=config['conditions'], seed=config['seed'],
+                       expected_config_sha256=digest(json.dumps(config, sort_keys=True)))
 write_json(a.output, report)
 print(f'Scored {len(rows)} records; wrote {a.output}')

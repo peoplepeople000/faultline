@@ -42,7 +42,26 @@ def build_manifest(index: pd.DataFrame, revision: str, seed=20261115):
     return manifest
 
 
+def validate_manifest(manifest):
+    payload = {k: v for k, v in manifest.items() if k != 'manifest_sha256'}
+    if digest(json.dumps(payload, sort_keys=True)) != manifest['manifest_sha256']:
+        raise ValueError('Case manifest content does not match its frozen hash')
+    rows = manifest['cases']
+    if len({r['incident_id'] for r in rows}) != len(rows):
+        raise ValueError('Duplicate incident IDs')
+    groups = {}
+    for row in rows:
+        if row['split'] not in ('development', 'held_out'):
+            raise ValueError('Unknown case split')
+        if row['pilot'] and row['split'] != 'development':
+            raise ValueError('Pilot must be development-only')
+        previous = groups.setdefault(row['group_id'], row['split'])
+        if previous != row['split']:
+            raise ValueError('Repeated service-fault group crosses splits')
+
+
 def select_cases(manifest, selection):
+    validate_manifest(manifest)
     if selection not in ('pilot', 'development', 'held_out', 'all'):
         raise ValueError('Unknown selection')
     return [r for r in manifest['cases'] if selection == 'all' or

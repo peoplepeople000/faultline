@@ -61,3 +61,11 @@ def test_unsupported_config_is_rejected():
     c['stale_metrics']['value'] = 'median'
     with pytest.raises(ValueError):
         validate_config(c)
+
+
+def test_frozen_manifest_tampering_rejected():
+    from faultline.experiment import select_cases
+    manifest = json.loads(Path('manifests/cases.json').read_text())
+    manifest['cases'][0]['split'] = 'held_out'
+    with pytest.raises(ValueError, match='hash'):
+        select_cases(manifest, 'pilot')
