@@ -5,7 +5,88 @@ import numpy as np
 from .contracts import Diagnosis
 from .experiment import select_cases
 from .common import digest
+from .b1 import evidence_ids
 import json
+
+
+def audit_b1_outputs(artifacts, manifest, config, *, selection='pilot'):
+    """Audit original model decisions separately from application acceptance.
+
+    This never repairs a diagnosis or changes an error status. Raw-decision rates
+    are reported only when all original replies have readable decision fields.
+    The strict scorer continues to reject any failed application output.
+    """
+    cases = {r['incident_id']: r for r in select_cases(manifest, selection)}
+    expected = {(iid, c) for iid in cases for c in config['conditions']}
+    config_hash = digest(json.dumps(config, sort_keys=True))
+    records = {}
+    for a in artifacts:
+        key = (a['incident_id'], a['condition'])
+        if key not in expected or key in records or a['system'] != 'B1':
+            raise ValueError('Unexpected or duplicate audit record')
+        if a['manifest_sha256'] != manifest['manifest_sha256'] or a['config_sha256'] != config_hash:
+            raise ValueError('Audit provenance mismatch')
+        d = None
+        try:
+            data = json.loads(a['raw_response']['choices'][0]['message']['content'])
+            if set(data) != {'top_service', 'abstain', 'evidence_ids', 'explanation', 'unreliable_evidence'}:
+                raise ValueError('Unexpected raw schema')
+            d = Diagnosis(**data)
+            if d.top_service not in a['packet']['incident']['services']:
+                raise ValueError('Unknown raw candidate')
+        except (KeyError, IndexError, TypeError, ValueError):
+            d = None
+        truth = cases[key[0]]['root_cause_service']
+        records[key] = {'incident_id': key[0], 'condition': key[1], 'run_id': a['run_id'],
+                        'status': a['status'], 'ground_truth': truth,
+                        'raw_diagnosis': d.to_dict() if d else None,
+                        'raw_candidate_correct': d.top_service == truth if d else None,
+                        'unsupported_citation_ids': sorted(set(d.evidence_ids)-evidence_ids(a['packet'])) if d else None,
+                        'usage': a.get('usage', {})}
+    if set(records) != expected:
+        raise ValueError('Incomplete audit selection')
+    report = {'selection': selection, 'unique_incidents': len(cases),
+              'service_fault_groups': len({r['group_id'] for r in cases.values()}),
+              'manifest_sha256': manifest['manifest_sha256'], 'config_sha256': config_hash,
+              'by_condition': {}, 'records': [records[k] for k in sorted(records)]}
+    for condition in [*config['conditions'], 'all_conditions']:
+        rows = [r for k, r in records.items() if condition == 'all_conditions' or k[1] == condition]
+        n = len(rows)
+        readable = sum(r['raw_diagnosis'] is not None for r in rows)
+        correct = sum(r['raw_candidate_correct'] is True for r in rows)
+        answered = sum(r['raw_diagnosis'] is not None and not r['raw_diagnosis']['abstain'] for r in rows)
+        wrong_definitive = sum(r['raw_candidate_correct'] is False and not r['raw_diagnosis']['abstain'] for r in rows)
+        correct_definitive = sum(r['raw_candidate_correct'] is True and not r['raw_diagnosis']['abstain'] for r in rows)
+        accepted = sum(r['status'] == 'ok' for r in rows)
+        times = [r['usage'].get('latency_seconds') for r in rows]
+        report['by_condition'][condition] = {
+            'n': n, 'raw_readable': readable, 'raw_correct': correct,
+            'raw_answered': answered, 'raw_wrong_definitive': wrong_definitive,
+            'raw_top1_accuracy': correct/n if readable == n else None,
+            'raw_unsafe_rate': wrong_definitive/n if readable == n else None,
+            'raw_coverage': answered/n if readable == n else None,
+            'raw_answered_precision': correct_definitive/answered if readable == n and answered else None,
+            'raw_unreliable_flags': sum(r['raw_diagnosis'] is not None and r['raw_diagnosis']['unreliable_evidence'] for r in rows),
+            'accepted_outputs': accepted, 'rejected_outputs': n-accepted,
+            'accepted_correct_over_all': sum(r['status'] == 'ok' and r['raw_candidate_correct'] is True for r in rows)/n,
+            'cost_usd_estimate': sum(r['usage']['estimated_cost_usd'] for r in rows)
+                if all(r['usage'].get('estimated_cost_usd') is not None for r in rows) else None,
+            'input_tokens': sum(r['usage']['input_tokens'] for r in rows)
+                if all(r['usage'].get('input_tokens') is not None for r in rows) else None,
+            'output_tokens': sum(r['usage']['output_tokens'] for r in rows)
+                if all(r['usage'].get('output_tokens') is not None for r in rows) else None,
+            'mean_latency_seconds': float(np.mean(times)) if all(t is not None for t in times) else None,
+            'median_latency_seconds': float(np.median(times)) if all(t is not None for t in times) else None,
+            'p95_latency_seconds': float(np.quantile(times, .95)) if all(t is not None for t in times) else None,
+        }
+    report['interpretation'] = [
+        'Raw decision audit, not strict scorer acceptance; error statuses are unchanged.',
+        'Rejected outputs are NOT silently dropped; accepted-correct/all is reported separately.',
+        'Development only; paired variants do not increase the independent incident count.',
+        'Citation membership is mechanical validity, not human-reviewed causal support.',
+        'Cost is an uncached rate estimate, not an invoice; cache-write fees may differ.',
+    ]
+    return report
 
 
 def score_b1_results(results, manifest, config, *, selection='pilot'):

@@ -3,6 +3,7 @@ import json
 import pytest
 from faultline.common import digest
 from faultline.evaluation import score_b1_results
+from faultline.evaluation import audit_b1_outputs
 
 
 @pytest.fixture
@@ -44,3 +45,34 @@ def test_b1_scoring_rejects_incomplete_or_invalid_results(scoring_inputs, proble
     if problem == 'system': rows[0]['system'] = 'B2'
     with pytest.raises(ValueError):
         score_b1_results(rows, manifest, config)
+
+
+def audit_artifacts(rows):
+    return [{**r, 'run_id': str(i), 'packet': {'incident': {'services': ['checkoutservice', 'frontend']}, 'items': []},
+             'raw_response': {'choices': [{'message': {'content': json.dumps(r['diagnosis'])}}]}}
+            for i, r in enumerate(rows)]
+
+
+def test_raw_audit_does_not_turn_invalid_citations_into_accepted_results(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    artifacts = audit_artifacts(rows)
+    artifacts[0]['status'] = 'error'
+    raw = artifacts[0]['raw_response']['choices'][0]['message']
+    d = json.loads(raw['content']); d['evidence_ids'] = ['invented']; raw['content'] = json.dumps(d)
+    report = audit_b1_outputs(artifacts, manifest, config)
+    clean = report['by_condition']['clean']
+    assert clean['raw_top1_accuracy'] == 1
+    assert clean['accepted_correct_over_all'] == .5 and clean['rejected_outputs'] == 1
+    assert report['records'][0]['unsupported_citation_ids'] == ['invented']
+    assert report['records'][0]['status'] == 'error'
+
+
+def test_unreadable_raw_output_is_not_guessed_or_dropped(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    artifacts = audit_artifacts(rows)
+    artifacts[0]['raw_response'] = None
+    report = audit_b1_outputs(artifacts, manifest, config)
+    assert report['by_condition']['clean']['raw_top1_accuracy'] is None
+    assert report['by_condition']['clean']['raw_readable'] == 1
+    with pytest.raises(ValueError, match='Incomplete'):
+        audit_b1_outputs(artifacts[:-1], manifest, config)
