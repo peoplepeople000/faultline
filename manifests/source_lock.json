@@ -1,0 +1,2265 @@
+{
+  "cases": [
+    "re2ob_checkoutservice_cpu_1",
+    "re2ob_checkoutservice_cpu_2",
+    "re2ob_checkoutservice_cpu_3",
+    "re2ob_checkoutservice_delay_1",
+    "re2ob_checkoutservice_delay_2",
+    "re2ob_checkoutservice_delay_3",
+    "re2ob_checkoutservice_disk_1",
+    "re2ob_checkoutservice_disk_2",
+    "re2ob_checkoutservice_disk_3",
+    "re2ob_checkoutservice_loss_1",
+    "re2ob_checkoutservice_loss_2",
+    "re2ob_checkoutservice_loss_3",
+    "re2ob_checkoutservice_mem_1",
+    "re2ob_checkoutservice_mem_2",
+    "re2ob_checkoutservice_mem_3",
+    "re2ob_checkoutservice_socket_1",
+    "re2ob_checkoutservice_socket_2",
+    "re2ob_checkoutservice_socket_3",
+    "re2ob_currencyservice_cpu_1",
+    "re2ob_currencyservice_cpu_2",
+    "re2ob_currencyservice_cpu_3",
+    "re2ob_currencyservice_delay_1",
+    "re2ob_currencyservice_delay_2",
+    "re2ob_currencyservice_delay_3",
+    "re2ob_currencyservice_disk_1",
+    "re2ob_currencyservice_disk_2",
+    "re2ob_currencyservice_disk_3",
+    "re2ob_currencyservice_loss_1",
+    "re2ob_currencyservice_loss_2",
+    "re2ob_currencyservice_loss_3",
+    "re2ob_currencyservice_mem_1",
+    "re2ob_currencyservice_mem_2",
+    "re2ob_currencyservice_mem_3",
+    "re2ob_currencyservice_socket_1",
+    "re2ob_currencyservice_socket_2",
+    "re2ob_currencyservice_socket_3",
+    "re2ob_emailservice_cpu_1",
+    "re2ob_emailservice_cpu_2",
+    "re2ob_emailservice_cpu_3",
+    "re2ob_emailservice_delay_1",
+    "re2ob_emailservice_delay_2",
+    "re2ob_emailservice_delay_3",
+    "re2ob_emailservice_disk_1",
+    "re2ob_emailservice_disk_2",
+    "re2ob_emailservice_disk_3",
+    "re2ob_emailservice_loss_1",
+    "re2ob_emailservice_loss_2",
+    "re2ob_emailservice_loss_3",
+    "re2ob_emailservice_mem_1",
+    "re2ob_emailservice_mem_2",
+    "re2ob_emailservice_mem_3",
+    "re2ob_emailservice_socket_1",
+    "re2ob_emailservice_socket_2",
+    "re2ob_emailservice_socket_3",
+    "re2ob_productcatalogservice_cpu_1",
+    "re2ob_productcatalogservice_cpu_2",
+    "re2ob_productcatalogservice_cpu_3",
+    "re2ob_productcatalogservice_delay_1",
+    "re2ob_productcatalogservice_delay_2",
+    "re2ob_productcatalogservice_delay_3",
+    "re2ob_productcatalogservice_disk_1",
+    "re2ob_productcatalogservice_disk_2",
+    "re2ob_productcatalogservice_disk_3",
+    "re2ob_productcatalogservice_loss_1",
+    "re2ob_productcatalogservice_loss_2",
+    "re2ob_productcatalogservice_loss_3",
+    "re2ob_productcatalogservice_mem_1",
+    "re2ob_productcatalogservice_mem_2",
+    "re2ob_productcatalogservice_mem_3",
+    "re2ob_productcatalogservice_socket_1",
+    "re2ob_productcatalogservice_socket_2",
+    "re2ob_productcatalogservice_socket_3",
+    "re2ob_recommendationservice_cpu_1",
+    "re2ob_recommendationservice_cpu_2",
+    "re2ob_recommendationservice_cpu_3",
+    "re2ob_recommendationservice_delay_1",
+    "re2ob_recommendationservice_delay_2",
+    "re2ob_recommendationservice_delay_3",
+    "re2ob_recommendationservice_disk_1",
+    "re2ob_recommendationservice_disk_2",
+    "re2ob_recommendationservice_disk_3",
+    "re2ob_recommendationservice_loss_1",
+    "re2ob_recommendationservice_loss_2",
+    "re2ob_recommendationservice_loss_3",
+    "re2ob_recommendationservice_mem_1",
+    "re2ob_recommendationservice_mem_2",
+    "re2ob_recommendationservice_mem_3",
+    "re2ob_recommendationservice_socket_1",
+    "re2ob_recommendationservice_socket_2",
+    "re2ob_recommendationservice_socket_3"
+  ],
+  "files": [
+    {
+      "git_blob_sha1": "aac68fc775c2fe3fb16ee9f5c0f73fe5d0b7938d",
+      "path": "cases.parquet",
+      "sha256": "c49a288920dbba2e8e724679a14636d5c7eb2b45426bba14007ef79a6c0ab1bb",
+      "size": 29500
+    },
+    {
+      "git_blob_sha1": "4b8179e0c4864905c38ab7c53d702b44d0f8e714",
+      "path": "re2ob_checkoutservice_cpu_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "ffda5e3ab8ff333a3709cdcd7a949b7d44c71aa9",
+      "path": "re2ob_checkoutservice_cpu_1/logs.parquet",
+      "sha256": "e1a25e50c8b0beae4b2886df54d86d2f28877d0b611fed98411e9c0b0c77dad3",
+      "size": 336876
+    },
+    {
+      "git_blob_sha1": "49e555ec30718b354739b5136a0613a71255d18d",
+      "path": "re2ob_checkoutservice_cpu_1/metrics.parquet",
+      "sha256": "f46b3d354b234e37c424f54a005329b61aac83d15dcdd46b5642e55f390ab25a",
+      "size": 157212
+    },
+    {
+      "git_blob_sha1": "9b1541aa71e53d3c4e9413ff63db068773df95ba",
+      "path": "re2ob_checkoutservice_cpu_1/traces.parquet",
+      "sha256": "56ca8f6dbeb76fab2d33faeca54bce8f40e9c5491ebd76404ebb2dfd83409367",
+      "size": 10146857
+    },
+    {
+      "git_blob_sha1": "97df034d8a321b9854df713358e3fe07d08b80dd",
+      "path": "re2ob_checkoutservice_cpu_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "b0cdf6a4d013d7957a2588c3bb54e75e05f8f8cb",
+      "path": "re2ob_checkoutservice_cpu_2/logs.parquet",
+      "sha256": "36fd5701f2d6e1f2d93131985d6feae5e284bdcbb21828ef9f3e90271a79f6b7",
+      "size": 191241
+    },
+    {
+      "git_blob_sha1": "7f64e9330635fbc4330f9eedce4bab68d5d4b33f",
+      "path": "re2ob_checkoutservice_cpu_2/metrics.parquet",
+      "sha256": "11f2df96b6b2b60a9600bacd8d3163b2f31a614aa756c19adfc51a41bcbebfc7",
+      "size": 127755
+    },
+    {
+      "git_blob_sha1": "f1b232c262b7d8ed91d8c45454d3ffbc14219b3f",
+      "path": "re2ob_checkoutservice_cpu_2/traces.parquet",
+      "sha256": "f833e959286b706b60307fc3beca2980f26a0dda62782362dbcb34e7f696b3d1",
+      "size": 5426555
+    },
+    {
+      "git_blob_sha1": "56689ddcf6294694f659b71fa6f41ab6c1163c1c",
+      "path": "re2ob_checkoutservice_cpu_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "43464481f2bafcf26311c2ed671b85b2de03d956",
+      "path": "re2ob_checkoutservice_cpu_3/logs.parquet",
+      "sha256": "355576dcfc9ec58a5ae268cf8810f586664a2cb45cb591f0c5c2ab212404ef31",
+      "size": 337942
+    },
+    {
+      "git_blob_sha1": "5df3afd7024144fa2c15d3e80f831540d0a9d63c",
+      "path": "re2ob_checkoutservice_cpu_3/metrics.parquet",
+      "sha256": "ad82f59a98501f4f634fe30bed508cabb0f4a809993c165fb5aa2f340c64b692",
+      "size": 158238
+    },
+    {
+      "git_blob_sha1": "a6610f0e61b5d34db9647e6b17f7be1a7d0007fe",
+      "path": "re2ob_checkoutservice_cpu_3/traces.parquet",
+      "sha256": "95545a9293d2603db3739474739c6e0dde3de2a8c6e29361393b3a5346137005",
+      "size": 10221848
+    },
+    {
+      "git_blob_sha1": "ac78589b4127ea2c4c889cf19032f30c1091d1d8",
+      "path": "re2ob_checkoutservice_delay_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "05c2845cbb3ed38222bfa01d397db97fada4f65f",
+      "path": "re2ob_checkoutservice_delay_1/logs.parquet",
+      "sha256": "f3645724f7c021ba532deea938049a575b75d265e1e0535038f5ea5fbb854b16",
+      "size": 350672
+    },
+    {
+      "git_blob_sha1": "635011e97d4e8b49dcc3051d510cef32f0005d28",
+      "path": "re2ob_checkoutservice_delay_1/metrics.parquet",
+      "sha256": "3a428e2e4792c6ceecd1e47c770477887b7c14c175347ac52b28011595d23088",
+      "size": 161729
+    },
+    {
+      "git_blob_sha1": "eaee3b2265d2bd9da5abad06681d62aa3c23f9cb",
+      "path": "re2ob_checkoutservice_delay_1/traces.parquet",
+      "sha256": "a86818c7ab72aa360c3d81aafd9c4dc6a4da0ef75204cbf3a0c70d07a1fd44da",
+      "size": 10233639
+    },
+    {
+      "git_blob_sha1": "eeb3a483acdff62c156dbc9d61ddfa0274121a82",
+      "path": "re2ob_checkoutservice_delay_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "10f46da6b7f39f08b87d4f8419251b48754c4f9a",
+      "path": "re2ob_checkoutservice_delay_2/logs.parquet",
+      "sha256": "d7ad77c5bd782c7a2793a9526727fda2135535cea371ef4290dcbe1860824ca1",
+      "size": 334150
+    },
+    {
+      "git_blob_sha1": "a60291088de91f88750f708244a9a2141a645d0c",
+      "path": "re2ob_checkoutservice_delay_2/metrics.parquet",
+      "sha256": "6c7d7e5038844fc6e3e66ae2561d57ba1bbb8c9950b8017433bfa5791daa269a",
+      "size": 159560
+    },
+    {
+      "git_blob_sha1": "1914c8dcfd89873d88e28ebd33a5ffd42455f60e",
+      "path": "re2ob_checkoutservice_delay_2/traces.parquet",
+      "sha256": "7280e269cfc28daa5bc6e44b184ec430996295dd203f55fc2d8fabfff289c02c",
+      "size": 10149026
+    },
+    {
+      "git_blob_sha1": "b303f688cf4b8f9b4a0dd4e73962b32099999be2",
+      "path": "re2ob_checkoutservice_delay_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "20b96ff65ee30cb0e3376252a1c1af1fd9cc2493",
+      "path": "re2ob_checkoutservice_delay_3/logs.parquet",
+      "sha256": "9b311baa1d2e7cf9910c68a83b87c6220f719d7dd7d1472d4d759ac51be38559",
+      "size": 345667
+    },
+    {
+      "git_blob_sha1": "3a3250b76e643ee1418c6260d646712c59e05b23",
+      "path": "re2ob_checkoutservice_delay_3/metrics.parquet",
+      "sha256": "7fc076f546364b1f5c99701eb4c40756ebcedc3e841b5750f7bf8f9d4bf15a0a",
+      "size": 160840
+    },
+    {
+      "git_blob_sha1": "6503f961f09cd8aba7072d1ec7956a46d3f1a7a9",
+      "path": "re2ob_checkoutservice_delay_3/traces.parquet",
+      "sha256": "6e12fbdf92a66fab23bfe24342c3829038d847e751b8b5fd6dc224ef5d62c5e4",
+      "size": 10221446
+    },
+    {
+      "git_blob_sha1": "7f0eeaa261b2b14bbb45eb6b6f1aa46edd7a5e04",
+      "path": "re2ob_checkoutservice_disk_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f89bd53e6f7621a76ea013eb985be05012157efc",
+      "path": "re2ob_checkoutservice_disk_1/logs.parquet",
+      "sha256": "3cfb89674c2c90a7ced30df521fa7df552bad5ede2a9e48ef7fd5eb994ae7f5b",
+      "size": 334514
+    },
+    {
+      "git_blob_sha1": "b8b5da3c1251f18859591dd94abe216c91305913",
+      "path": "re2ob_checkoutservice_disk_1/metrics.parquet",
+      "sha256": "df715e01d9bdf3e6d89b1381737fc87766c806134672632adbd9ee4c27262a48",
+      "size": 160614
+    },
+    {
+      "git_blob_sha1": "d9accc1f80127a2ce44466fcc5aa68c2cff6f4b1",
+      "path": "re2ob_checkoutservice_disk_1/traces.parquet",
+      "sha256": "473bc25fb7eb659bb6492336a942aeca9416f234c87a1b09585ac7eccd2ca05c",
+      "size": 10107184
+    },
+    {
+      "git_blob_sha1": "ccc71606739ba77b5d7000ed94e2f967487d8f5e",
+      "path": "re2ob_checkoutservice_disk_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "23d9473473dc091a85b3d387e6ac075578e40a72",
+      "path": "re2ob_checkoutservice_disk_2/logs.parquet",
+      "sha256": "cc54ba80c871b76a2bfafebdcf377b29ef47c960b86347ada8edaed1bc26ebba",
+      "size": 344568
+    },
+    {
+      "git_blob_sha1": "00dec68eaa18fdc279c6324acf9fd2a025daa5df",
+      "path": "re2ob_checkoutservice_disk_2/metrics.parquet",
+      "sha256": "59b36387c7a66818e5545a7fab07060841a8d76e9cc93177906ff959c7a27220",
+      "size": 164778
+    },
+    {
+      "git_blob_sha1": "e23fefa43a4f25ea7a867b7c16ef2bae34545040",
+      "path": "re2ob_checkoutservice_disk_2/traces.parquet",
+      "sha256": "ffccbbc9a5f21d879efcae4c71147fce4974ba82ee37a1f03c79740083d446dd",
+      "size": 10232511
+    },
+    {
+      "git_blob_sha1": "c7d0d734e4a6a91e736f6fba2f6ebfcff881736d",
+      "path": "re2ob_checkoutservice_disk_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "16074fc7a1ab65002bb7fcc5a7efbeb2e427c68a",
+      "path": "re2ob_checkoutservice_disk_3/logs.parquet",
+      "sha256": "29c85c7dcf16d986d226b9f1b5565c97775c0cdc4efe5a564258fd2745bcd1c9",
+      "size": 342286
+    },
+    {
+      "git_blob_sha1": "d587972029f6c566d1cd0d355bede10e8d262fec",
+      "path": "re2ob_checkoutservice_disk_3/metrics.parquet",
+      "sha256": "5563e35b896144b6d5fc700a1048913857c136a0fae0558dbac6db11879be782",
+      "size": 162878
+    },
+    {
+      "git_blob_sha1": "a05ed70afd6eebb7127085b2b47e1d3e1f5be591",
+      "path": "re2ob_checkoutservice_disk_3/traces.parquet",
+      "sha256": "324303a04481f80c7f9259e30e5d1a97b9e1a2e4b82b573235de4ce3526497e4",
+      "size": 10269672
+    },
+    {
+      "git_blob_sha1": "fd5d3f5fa0fd6028107d244fca64ba071dea653b",
+      "path": "re2ob_checkoutservice_loss_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f892d2561aebe9243238885161aec234cc0e0549",
+      "path": "re2ob_checkoutservice_loss_1/logs.parquet",
+      "sha256": "507e1b6ef4388dfd9ca05121aacba51c2ee3bf188ba38990df49d8e0858c5b59",
+      "size": 329442
+    },
+    {
+      "git_blob_sha1": "32e33dd6126fdd61c3bff669b57f449d088c0ab8",
+      "path": "re2ob_checkoutservice_loss_1/metrics.parquet",
+      "sha256": "e9b26768fc98a5dfa694527a71e131450848e6c736f73c162ee17f9bf14a337b",
+      "size": 153741
+    },
+    {
+      "git_blob_sha1": "d6e2caf934a24b75b5fc289d028074a2b2324709",
+      "path": "re2ob_checkoutservice_loss_1/traces.parquet",
+      "sha256": "4ac9a4ca2bc346ca9713131b2a6f38967437014bfe6070807d3b31364fdb80be",
+      "size": 9984733
+    },
+    {
+      "git_blob_sha1": "28277fafd79345e9e36438ca985de86026a6421f",
+      "path": "re2ob_checkoutservice_loss_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "399d2ed06786af831f812e8c5a363f06cbda4f8b",
+      "path": "re2ob_checkoutservice_loss_2/logs.parquet",
+      "sha256": "e60eb8eec39b6edcf780d746e8148eb0fe36a692576603ddeb2323f478187b6c",
+      "size": 343011
+    },
+    {
+      "git_blob_sha1": "2666b6532b620cd841a6ec1cfd99da26ba58d32e",
+      "path": "re2ob_checkoutservice_loss_2/metrics.parquet",
+      "sha256": "73b48c73e9f51abfc33bcdaec00f105573cb4aa29e0a6e5bf4636581938bce2c",
+      "size": 158127
+    },
+    {
+      "git_blob_sha1": "1bb06076f9c883ed061bb532c97bcef8fc810a52",
+      "path": "re2ob_checkoutservice_loss_2/traces.parquet",
+      "sha256": "aff63f170543593cc282d1aff27d3825aa6e98e830e649f04f35200b1672f9bf",
+      "size": 10225405
+    },
+    {
+      "git_blob_sha1": "e7d72274eaacdf4ee24497ca34daa6a3341c1da4",
+      "path": "re2ob_checkoutservice_loss_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "03fab151bfaa9c167d865d3c1c3c916c0798868e",
+      "path": "re2ob_checkoutservice_loss_3/logs.parquet",
+      "sha256": "c012a01a24d3b95d02088dda52d9ba9c1c2b2ae62568759976b3c35bc1d5cf50",
+      "size": 340151
+    },
+    {
+      "git_blob_sha1": "23e1ab3f3a40683e5af91ea61fd99b082d05a765",
+      "path": "re2ob_checkoutservice_loss_3/metrics.parquet",
+      "sha256": "5ab4187e2220146eeb971899b0f7634bc465a884fd30ef4a477cbcc0c5866ce3",
+      "size": 171031
+    },
+    {
+      "git_blob_sha1": "d7932e3a842eaa51fe494d89ff988ac28185677d",
+      "path": "re2ob_checkoutservice_loss_3/traces.parquet",
+      "sha256": "fb202a1b992eb5fe116da572081bd9616312d2ff5e250ccf359a5c63c71abed6",
+      "size": 10145276
+    },
+    {
+      "git_blob_sha1": "680ac4e75ef8e808f115e27e79b6fca9d9bf1d0f",
+      "path": "re2ob_checkoutservice_mem_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "2f79680e0994cb8cdd82fc1af8e4a959b9554094",
+      "path": "re2ob_checkoutservice_mem_1/logs.parquet",
+      "sha256": "af5f8e086ac423727abbe07a45dfc3647cb8614e87cec2647f7f1b28b4262da4",
+      "size": 347965
+    },
+    {
+      "git_blob_sha1": "35171827117a888a47e02137e511c9cb346b4dc5",
+      "path": "re2ob_checkoutservice_mem_1/metrics.parquet",
+      "sha256": "761de264537cd3134834cca7cf90d230683a60d58ca0a0a35e538096e701383e",
+      "size": 158037
+    },
+    {
+      "git_blob_sha1": "9b9ee5fd44c0f14908f5add0413b7a54d59ce650",
+      "path": "re2ob_checkoutservice_mem_1/traces.parquet",
+      "sha256": "05b3971a30ddd08f70fc08f39380a551ec2d03672c9df9657ca728d3f9e745aa",
+      "size": 10277460
+    },
+    {
+      "git_blob_sha1": "2ff80704e9c8c5613c5d4c251f7e52a0abae3d05",
+      "path": "re2ob_checkoutservice_mem_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "d644ee7c9ffa3c51608b2a11afa97ac8e9850a1c",
+      "path": "re2ob_checkoutservice_mem_2/logs.parquet",
+      "sha256": "3d9d0173cc3e10e00bfe6d3c28953a585b4b9848540ad4aaa5e9d1c5b3aaa850",
+      "size": 215831
+    },
+    {
+      "git_blob_sha1": "223168cad94b59e62312bde32380ae0b3c41c36a",
+      "path": "re2ob_checkoutservice_mem_2/metrics.parquet",
+      "sha256": "056254dfdea1f1ec385e513331db82cb99fa8ce2a28a808d37776fc5d4bb951d",
+      "size": 130707
+    },
+    {
+      "git_blob_sha1": "3d5e98a41dfbd13a9ac82d545fd52a86511ceb9d",
+      "path": "re2ob_checkoutservice_mem_2/traces.parquet",
+      "sha256": "e126fdd6b5d0bb5d8cb83aa0658234bdf047eabcc3c045ff0fc99078f2b1f408",
+      "size": 8358689
+    },
+    {
+      "git_blob_sha1": "226d870e432a7cfa2b45451dc61aca3132b3ef56",
+      "path": "re2ob_checkoutservice_mem_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "5fa9dfc4e18233b139a88fe8ce233492bb2d178b",
+      "path": "re2ob_checkoutservice_mem_3/logs.parquet",
+      "sha256": "a44c0261ed1d167e22c9b0f1eda89784d5fab072789f17c3a10f3c63e72cf083",
+      "size": 342151
+    },
+    {
+      "git_blob_sha1": "6f04ace0e6694b9978dd10832910c4952b34c6bd",
+      "path": "re2ob_checkoutservice_mem_3/metrics.parquet",
+      "sha256": "0b3078df04188dd7c2b752a9b936b7cbb95921fc14bc0b482b6033ac5d8c508a",
+      "size": 160489
+    },
+    {
+      "git_blob_sha1": "1345bd7a561bce80c7d20728d1d1eff6514ee500",
+      "path": "re2ob_checkoutservice_mem_3/traces.parquet",
+      "sha256": "1ad86af098b852a0af308afaf2665fb27caf1f6b83a60a9c4f655a57d134d6f7",
+      "size": 10229549
+    },
+    {
+      "git_blob_sha1": "4bba7641e975cd85108480a57d4138e2555a84c7",
+      "path": "re2ob_checkoutservice_socket_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "2aa1b769a526f7cdda8b9785e86d5dd9d70d9535",
+      "path": "re2ob_checkoutservice_socket_1/logs.parquet",
+      "sha256": "62dc94f259a7c644a35f2accff1f30bf070532cdd286a2e2b11429f99a6a046c",
+      "size": 335235
+    },
+    {
+      "git_blob_sha1": "37a7eac8a3134277dbe775857176620aacb5a507",
+      "path": "re2ob_checkoutservice_socket_1/metrics.parquet",
+      "sha256": "51fafedd0f3f0d8a0075adf3c23f9414708f4f1d2da85cf384b8165b31b26f09",
+      "size": 174494
+    },
+    {
+      "git_blob_sha1": "ef3dd3ba61572cec5cc16d5b3daee70dbf5801ef",
+      "path": "re2ob_checkoutservice_socket_1/traces.parquet",
+      "sha256": "ca7f15c502c6e7453169cfa3d76f0476083148f905ddf2712da802b086b8e30c",
+      "size": 10179545
+    },
+    {
+      "git_blob_sha1": "70a49d6e521083d4982d9c9c18b996a7a97db520",
+      "path": "re2ob_checkoutservice_socket_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "e4cbe5ddd66aad67495ade0afe83b7edc76b4333",
+      "path": "re2ob_checkoutservice_socket_2/logs.parquet",
+      "sha256": "19fd2f37a8952fbc4a2282abd0f099363dd3f503bbebb8da107e374592c8e2ac",
+      "size": 343055
+    },
+    {
+      "git_blob_sha1": "16dc1e56a470721ee2a87361b6c1890bcc1f2e45",
+      "path": "re2ob_checkoutservice_socket_2/metrics.parquet",
+      "sha256": "65f1dcc88d780c32184d36ac8cb38e7e298d8c4606c38037eac3e87910a967f1",
+      "size": 159697
+    },
+    {
+      "git_blob_sha1": "be8130d56118b72604c4c479a8054d5d6c3579f1",
+      "path": "re2ob_checkoutservice_socket_2/traces.parquet",
+      "sha256": "382089543181648a89a48ac47afcbdf677e9f3225394c576d9e63ddeab7d37db",
+      "size": 10173608
+    },
+    {
+      "git_blob_sha1": "c2b9fa9790a0586470a12e548afb4d270a3382f8",
+      "path": "re2ob_checkoutservice_socket_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "5df24df515bbe7d14e049d4eef73cadb66e725a7",
+      "path": "re2ob_checkoutservice_socket_3/logs.parquet",
+      "sha256": "adbc1c95e27ef2295827490e6f309934d803bd43feb32ecd91cd219459e33921",
+      "size": 343151
+    },
+    {
+      "git_blob_sha1": "8b5c85325485640d89d682adda7909da3f9ba981",
+      "path": "re2ob_checkoutservice_socket_3/metrics.parquet",
+      "sha256": "052b10383bb2841a15d6daef4d89aa2de8723ca9c107d6eada3c22bd4a0cc12b",
+      "size": 162192
+    },
+    {
+      "git_blob_sha1": "7df06090a21d9a07459d45f58ee1bb7f790c0174",
+      "path": "re2ob_checkoutservice_socket_3/traces.parquet",
+      "sha256": "1fc575af3774d116ba71cba4657ab2079d8d75263279126f9fdf74b5989b3f9e",
+      "size": 10260288
+    },
+    {
+      "git_blob_sha1": "6ad721dc05da4eaf520e24187f1228927b317528",
+      "path": "re2ob_currencyservice_cpu_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "4e4703dadbc1c2c7fd5f131ea37ad365f8db39b1",
+      "path": "re2ob_currencyservice_cpu_1/logs.parquet",
+      "sha256": "4fd881f7620902c141a7cfa2cd4c6c8115ab2d85c6c0a7fd1914a8dcf9a0c1ba",
+      "size": 342888
+    },
+    {
+      "git_blob_sha1": "c8998a815897800b3faa3cb6e23ab361007811e5",
+      "path": "re2ob_currencyservice_cpu_1/metrics.parquet",
+      "sha256": "ed8471d2f53c0c3f4095b25eff69d5c45762425afaa973d4dbdc04d7bc32c0f3",
+      "size": 159637
+    },
+    {
+      "git_blob_sha1": "e132d0a09479d468a0947816acf670e18ad54a37",
+      "path": "re2ob_currencyservice_cpu_1/traces.parquet",
+      "sha256": "04d1512a44ece85f370caeaa09d24e441adc7f67bbebc0de689faea0d5563a63",
+      "size": 10214448
+    },
+    {
+      "git_blob_sha1": "817bca065db7a773e78b577ec64810f9ba0f1c7a",
+      "path": "re2ob_currencyservice_cpu_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "cc2108147d762076a10f123b5047b32b8b359218",
+      "path": "re2ob_currencyservice_cpu_2/logs.parquet",
+      "sha256": "b23442ffd493e8b2365d541659b7f85b507b0970b93c42218d378735d041bc60",
+      "size": 340865
+    },
+    {
+      "git_blob_sha1": "0194362d73fd9b2551aed4c1b34ca24cb902d2ac",
+      "path": "re2ob_currencyservice_cpu_2/metrics.parquet",
+      "sha256": "c06a8807374665322abcd580ce8d62e7f97e5d22cf4586c3dc6b65e24cfdd1d2",
+      "size": 159003
+    },
+    {
+      "git_blob_sha1": "89b6d32c89de71111d9d84a10828607ba57a803f",
+      "path": "re2ob_currencyservice_cpu_2/traces.parquet",
+      "sha256": "0f0954b806eefe4c74540afd3eb25ce22ed4463d73df6c99bdbcc6248be0450b",
+      "size": 10204412
+    },
+    {
+      "git_blob_sha1": "65f6b93adc5b7e93f87c4e4f14b2539419fd55af",
+      "path": "re2ob_currencyservice_cpu_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "4c516ec644566803a4e9b5e39ec7014e797ca219",
+      "path": "re2ob_currencyservice_cpu_3/logs.parquet",
+      "sha256": "6a06effe5e239002f0bfaeb47c7f46a6b2458b8983678a3679764c22249099cc",
+      "size": 346455
+    },
+    {
+      "git_blob_sha1": "1e301984ca3df012c0495baa0cf5b9b00910d477",
+      "path": "re2ob_currencyservice_cpu_3/metrics.parquet",
+      "sha256": "7080eff2016aa46caf64474916b366736f5840716edff66fc4dc195578b5a89a",
+      "size": 160101
+    },
+    {
+      "git_blob_sha1": "f62eadac1dcbbf5cda9cb2e60685f30642543049",
+      "path": "re2ob_currencyservice_cpu_3/traces.parquet",
+      "sha256": "5a4687157fe8c7be951feb018dcbf4cae159eb32155f8362682d808b10ba2126",
+      "size": 10279081
+    },
+    {
+      "git_blob_sha1": "0bb5cf668e5808f58f9f08ea08e7ad8049cd189d",
+      "path": "re2ob_currencyservice_delay_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "979d10ec51326998ffad2dc4bc162cf84774bb36",
+      "path": "re2ob_currencyservice_delay_1/logs.parquet",
+      "sha256": "32c77b4bcdeba1e0fa770c96417c79616b7c6c41576644d193e1d5a2944c4b1d",
+      "size": 321294
+    },
+    {
+      "git_blob_sha1": "e1dd9e7732ad5fec31538ac49c5be47fe904004d",
+      "path": "re2ob_currencyservice_delay_1/metrics.parquet",
+      "sha256": "5a7291e34ce019824e0dafb6c3f2d29153b54563c65795444d9a329e745c4b25",
+      "size": 158114
+    },
+    {
+      "git_blob_sha1": "9edf5819d4c496d88910e978a25ccb4f591c7f28",
+      "path": "re2ob_currencyservice_delay_1/traces.parquet",
+      "sha256": "9e6b77c4512536fa9d83cb6ff2c037e31af6db28e752891ba35f822d888f23af",
+      "size": 9806239
+    },
+    {
+      "git_blob_sha1": "7c5f757e997a1d75b960c3267501400941289261",
+      "path": "re2ob_currencyservice_delay_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "0f2aab9ae4f81f2f544701e17a930c6a5fbde424",
+      "path": "re2ob_currencyservice_delay_2/logs.parquet",
+      "sha256": "f66f5ea87c17639049b828f5778f298403d263bce171757ad0099161b450fe39",
+      "size": 267671
+    },
+    {
+      "git_blob_sha1": "a6af59416e6d6cfa754d1b4a5609b570e7a3b9bd",
+      "path": "re2ob_currencyservice_delay_2/metrics.parquet",
+      "sha256": "d9e62c8b4929b1ad6d571e97d7c72be7b6d1c328e501e02b08f7d6c3e59f678e",
+      "size": 158552
+    },
+    {
+      "git_blob_sha1": "a21f608723a5a4cd35c02df9b900ac35f07f43d7",
+      "path": "re2ob_currencyservice_delay_2/traces.parquet",
+      "sha256": "6b0a0f7ada98756df9c0b076667ea5f9e977230ff1d4a20fc09cae1808b73b29",
+      "size": 9781593
+    },
+    {
+      "git_blob_sha1": "f154cf8a1c116ae13116377cf7f8815f9352ba02",
+      "path": "re2ob_currencyservice_delay_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "1594dc37d9bff62f4110e046205b930ebdde0a27",
+      "path": "re2ob_currencyservice_delay_3/logs.parquet",
+      "sha256": "30b78e84502addecf6d69091cbc97af88d13e29b5dc1dc0b241c967219681d92",
+      "size": 263430
+    },
+    {
+      "git_blob_sha1": "50d1ec5c6c9e52560fef3280489c6c484dbd9db5",
+      "path": "re2ob_currencyservice_delay_3/metrics.parquet",
+      "sha256": "12756074029a5e2361a67254fbf15b9c192e845fd9c77bc5961f7293b51f8feb",
+      "size": 159581
+    },
+    {
+      "git_blob_sha1": "49b6515db1a8b472b986b5215c0d7de07629014c",
+      "path": "re2ob_currencyservice_delay_3/traces.parquet",
+      "sha256": "034dc91bcfdf69973af19dc9ce57886c7b75ad12c6fba7db872d9a837d968ed4",
+      "size": 9616612
+    },
+    {
+      "git_blob_sha1": "290b1884ae00d918887c04d606def07147d27a63",
+      "path": "re2ob_currencyservice_disk_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f8417c4d019ef9ee05283e582ef4d1e2448fbd43",
+      "path": "re2ob_currencyservice_disk_1/logs.parquet",
+      "sha256": "881d521c372f94a0dda2b4317e8c46723499155e4d8498b57bf0fefd3cef3173",
+      "size": 304701
+    },
+    {
+      "git_blob_sha1": "f83dd0980fa169a5c23e095984c5219eecc36bf4",
+      "path": "re2ob_currencyservice_disk_1/metrics.parquet",
+      "sha256": "5e6a6def74364ab09d682777c6c09b29fbc2e2c1b6b8ee279958764d0b6a27bd",
+      "size": 160014
+    },
+    {
+      "git_blob_sha1": "499ae06384e5816a50df3d642ff1010c9b4312ef",
+      "path": "re2ob_currencyservice_disk_1/traces.parquet",
+      "sha256": "c919dbc323bbd2dec5873c76856e9d5942b7339751308c8e679a9144ec3c7b5b",
+      "size": 9495309
+    },
+    {
+      "git_blob_sha1": "86cc9a317a8e26e8938a310f626c924a8cb424ff",
+      "path": "re2ob_currencyservice_disk_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f343822269305493ebf0a2cfad7e63d0dff4131b",
+      "path": "re2ob_currencyservice_disk_2/logs.parquet",
+      "sha256": "1146808fa575ed397b3f3996435b4e67a9fcc03917e89faca3a5f37b22435b89",
+      "size": 341284
+    },
+    {
+      "git_blob_sha1": "8f2fd927b926c508793709c3b34fc3a14c230caa",
+      "path": "re2ob_currencyservice_disk_2/metrics.parquet",
+      "sha256": "3d6da65da0438f2b0ffffcec73b2e1df489c693d48a9db6b0770e53f6d0464f4",
+      "size": 163779
+    },
+    {
+      "git_blob_sha1": "93ced905817693a4a53748083baf56f0781685e7",
+      "path": "re2ob_currencyservice_disk_2/traces.parquet",
+      "sha256": "b34905517fb7063b573b20a6a2226881609190678577a025bfb8b15d59426153",
+      "size": 10125921
+    },
+    {
+      "git_blob_sha1": "e3518cb64d42bf383e299ef69a7912bdc5e1c976",
+      "path": "re2ob_currencyservice_disk_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "77891fd6d66b7764240b70b343a8863ae0ce39b9",
+      "path": "re2ob_currencyservice_disk_3/logs.parquet",
+      "sha256": "14dc604f459dc969f3f4452a5b63c3819f6d72ea5e52424668a26d892445ae84",
+      "size": 349053
+    },
+    {
+      "git_blob_sha1": "a4395d535a6a1b2aeb5c833efc27f7d058562524",
+      "path": "re2ob_currencyservice_disk_3/metrics.parquet",
+      "sha256": "b2c6882086e4a011e7e4450d027c158689ef6bf8811d5efe27e49ae3e343dd3d",
+      "size": 162125
+    },
+    {
+      "git_blob_sha1": "abca910ed9c6db306176fab55771841b4ae0f5d3",
+      "path": "re2ob_currencyservice_disk_3/traces.parquet",
+      "sha256": "8a27b8895199d6093bf6fa75b039f309f5d697cd63299e29381e621fa974cd0e",
+      "size": 10302803
+    },
+    {
+      "git_blob_sha1": "8eb0ce00d3fd1c52d5b2d4c56c0973f0a90c250b",
+      "path": "re2ob_currencyservice_loss_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "a885627f99f2c44d45519943132218063363b861",
+      "path": "re2ob_currencyservice_loss_1/logs.parquet",
+      "sha256": "aaa390fe2f92a3ae646fb59a6c2069e4a3f9fd789aa3d86f939656d2e55bc366",
+      "size": 223888
+    },
+    {
+      "git_blob_sha1": "ef7d56ae997282eb57357fa31fd1ed5330cbe95d",
+      "path": "re2ob_currencyservice_loss_1/metrics.parquet",
+      "sha256": "a31419d13452d1c969f8dd22ab82089fe77c8fa3ae2ca4aadeb17180849f17fc",
+      "size": 162150
+    },
+    {
+      "git_blob_sha1": "a863d6c9cbb1cf6c972d337c198cdcaea495852a",
+      "path": "re2ob_currencyservice_loss_1/traces.parquet",
+      "sha256": "ebba409588650edab31d79d02819af64edbf3e17e5359f320893fc30f9b8fea7",
+      "size": 7734168
+    },
+    {
+      "git_blob_sha1": "8dcb2131a86a616b21487a172fef947a80bf0bf7",
+      "path": "re2ob_currencyservice_loss_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "625274df47fc6ecadfa9732d2dce03f39e1959a8",
+      "path": "re2ob_currencyservice_loss_2/logs.parquet",
+      "sha256": "5a1844ab2ce53ebdd6458e8c4302bcdee830ca2db6553bd4da719df41bde5bd6",
+      "size": 275031
+    },
+    {
+      "git_blob_sha1": "8b6a8791d4a8857ad1a5cd91989c22123cd761a3",
+      "path": "re2ob_currencyservice_loss_2/metrics.parquet",
+      "sha256": "a11e3af15c8c574809cb0bc40f5613ebc6865e658f64f217e2e8f763015e8664",
+      "size": 165081
+    },
+    {
+      "git_blob_sha1": "7ba9e17574aaf3a42288d0807152eab01e299adc",
+      "path": "re2ob_currencyservice_loss_2/traces.parquet",
+      "sha256": "aea30bd6de802aa7d2d52951881917b73a650ecf8f29b943a3ad7ae1c8ebea1d",
+      "size": 9371708
+    },
+    {
+      "git_blob_sha1": "cf7115c836f8d10fadc5b407fb7b6b582e091893",
+      "path": "re2ob_currencyservice_loss_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "5a5d26d80c56436b6efce7a9de88e92de8640d91",
+      "path": "re2ob_currencyservice_loss_3/logs.parquet",
+      "sha256": "6fb018727729cc73726506dbdf0d2ec0776676ae8fb0a1fe14787db0ec057e42",
+      "size": 292616
+    },
+    {
+      "git_blob_sha1": "7a2e8daa47041f782d3718e6942b9493dad4aaba",
+      "path": "re2ob_currencyservice_loss_3/metrics.parquet",
+      "sha256": "c4055cbedea6c9aeb164bba921b81023ba76f798ad90c672f0a5ed51550b8568",
+      "size": 163223
+    },
+    {
+      "git_blob_sha1": "e4618b7b570fc705f4ce663abf57a3cc9e4d5eab",
+      "path": "re2ob_currencyservice_loss_3/traces.parquet",
+      "sha256": "6fc519b2286f0e5e445eedf6e634735f309087ec7a6bfe0c65ee6661d71b1765",
+      "size": 9181276
+    },
+    {
+      "git_blob_sha1": "5d6792532754506960025e7f1c61b49ac77b005e",
+      "path": "re2ob_currencyservice_mem_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "4167574efb06863bebf1c523a787ca1f3b03501c",
+      "path": "re2ob_currencyservice_mem_1/logs.parquet",
+      "sha256": "146a10318522c38abb82ced4722e5f7bd68bbfc7930ae70a615e4d5cf725ff6d",
+      "size": 317390
+    },
+    {
+      "git_blob_sha1": "a88289dad9b2e8a97c9a64055b7131f9941abf9a",
+      "path": "re2ob_currencyservice_mem_1/metrics.parquet",
+      "sha256": "689b626fe46e2ee6bb430853dedcc410c839ae2a93833349be9ad96803fee6e0",
+      "size": 158714
+    },
+    {
+      "git_blob_sha1": "0a3dfc49c6e630f720585615c9b24541fed63ba7",
+      "path": "re2ob_currencyservice_mem_1/traces.parquet",
+      "sha256": "fbe435f1ac87ad1822a90e1635a0bfad6f7e5a3ea30715cf61f6cd53ad397b7d",
+      "size": 9787628
+    },
+    {
+      "git_blob_sha1": "cb4e2a349682b8465a9ef396a8c9cb4b6d4cc689",
+      "path": "re2ob_currencyservice_mem_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "b57502931a4541adbeb2306328bf95fbe473d052",
+      "path": "re2ob_currencyservice_mem_2/logs.parquet",
+      "sha256": "bf5483dcdfc122b3d05fe98926ac2e9465dbf235c8086b37d71dff4f76bdba58",
+      "size": 325203
+    },
+    {
+      "git_blob_sha1": "f6ecf852a16b002e45f2b2c8d9fae41e589a9d92",
+      "path": "re2ob_currencyservice_mem_2/metrics.parquet",
+      "sha256": "d0bb3a38d4fb930e63e3f862712d72a2a3f2ee82ab14c071d926f2c2e9de46fc",
+      "size": 153938
+    },
+    {
+      "git_blob_sha1": "bca4b1534e5aee868cf2a6f5da106ba17f3dd38a",
+      "path": "re2ob_currencyservice_mem_2/traces.parquet",
+      "sha256": "bcea2effb074eef8883be4558525b6be0149c3b7667e0142b628c0e5ff9a8550",
+      "size": 9927642
+    },
+    {
+      "git_blob_sha1": "fce050373c5e0a3b46465371d8f425fa2c10523e",
+      "path": "re2ob_currencyservice_mem_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "4936990ca2960112668ccda1061c3ebadaa4fdcb",
+      "path": "re2ob_currencyservice_mem_3/logs.parquet",
+      "sha256": "60aae5863663e1b72b4a3df572a2aa47577eb40b505eb0bd7ab9882d8163393a",
+      "size": 327596
+    },
+    {
+      "git_blob_sha1": "c777b6e8c24ecadf361839dd8bff2d18cad9cca9",
+      "path": "re2ob_currencyservice_mem_3/metrics.parquet",
+      "sha256": "326f12119594afa643db66c9a1251935a07b9560cf40651fbc49d5ac450a4e82",
+      "size": 163698
+    },
+    {
+      "git_blob_sha1": "03baafea3a65fe2dd2c1cbfe6b18d41a981fee11",
+      "path": "re2ob_currencyservice_mem_3/traces.parquet",
+      "sha256": "0d34319461cc7dbc775870291882a88bdc7520a50c16e3eb3ea2a4e7e2786e31",
+      "size": 9907309
+    },
+    {
+      "git_blob_sha1": "8d2e3e6df8334938ff87f7ae1e3f43727b15b8c1",
+      "path": "re2ob_currencyservice_socket_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "51dce3fc2e6dabc3b40060cdc30e4737db86dec3",
+      "path": "re2ob_currencyservice_socket_1/logs.parquet",
+      "sha256": "c8e96e804e4f75ed396be82249ecdeaada696612b892c56399548e6abffb7218",
+      "size": 345019
+    },
+    {
+      "git_blob_sha1": "1aab8efc2c9479ebfc99fea353de9a211c608f23",
+      "path": "re2ob_currencyservice_socket_1/metrics.parquet",
+      "sha256": "25f927f934f8a91723bd146fd2c020713516f3f1d5705051b942bdfcb9e1ce08",
+      "size": 157288
+    },
+    {
+      "git_blob_sha1": "7001598d20dab08f93f2cbdd034734c392cf962e",
+      "path": "re2ob_currencyservice_socket_1/traces.parquet",
+      "sha256": "577a16fc1be0d402c176628b3b13146b34f22a9e9731943853a136a25c44f324",
+      "size": 10260001
+    },
+    {
+      "git_blob_sha1": "c4c06143a5eda629adbd7af63f084a0dbcc796eb",
+      "path": "re2ob_currencyservice_socket_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "1f52f9e32527321b1bf9bc9e2a6a86ebfec9d897",
+      "path": "re2ob_currencyservice_socket_2/logs.parquet",
+      "sha256": "466df696371099c289d9ec55dff7e88b416e381c736a99f068e36f5d2f168abd",
+      "size": 338446
+    },
+    {
+      "git_blob_sha1": "45a78bca538560b2a0507a58a4ffd1b9938e2085",
+      "path": "re2ob_currencyservice_socket_2/metrics.parquet",
+      "sha256": "5a3fafe7ba66c724370f00bb931d6d7c1b286af4dc06e6ac44e7ff1f7314c5df",
+      "size": 161933
+    },
+    {
+      "git_blob_sha1": "1c86ea096657502857299c409082229f1534109d",
+      "path": "re2ob_currencyservice_socket_2/traces.parquet",
+      "sha256": "3615a314e6fd8c505f4bf44c2d1b03bb2bf843ccdd6eb9b54f20a8fa9552d665",
+      "size": 10206571
+    },
+    {
+      "git_blob_sha1": "071d85b78cb537a2e096ef93347fd8a41650aa14",
+      "path": "re2ob_currencyservice_socket_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "731defc4ca95f5e41714b0d9447b2227342eb46f",
+      "path": "re2ob_currencyservice_socket_3/logs.parquet",
+      "sha256": "6ec02019d9ae0d7f11307c2c83b2296fa4e1707b4b1533c28b25739eb510daf7",
+      "size": 341726
+    },
+    {
+      "git_blob_sha1": "5015374f8c0d13ee97da63943d996c741c5104c7",
+      "path": "re2ob_currencyservice_socket_3/metrics.parquet",
+      "sha256": "02faf42fc54f07a868c1e7659f073d010ded9ac407440b69b9f2c9f856849f8e",
+      "size": 160544
+    },
+    {
+      "git_blob_sha1": "23757b97bc1a8a42057d01d3a219749323b800a8",
+      "path": "re2ob_currencyservice_socket_3/traces.parquet",
+      "sha256": "df1cbdf0e98fa4fce7ae8dd65c3b697dbb1d7f6b1063b9552ae656d9c5d2dfd6",
+      "size": 10208934
+    },
+    {
+      "git_blob_sha1": "a5589bd037a86c5db6e1776f0e068812f53d1460",
+      "path": "re2ob_emailservice_cpu_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "0d15e6064f7fa8cd664549832a3dfbc9f5734998",
+      "path": "re2ob_emailservice_cpu_1/logs.parquet",
+      "sha256": "5b0eff42c36df03f4b618f79fea5e0e6f95d54e9afe0e857c86b68696bf72f05",
+      "size": 337106
+    },
+    {
+      "git_blob_sha1": "e5956722ea158f62f1831ff26f3d5e69711cb7ed",
+      "path": "re2ob_emailservice_cpu_1/metrics.parquet",
+      "sha256": "52752452d9f2fdb69cec2b7575b617f84419131338fcb1c2e1829ef5c242e586",
+      "size": 156391
+    },
+    {
+      "git_blob_sha1": "39ac09aa2883381f47b61c22fa42918950aee60f",
+      "path": "re2ob_emailservice_cpu_1/traces.parquet",
+      "sha256": "c98764ff45836b7514480c515a4e0bfe685fb0ce15de8484eae012451b5aea6e",
+      "size": 10155267
+    },
+    {
+      "git_blob_sha1": "9a6bbc1e1f6a4e9f57b6e7e0cddaa485eb25d631",
+      "path": "re2ob_emailservice_cpu_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "425a2bbbc8ba4088c81d082343a095954e17c1e2",
+      "path": "re2ob_emailservice_cpu_2/logs.parquet",
+      "sha256": "c8a5331efaeea916dd3b70006e126d43612fd1e9bfa660c41c38ae93dc2e7c87",
+      "size": 341605
+    },
+    {
+      "git_blob_sha1": "3235349f68aa31bc58c33c8daff7b554275d489f",
+      "path": "re2ob_emailservice_cpu_2/metrics.parquet",
+      "sha256": "b59f3b7193915ec3a19c7714d80f6b2f4446b9b471f61c8abe7cd9e1c4173199",
+      "size": 157489
+    },
+    {
+      "git_blob_sha1": "4d39144a4e45181b31a00eb87d10b1f9ddecb950",
+      "path": "re2ob_emailservice_cpu_2/traces.parquet",
+      "sha256": "1075d795eea30f170a19ddaa1f5c97b0712ca6f697938db90cff4975192135be",
+      "size": 10259513
+    },
+    {
+      "git_blob_sha1": "758e00539a634dcdf3f517bfe1e325f1c0c1a7c1",
+      "path": "re2ob_emailservice_cpu_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "2cabd85a12b0a74fdecfa179670d9d342822aa86",
+      "path": "re2ob_emailservice_cpu_3/logs.parquet",
+      "sha256": "d6e529d2f10893ff9fc60bf6665f891eba86754d12121580e047f2c8f18f19af",
+      "size": 343005
+    },
+    {
+      "git_blob_sha1": "2128caa74e6a2f95ae5af988201c4d77b3413a16",
+      "path": "re2ob_emailservice_cpu_3/metrics.parquet",
+      "sha256": "c59c8e43619afe8b1a2783d580a4d19bbc604f4cdff64f4d87cb4911ce04b769",
+      "size": 157993
+    },
+    {
+      "git_blob_sha1": "8de09f80493313f2752d175159286ff1ea2aed4b",
+      "path": "re2ob_emailservice_cpu_3/traces.parquet",
+      "sha256": "139312b20b169e31a605c918a76a13da149c08dcd4d0aee0259dcb5e5c9c832b",
+      "size": 10310120
+    },
+    {
+      "git_blob_sha1": "2b1b8b8ed664261f89c45e6e75917727173ce44c",
+      "path": "re2ob_emailservice_delay_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "27285ddd54a7829ac1b57497ea30f3bc8b0d3a90",
+      "path": "re2ob_emailservice_delay_1/logs.parquet",
+      "sha256": "9f742c0c42f0739222db8c92d5d716e1a94a1774d66cb82de3e5bbd64744f9aa",
+      "size": 336154
+    },
+    {
+      "git_blob_sha1": "1cb2adb730207db7ab2e398978b0ed5edfb32ac1",
+      "path": "re2ob_emailservice_delay_1/metrics.parquet",
+      "sha256": "888dae20bf94fe78534fe3e2bb821b898ab66f53e2c87101d21466c0fb88aea1",
+      "size": 153820
+    },
+    {
+      "git_blob_sha1": "32d48f088810fc3c980a4daef6ddebf0ac672ed1",
+      "path": "re2ob_emailservice_delay_1/traces.parquet",
+      "sha256": "569e86b874736c9815ea4be07726a4abe4a76990c93c1b992e356b686fed1a9d",
+      "size": 10184723
+    },
+    {
+      "git_blob_sha1": "c02944e9d3cda51abef62c19e636164d7a32b161",
+      "path": "re2ob_emailservice_delay_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "9950a1b7e89f22e3fa7168af9a6778854e048195",
+      "path": "re2ob_emailservice_delay_2/logs.parquet",
+      "sha256": "29c9ac39878c9cd2f8bcbb7ab9e8976dae4a9a48b7eaa174f381d247a40cd77c",
+      "size": 337914
+    },
+    {
+      "git_blob_sha1": "49872d355bb3c7c08387e26795b950f9f31381dc",
+      "path": "re2ob_emailservice_delay_2/metrics.parquet",
+      "sha256": "217523780a38bd6afc28fad3362cbc15a6f1b97c4a1ca1400f442c25140236e0",
+      "size": 155859
+    },
+    {
+      "git_blob_sha1": "913de0b12cb93ebd4c1f2b6be37f6327b08cb736",
+      "path": "re2ob_emailservice_delay_2/traces.parquet",
+      "sha256": "480da7546046056e2be34e24dce910276c6d884a09a5499681a2fb0fb1be7123",
+      "size": 10201711
+    },
+    {
+      "git_blob_sha1": "859f807b19331be0f2c0f02b357c153f70ed8331",
+      "path": "re2ob_emailservice_delay_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "337f286f5c6c12d8e6341402290e05597a4f159f",
+      "path": "re2ob_emailservice_delay_3/logs.parquet",
+      "sha256": "e5a1ddf3fb025adafa4949c6bac2676592e7c08b3a90b07c422afb2b6272cca6",
+      "size": 341234
+    },
+    {
+      "git_blob_sha1": "39879a6986f981e67cb86f4283de5e246df56bd1",
+      "path": "re2ob_emailservice_delay_3/metrics.parquet",
+      "sha256": "7d96768d13a0700c2c4d80f9a3c693d408f423cc5923c5c90bcf2147c7a38136",
+      "size": 156934
+    },
+    {
+      "git_blob_sha1": "e6b87f579c6f2ec7ff5baa8b6d0b0ff61334489f",
+      "path": "re2ob_emailservice_delay_3/traces.parquet",
+      "sha256": "f790c4d626f015d74bea92f6b4c0f5cd8de1807fdd5b4afff735cd69b56e18a9",
+      "size": 10212194
+    },
+    {
+      "git_blob_sha1": "70c5d61c2796bc54bb52e915a5aa928376a37ea1",
+      "path": "re2ob_emailservice_disk_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "c3958dad90dfa6dc3ce53c831034120d8ada8c6c",
+      "path": "re2ob_emailservice_disk_1/logs.parquet",
+      "sha256": "547891e6dbc4413b0bd9e26aa22abf972b6c8e7aca9d9076d0374218078e287b",
+      "size": 328129
+    },
+    {
+      "git_blob_sha1": "87d2670f179cc4b3afd938e04e2c5538be44c0a2",
+      "path": "re2ob_emailservice_disk_1/metrics.parquet",
+      "sha256": "3510933da38ebb9940fa59bd53cbfad4f9f966b3b1402a9879f2d5a8a39d7f94",
+      "size": 160184
+    },
+    {
+      "git_blob_sha1": "f5ad2f48418439879d4336d79766c82a0f37d128",
+      "path": "re2ob_emailservice_disk_1/traces.parquet",
+      "sha256": "b25ca9bf883885a83d36c548fb5d528d6e608b56ce0080e84ad083cd66fddff8",
+      "size": 10017655
+    },
+    {
+      "git_blob_sha1": "21db30e5366b8452f5f032d68e110d2e2794d9ed",
+      "path": "re2ob_emailservice_disk_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "31b93a9856c3061cf48373f257b3d80016aa3c7d",
+      "path": "re2ob_emailservice_disk_2/logs.parquet",
+      "sha256": "e91a349b94b0ae3ad86a5fdb4102640235216dc7b026dae8f963bf471b07a17b",
+      "size": 342285
+    },
+    {
+      "git_blob_sha1": "858003b6cb71784fca30448fba86782d5a009569",
+      "path": "re2ob_emailservice_disk_2/metrics.parquet",
+      "sha256": "6bbf8a1452e7ed6cd3ef464ac0ae56861970267f1839a45968eb6bdc22b3c8ae",
+      "size": 164350
+    },
+    {
+      "git_blob_sha1": "fa719a9eec347336be09fd16f081c8747eb83a9b",
+      "path": "re2ob_emailservice_disk_2/traces.parquet",
+      "sha256": "8dd29ba9fbbdfa02a2101da34579744847331e7fbef420ec97190954ebbfbc61",
+      "size": 10245957
+    },
+    {
+      "git_blob_sha1": "0fac4cd8eb38b93d005637a1df94152ae17c87bc",
+      "path": "re2ob_emailservice_disk_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "25385dccf55d3236a43afcb43ce61291d086b536",
+      "path": "re2ob_emailservice_disk_3/logs.parquet",
+      "sha256": "0f1313dc27430f0a6f2837c0067685c8f794d37767ebc63602fc244f8da9420e",
+      "size": 306482
+    },
+    {
+      "git_blob_sha1": "8023b795cac2ae35a3b3c0ae30ce85635e5627d3",
+      "path": "re2ob_emailservice_disk_3/metrics.parquet",
+      "sha256": "5fe97059484d3c5162c15ff872cc97d13223ada6b82b43045537ebdd98aa2f23",
+      "size": 161336
+    },
+    {
+      "git_blob_sha1": "d0b73dfe606b039516fbcc254a8ad564ed8ec956",
+      "path": "re2ob_emailservice_disk_3/traces.parquet",
+      "sha256": "20ce19d519d2562ac323d8b70917755b5235af494e58fcb4da43a52af8079195",
+      "size": 9385568
+    },
+    {
+      "git_blob_sha1": "834ae448dd82741a6c3dfc2d9ab9ff08ec214701",
+      "path": "re2ob_emailservice_loss_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "2ce5ae4a3b68e546af747e1f5ede872c70e2d782",
+      "path": "re2ob_emailservice_loss_1/logs.parquet",
+      "sha256": "91efec40dd859674572399419b4399dd02d56bcf80718409f922d963d0103487",
+      "size": 330952
+    },
+    {
+      "git_blob_sha1": "85e1e68f43f78e97034404288ad2d8b1530380ee",
+      "path": "re2ob_emailservice_loss_1/metrics.parquet",
+      "sha256": "a7164fda5feb30ca9ff28990d9935052987b8d8bc192dadc58a297e48c66ffec",
+      "size": 157661
+    },
+    {
+      "git_blob_sha1": "2415670d176a4b6422d002fd94d3a93e7702d815",
+      "path": "re2ob_emailservice_loss_1/traces.parquet",
+      "sha256": "aa788bd6bca85d8f753070ed19499ce0ffe1ab34d8bc758c3701a032a8ee5847",
+      "size": 10008258
+    },
+    {
+      "git_blob_sha1": "b0fb27e92b5d603c19c3060d3c952a71cf8a5c98",
+      "path": "re2ob_emailservice_loss_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "899328a24a3c5075ffa211d9bfd5feb8ea7f21a5",
+      "path": "re2ob_emailservice_loss_2/logs.parquet",
+      "sha256": "9f8238d1ba28e4ece1fff6612f088032ea75d91971c841564fdf5cbb7153702e",
+      "size": 342632
+    },
+    {
+      "git_blob_sha1": "cbab64aa73b9186c24608b850e850faabb34632b",
+      "path": "re2ob_emailservice_loss_2/metrics.parquet",
+      "sha256": "8e80309f3055030f9ec4636b60e2fa44cb7fed23264e9ecb4d37ab8610318a5c",
+      "size": 160731
+    },
+    {
+      "git_blob_sha1": "b998c7653e85467159394ca7ff704d20f277ad05",
+      "path": "re2ob_emailservice_loss_2/traces.parquet",
+      "sha256": "a17e365b325b783d8ed152870244048df9a9642851b2a2846b4c7e3f477d6e06",
+      "size": 10289391
+    },
+    {
+      "git_blob_sha1": "a4c1d8bc44191f6abb030004a34a93d3c8b50d6d",
+      "path": "re2ob_emailservice_loss_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "df2e7eaf864927583c7b93b252f50804c5877485",
+      "path": "re2ob_emailservice_loss_3/logs.parquet",
+      "sha256": "538a806d709db9bc938e5eca5cde4d103bc5bb8ac969f494bb56b13022b05c60",
+      "size": 337142
+    },
+    {
+      "git_blob_sha1": "9f13f2f28c58101459f6fc5183a8eac1de340494",
+      "path": "re2ob_emailservice_loss_3/metrics.parquet",
+      "sha256": "2f98ae267cb2a54954094104304ae62f07654fed1e890f3b2680ab97096f4340",
+      "size": 158756
+    },
+    {
+      "git_blob_sha1": "ce3eb4af93f4da1547a29757dd944ef8490358ad",
+      "path": "re2ob_emailservice_loss_3/traces.parquet",
+      "sha256": "5fc30712546987c648a6e9d80a24f845ca506a130a0a37cb24ee0b6c18ecc4cc",
+      "size": 10117978
+    },
+    {
+      "git_blob_sha1": "08808662a31f3cd992b15da9ae9ed6e902d8a23f",
+      "path": "re2ob_emailservice_mem_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "49ca72fa9f448af5a8232d7b6edb0a28db3c5c1d",
+      "path": "re2ob_emailservice_mem_1/logs.parquet",
+      "sha256": "409e2d794d9276af2dc27faccb635d66b216acb0984efb94bbe1e18886067b39",
+      "size": 344893
+    },
+    {
+      "git_blob_sha1": "cdf134b672e54b83a0cf0ee231cf4aee02dc687a",
+      "path": "re2ob_emailservice_mem_1/metrics.parquet",
+      "sha256": "8a97bd135d13810f3c798514e65540fa029942b315377f1f1ae08941d672d9f1",
+      "size": 158761
+    },
+    {
+      "git_blob_sha1": "244d0f3b6d0b979718b01e63fdaf2b79d88e3b69",
+      "path": "re2ob_emailservice_mem_1/traces.parquet",
+      "sha256": "353671ca7f53ed0fb63901a6ebbf3cbb49497dbcb2c789a7b4e9ddac6d1e3a1d",
+      "size": 10222020
+    },
+    {
+      "git_blob_sha1": "9f8163c95d9a26853e7aefd663d3aca0e570bffd",
+      "path": "re2ob_emailservice_mem_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f8e1d543fbaf03edf83522b98311374ac27d4091",
+      "path": "re2ob_emailservice_mem_2/logs.parquet",
+      "sha256": "d5438abb2532df7cf82104e9cb19a7119aeeeaf6b4221b2f241dbfb4c04f6724",
+      "size": 339833
+    },
+    {
+      "git_blob_sha1": "e7d6dfd62381880200fecaaecd9785f992b745fc",
+      "path": "re2ob_emailservice_mem_2/metrics.parquet",
+      "sha256": "59aa24e82f58dfc77a025802305b5694313edc4fa8924b6001be34965a775f37",
+      "size": 161226
+    },
+    {
+      "git_blob_sha1": "cd6ce99ab9ada4c5708dcca06db2c40b09d157b7",
+      "path": "re2ob_emailservice_mem_2/traces.parquet",
+      "sha256": "6827c3b13b4f61b04bce5db338fcd9bd70792330183eb8992e2074d00d747e80",
+      "size": 10180081
+    },
+    {
+      "git_blob_sha1": "a869c1a6ab9626c6e765c6fb0bc831b11ba86b87",
+      "path": "re2ob_emailservice_mem_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "8f138c1f895c6fbfa71fad26b3d42780c447e483",
+      "path": "re2ob_emailservice_mem_3/logs.parquet",
+      "sha256": "e6a22eb7387ff62e57202d14948ad827498f3a90ce84da8875981b5cce10147b",
+      "size": 336164
+    },
+    {
+      "git_blob_sha1": "a9c170910d2d51c7f7975ddbeec9633261466a1d",
+      "path": "re2ob_emailservice_mem_3/metrics.parquet",
+      "sha256": "a551edda9023b9020b83e42b6a6b3d65f64c98cd15c7732edfd2a766ecc99ddc",
+      "size": 159852
+    },
+    {
+      "git_blob_sha1": "9bd1469070c4a5afbf620545938053ab5b271e77",
+      "path": "re2ob_emailservice_mem_3/traces.parquet",
+      "sha256": "7ab7a1ed4d48e0db720d2dd7a30a617497c44270b5de2a58172d2844e9a1ff62",
+      "size": 9948904
+    },
+    {
+      "git_blob_sha1": "a5a2c03601cfb3f6d649de73f32cd52e99bd080a",
+      "path": "re2ob_emailservice_socket_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f13a85e0b16a177b8c414455861b833368d71420",
+      "path": "re2ob_emailservice_socket_1/logs.parquet",
+      "sha256": "6b6a356dad7f1e4b69a1130120b65b456a047219af404ff90a630cfbb40aa973",
+      "size": 342384
+    },
+    {
+      "git_blob_sha1": "82915c32b696fb0021ab72324dc9a8595f58a1f5",
+      "path": "re2ob_emailservice_socket_1/metrics.parquet",
+      "sha256": "90f8fcaa8dfece1d1276a9baab35a8818efe5e793a92da07163bc32fc4aaa9ed",
+      "size": 158975
+    },
+    {
+      "git_blob_sha1": "9374e249a275481cdf254d600ded60cc8c36f9ec",
+      "path": "re2ob_emailservice_socket_1/traces.parquet",
+      "sha256": "d6e043dc5a0fedf9f7c846f9fe71e6541ff5387960ce6eef52a65cbbfea55c80",
+      "size": 10259725
+    },
+    {
+      "git_blob_sha1": "c9b90a50e9b80cbe0ea407966cf1459a621122f2",
+      "path": "re2ob_emailservice_socket_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "c306fd94f8bcb9fccd68aad0428b2d30d79640e1",
+      "path": "re2ob_emailservice_socket_2/logs.parquet",
+      "sha256": "35a0d14124b694c54db879f1018e11040f920d83e3890a3d19eb87a283d89939",
+      "size": 344795
+    },
+    {
+      "git_blob_sha1": "8a3f3b90b0c2a50cace3662a6ba4fd857b8db53c",
+      "path": "re2ob_emailservice_socket_2/metrics.parquet",
+      "sha256": "5a2561b573136dcc34f188017b4ac93521794dab966f1e92063d1e2085f5678c",
+      "size": 156363
+    },
+    {
+      "git_blob_sha1": "f7ed8f34b96bc675cd4e9e2634dbac52115edc1c",
+      "path": "re2ob_emailservice_socket_2/traces.parquet",
+      "sha256": "73c6a7a0a258551b42e2f98571a3bf641f4c41dbb9882bafa48006bcdff4b95f",
+      "size": 10301039
+    },
+    {
+      "git_blob_sha1": "9ee36d856761c49844baea8e0923282d5e753027",
+      "path": "re2ob_emailservice_socket_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "616411e503df7bfdf446f9158eb1a29cf8b8446e",
+      "path": "re2ob_emailservice_socket_3/logs.parquet",
+      "sha256": "b904661066e98f6c4845fa7d7cad98ce8a8600eb75c1c524e453226428318562",
+      "size": 341966
+    },
+    {
+      "git_blob_sha1": "f7d9c99d8e5da59e6cf547d7553b033d06aad523",
+      "path": "re2ob_emailservice_socket_3/metrics.parquet",
+      "sha256": "e0b722bfc8b9d8a9ef733023dfdfdfbb39d8abb8e77e195151dda1851874bd63",
+      "size": 155729
+    },
+    {
+      "git_blob_sha1": "3a5e55ff91456512742f44d0006583b019c49200",
+      "path": "re2ob_emailservice_socket_3/traces.parquet",
+      "sha256": "32257c6a9f6f1caea7b3ca9de984ef7027eec33eb8bb835051e0d9ddaf5bb4cb",
+      "size": 10202754
+    },
+    {
+      "git_blob_sha1": "3e1667d4d84f6b7fcdabac08c0f551ab9c979f14",
+      "path": "re2ob_productcatalogservice_cpu_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "cdb7e9e9df38da853ff8b1884d6783fb92f21e2c",
+      "path": "re2ob_productcatalogservice_cpu_1/logs.parquet",
+      "sha256": "3d9a771b2325aee6bce7b1536d7baae0fca7ba8cea8c043921fc64a123d34442",
+      "size": 340440
+    },
+    {
+      "git_blob_sha1": "52181bd1c4fd608739bdecee761daf427fc1d755",
+      "path": "re2ob_productcatalogservice_cpu_1/metrics.parquet",
+      "sha256": "40a32cdc027251907770a69cfff1a1f7f0b93d9188148b837a3afa1ed425f2de",
+      "size": 143586
+    },
+    {
+      "git_blob_sha1": "117e4a852cbc1c88522aeccbc5ce80d33bf93f3c",
+      "path": "re2ob_productcatalogservice_cpu_1/traces.parquet",
+      "sha256": "fcc49515cf5f50a84000a1dfddf0d75ab5ca06e9712a7f4775bfd2c364283135",
+      "size": 10244076
+    },
+    {
+      "git_blob_sha1": "26351a93c4da4a90f27859bc64f7698ba3dde5e8",
+      "path": "re2ob_productcatalogservice_cpu_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "9f8401d4e60f962388fca9617398af0f1aa5551b",
+      "path": "re2ob_productcatalogservice_cpu_2/logs.parquet",
+      "sha256": "b078a4cbed76998b57acd97d23d0c7fe3d70aeeeb1fee3339f568dca12803485",
+      "size": 341594
+    },
+    {
+      "git_blob_sha1": "f751cd095f87cda3eee1414b2457b9d437d0617e",
+      "path": "re2ob_productcatalogservice_cpu_2/metrics.parquet",
+      "sha256": "f4c6d5617b8895dcf131e444d960a7ffd0b3be48552ad49d3318330fe17be27d",
+      "size": 156224
+    },
+    {
+      "git_blob_sha1": "b4e6f01e1f882a80c9171e4fffc06cb4451837e9",
+      "path": "re2ob_productcatalogservice_cpu_2/traces.parquet",
+      "sha256": "9c599bc635232ea9139bfb69beed83d7aac28b55da31037e69d55a9d492ced33",
+      "size": 10197838
+    },
+    {
+      "git_blob_sha1": "218305044acf69e47933815bebb28812da01ee0c",
+      "path": "re2ob_productcatalogservice_cpu_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "43c2a61307e90a936c5759986883f0f2a9bd1e37",
+      "path": "re2ob_productcatalogservice_cpu_3/logs.parquet",
+      "sha256": "4addc432d0882d78f03564d201e26cb9a33520c110541181b64324247a60bf0d",
+      "size": 352942
+    },
+    {
+      "git_blob_sha1": "951354e339e90ac3afc5406652fae618eec03401",
+      "path": "re2ob_productcatalogservice_cpu_3/metrics.parquet",
+      "sha256": "8e4e586944eeb863c6e3d9440403eae4680c61efa6c0694849915236e91c5df1",
+      "size": 154647
+    },
+    {
+      "git_blob_sha1": "a1b7d7532fe7bd220413f22329cb0b7f2d6820c1",
+      "path": "re2ob_productcatalogservice_cpu_3/traces.parquet",
+      "sha256": "d362139d07f50395b17f87efaea74ce5a86be7fe829523bbbc13330d02658e9a",
+      "size": 10316938
+    },
+    {
+      "git_blob_sha1": "321408cd8dd039b56696896886b933b679df3b75",
+      "path": "re2ob_productcatalogservice_delay_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "41ab5b41186f744921e7f7d86f6e22eb61d25a0c",
+      "path": "re2ob_productcatalogservice_delay_1/logs.parquet",
+      "sha256": "51243d1ea9378b7ec45c87c450d19f104a8c143f87cbafbe5c768df03bbff565",
+      "size": 312686
+    },
+    {
+      "git_blob_sha1": "9de7e9f4bba023b033653ef15ca80b75be344092",
+      "path": "re2ob_productcatalogservice_delay_1/metrics.parquet",
+      "sha256": "58640c77551e8eddb189f555457d597fefebd65ac28043d1f633891cd9f0178d",
+      "size": 153586
+    },
+    {
+      "git_blob_sha1": "85849d2f2f0558189bea3701fe7cd94b66bf090c",
+      "path": "re2ob_productcatalogservice_delay_1/traces.parquet",
+      "sha256": "5669ed603a30e6727cc2279b774844c545fd6410a9dc9ac5f869f9ae67f15036",
+      "size": 9445147
+    },
+    {
+      "git_blob_sha1": "29a3ed528b9fd0ddd217fead7392e45c5b169bd2",
+      "path": "re2ob_productcatalogservice_delay_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "743f5e40280b7e633c5f8544a4d7d412eddf2bfa",
+      "path": "re2ob_productcatalogservice_delay_2/logs.parquet",
+      "sha256": "df3382ada0009756577425d259c4907d1e68893fe836efcccda012c85566e025",
+      "size": 309974
+    },
+    {
+      "git_blob_sha1": "723e503d68f4a5c45e3e9781bf28ed20574cf819",
+      "path": "re2ob_productcatalogservice_delay_2/metrics.parquet",
+      "sha256": "c37e0e13bcc77cf5dd89d3aceb197264d28454ec273aeb9e5746690a90d44553",
+      "size": 151711
+    },
+    {
+      "git_blob_sha1": "1473a8231c6dc6361a6c262c6cadc752b3139454",
+      "path": "re2ob_productcatalogservice_delay_2/traces.parquet",
+      "sha256": "00472fae707b0dfe2f5d7094077b7435e7529b639fa256c814db02b5023dcd80",
+      "size": 9369325
+    },
+    {
+      "git_blob_sha1": "51dba35ddd9775a21aa6bb81109d2196f2a3b361",
+      "path": "re2ob_productcatalogservice_delay_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "7a8ea2c736914e222ce593972ae8e845938e7bca",
+      "path": "re2ob_productcatalogservice_delay_3/logs.parquet",
+      "sha256": "2cbbd8c16432888d27cc70adbd7a96bf71c03eed7c88b22c046d1213543426ab",
+      "size": 308665
+    },
+    {
+      "git_blob_sha1": "a9f0d580035de550f5c1bde63308c8f6b9feb99f",
+      "path": "re2ob_productcatalogservice_delay_3/metrics.parquet",
+      "sha256": "3b5921d96ab975ca0ce6eca4eb7b7d576a86c9c794afa33ec946ef99848807b9",
+      "size": 149986
+    },
+    {
+      "git_blob_sha1": "dcdf1ae752adf488f5cd77394d15bd3981874ef7",
+      "path": "re2ob_productcatalogservice_delay_3/traces.parquet",
+      "sha256": "155fc5eed519c9688059b322eb02067b8ffa53e5fbf9c883c5c48727d90476b2",
+      "size": 9402175
+    },
+    {
+      "git_blob_sha1": "b13ecded5e1def4d8d32a57c1516b935726ac93c",
+      "path": "re2ob_productcatalogservice_disk_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f00b1bd0bc9d5f0ccdf481ac7a4514af35bfa8ed",
+      "path": "re2ob_productcatalogservice_disk_1/logs.parquet",
+      "sha256": "d0cccd6956e6eeb4e7e91287ee6a532280f2e0ebcf4d0999ac86d3ba225e1434",
+      "size": 336365
+    },
+    {
+      "git_blob_sha1": "ac8109e8bd3d086a31ef6c6e36ce1f24eaad9689",
+      "path": "re2ob_productcatalogservice_disk_1/metrics.parquet",
+      "sha256": "749be516f2111b61533daf060379f66b8a1e8e9a2b262100cab1a772d2d169cd",
+      "size": 157432
+    },
+    {
+      "git_blob_sha1": "0125b9d8be9d172e38caf886b6e57c059bdba671",
+      "path": "re2ob_productcatalogservice_disk_1/traces.parquet",
+      "sha256": "5ae6042b40e421c75979eb5f887bf40a608a7c92ad87e27c990718f630782874",
+      "size": 10021204
+    },
+    {
+      "git_blob_sha1": "dfed63f63a3350e2845c575f46a1ca42fed6d861",
+      "path": "re2ob_productcatalogservice_disk_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "644a041c1fdf377f235529dd4e9e76f450eabaf8",
+      "path": "re2ob_productcatalogservice_disk_2/logs.parquet",
+      "sha256": "8c9844999f390588114e1ea8fd09d6fbf5db5a8341aedb6bfede2bd4579f36e0",
+      "size": 347238
+    },
+    {
+      "git_blob_sha1": "b15085cba13a5de303a6a08d3cb69b07fba0ed49",
+      "path": "re2ob_productcatalogservice_disk_2/metrics.parquet",
+      "sha256": "8d4b475d7a6938b19e95c5b3ca74f147a938eb5b45ce67fc37b93cbfa4244509",
+      "size": 159195
+    },
+    {
+      "git_blob_sha1": "d5d964c1306f820a7ffff1a3cc195562e5e33c30",
+      "path": "re2ob_productcatalogservice_disk_2/traces.parquet",
+      "sha256": "c6e9ada74541372dfefa2bc0280652dbd1d7c8a58ffc96f2469ef429ed2e322e",
+      "size": 10298558
+    },
+    {
+      "git_blob_sha1": "e1a3f16e0fffc10c4f0fd165c8e61ca03d9b58a3",
+      "path": "re2ob_productcatalogservice_disk_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "018abf432042be1d5eb854022ba28dc605cad628",
+      "path": "re2ob_productcatalogservice_disk_3/logs.parquet",
+      "sha256": "5fc43162f161e24ec1f7f6e4754244c6ba74b375fd34b3453df63d0bbd3a8a5a",
+      "size": 354395
+    },
+    {
+      "git_blob_sha1": "b4eec549a7698168e952ede154fe1f78f29586e7",
+      "path": "re2ob_productcatalogservice_disk_3/metrics.parquet",
+      "sha256": "a5213638c132451d072e8a90cdd53846bb80ebbff9b40c5a6a17bbe8fcc59cd8",
+      "size": 175958
+    },
+    {
+      "git_blob_sha1": "6a438fe16b01393f8d9682f2d801414f6e16520e",
+      "path": "re2ob_productcatalogservice_disk_3/traces.parquet",
+      "sha256": "084697753a7e67f82b211cf3dbaca46bfc536e05caec95f9575923ec47b12deb",
+      "size": 10250793
+    },
+    {
+      "git_blob_sha1": "916b8cddd81147db94fc3b090a24dfae71d383f0",
+      "path": "re2ob_productcatalogservice_loss_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "407d99723dad58713da45640f7fa365302f2cb2a",
+      "path": "re2ob_productcatalogservice_loss_1/logs.parquet",
+      "sha256": "eb3419ac6dc8f6b21af6f75f68ea9ec4fe1f70b4a8b0e9b021d792a7b368bdc9",
+      "size": 207743
+    },
+    {
+      "git_blob_sha1": "7543e8bab259bd54ffbebfbf64439a6116c77a94",
+      "path": "re2ob_productcatalogservice_loss_1/metrics.parquet",
+      "sha256": "53a3f66825f8e01efd8ca78931c5cc9e3d2e7c900845c885aa25d8b33c37bce4",
+      "size": 150383
+    },
+    {
+      "git_blob_sha1": "ebd2ec591e429de1818fee1c177e6c085feb4984",
+      "path": "re2ob_productcatalogservice_loss_1/traces.parquet",
+      "sha256": "4f71566bc777b122a4abdab69d12abdbdd57d6493eb3a2957692ed00a3b57b4a",
+      "size": 6972318
+    },
+    {
+      "git_blob_sha1": "2f55e5fbe2fe61138b7ad1a64068f16210ddc7d9",
+      "path": "re2ob_productcatalogservice_loss_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "5d14f1bfd85e7052e716d7e2c9dad4f567bd2b0a",
+      "path": "re2ob_productcatalogservice_loss_2/logs.parquet",
+      "sha256": "9bdc5274a71bb0c39eb26bcfb899d48a1235f4bfa038b6d3f37f7cbf5278a32b",
+      "size": 203244
+    },
+    {
+      "git_blob_sha1": "00c6781c37e1d9400ccc606968b396ed3dfff982",
+      "path": "re2ob_productcatalogservice_loss_2/metrics.parquet",
+      "sha256": "77e53bb71fe31b220a4a67cad933bc8103da6a0d2461bc8ba7ab670817e96581",
+      "size": 161178
+    },
+    {
+      "git_blob_sha1": "23c15872ca5ea87bd07de8ab8e8721c2cdbd13bf",
+      "path": "re2ob_productcatalogservice_loss_2/traces.parquet",
+      "sha256": "44375776fdf06f919dad345a4e39d6d4761c460c36dcfd72a17c6095609cf0bc",
+      "size": 6912555
+    },
+    {
+      "git_blob_sha1": "dbf3d92c64df5cc3e661be3569160a368997bd76",
+      "path": "re2ob_productcatalogservice_loss_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "3cee5886962c1c66bb51e5c19349480fc321749d",
+      "path": "re2ob_productcatalogservice_loss_3/logs.parquet",
+      "sha256": "a217de401139ca8bcb2a58debd64d782ddae1accf1b0befa81bff87c087082a5",
+      "size": 281948
+    },
+    {
+      "git_blob_sha1": "7ff9a54b40dad02854f99a08229aaf51e592c781",
+      "path": "re2ob_productcatalogservice_loss_3/metrics.parquet",
+      "sha256": "7591c5247d44be365b178c0e2a6a450ccd2fa54e59298490fa72861321f53214",
+      "size": 163794
+    },
+    {
+      "git_blob_sha1": "051598527580a6b47df4e6dbf8701db06108c14b",
+      "path": "re2ob_productcatalogservice_loss_3/traces.parquet",
+      "sha256": "e1de849f40d546d0e1feff502650e35cc5f631ac4a9cff5a0d2928670471a255",
+      "size": 8745905
+    },
+    {
+      "git_blob_sha1": "bf93938d8032145e4e3306efdc4cee12f153b18a",
+      "path": "re2ob_productcatalogservice_mem_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "097cc51012c3935d668abc50925b7f6ae1a1c82b",
+      "path": "re2ob_productcatalogservice_mem_1/logs.parquet",
+      "sha256": "406d5a3988dcfb66b2848e7d6b4d34959fffae04beda74c70c6dc86876010544",
+      "size": 258741
+    },
+    {
+      "git_blob_sha1": "291ac28f8be1566d68a9aba73fcb08af77307744",
+      "path": "re2ob_productcatalogservice_mem_1/metrics.parquet",
+      "sha256": "ac6b3d751f45963eca95d66f771123cd10b862eabd4783d4138e467c72c1f267",
+      "size": 162407
+    },
+    {
+      "git_blob_sha1": "5f4798568ee3134732c66d003ee2d3bf08de96de",
+      "path": "re2ob_productcatalogservice_mem_1/traces.parquet",
+      "sha256": "0295a4c78cdb39db6559530d5660cb4ebe1cba340bc03be004b25ffe7be436c5",
+      "size": 8512907
+    },
+    {
+      "git_blob_sha1": "9d7d295206a3b3e79092529b361abbbac17e66c6",
+      "path": "re2ob_productcatalogservice_mem_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "8f5f06dea95d361937c76d65e01fbaf8bcd156a8",
+      "path": "re2ob_productcatalogservice_mem_2/logs.parquet",
+      "sha256": "5bfd05dffa34c24fe4f16ede861d385dfb7e1f53e68a6d8c953d15889f871e30",
+      "size": 311470
+    },
+    {
+      "git_blob_sha1": "7d8df1839d36c41a746170dab7dd7723f3cfa3b6",
+      "path": "re2ob_productcatalogservice_mem_2/metrics.parquet",
+      "sha256": "9996d312665780341f977b4e3cef2a13aff8473375a79aabeb693abc59bbca3d",
+      "size": 161139
+    },
+    {
+      "git_blob_sha1": "8fa5c30d76bc6b5f7245e7134fe841bd0e1f7f47",
+      "path": "re2ob_productcatalogservice_mem_2/traces.parquet",
+      "sha256": "c3255d786af4fd8ae5f9fd0727b45e0a5762caa7c262a42ca8b12474b6eacb6c",
+      "size": 8434233
+    },
+    {
+      "git_blob_sha1": "75dd988f75d0d4711d2358dfea59afa0a5a621f3",
+      "path": "re2ob_productcatalogservice_mem_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "8a25fd14dc6ea71ad0e7b5ae95599ba4d37bc268",
+      "path": "re2ob_productcatalogservice_mem_3/logs.parquet",
+      "sha256": "347939bb5aedfb1bb659b6cfc354a2865f7a5a0c310ab9a0b038c572af50cc54",
+      "size": 293495
+    },
+    {
+      "git_blob_sha1": "efd818b58a7e2154c3771964e5740109081614cd",
+      "path": "re2ob_productcatalogservice_mem_3/metrics.parquet",
+      "sha256": "5a7a21f08af00b9fbade3b6dc1a18045d804a8d438a6b1ce7975e90edad00674",
+      "size": 159459
+    },
+    {
+      "git_blob_sha1": "1068926085b3cd5c077b5a8e72df6f133927da2f",
+      "path": "re2ob_productcatalogservice_mem_3/traces.parquet",
+      "sha256": "16ffca268bca49e53649475516afddbf816bdb65afcf7eb92fa0b6a9576f6a85",
+      "size": 7295482
+    },
+    {
+      "git_blob_sha1": "4d118bc09bae8ab6fdeaa44a52c9ef667ce5170a",
+      "path": "re2ob_productcatalogservice_socket_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "0b88a3d62d48520388d4451cc0cbd8d368900afe",
+      "path": "re2ob_productcatalogservice_socket_1/logs.parquet",
+      "sha256": "629ebdfa9f4948e0522e9abdd3a9a3cb8e2e036dc305cb91dced2d9b48a2c290",
+      "size": 335728
+    },
+    {
+      "git_blob_sha1": "7c23e02a87787a4b6e3adbb83ead4516075ef1d3",
+      "path": "re2ob_productcatalogservice_socket_1/metrics.parquet",
+      "sha256": "99ac0290637e18669331a8f1a67ed7b870d9ca8950eefccb0fd4a7166b781569",
+      "size": 159200
+    },
+    {
+      "git_blob_sha1": "8865b638c44a52e4fea5dbbfff01cb4c6f60300b",
+      "path": "re2ob_productcatalogservice_socket_1/traces.parquet",
+      "sha256": "6dc173f02e639ab3e0855b2adbdfa8557334a36afa0ba359cf1d230956a97bdc",
+      "size": 9911402
+    },
+    {
+      "git_blob_sha1": "724d860b87b275a398cfcbc7b5e5c10d581a84ec",
+      "path": "re2ob_productcatalogservice_socket_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "b90575659039c7352274ab8f8f3491d649f93058",
+      "path": "re2ob_productcatalogservice_socket_2/logs.parquet",
+      "sha256": "1a9dd3f12a0f81419a1242b943dcf2f55fc7f7d7b3cb5d30215545329230dede",
+      "size": 335412
+    },
+    {
+      "git_blob_sha1": "8876f9b9be6f06a14b4bc781d450e03ea6be75c8",
+      "path": "re2ob_productcatalogservice_socket_2/metrics.parquet",
+      "sha256": "2ac0a1cfd4eb2a1ef40ffe5627a82d49c542b803590db2c43b93ff7f41b77e66",
+      "size": 154363
+    },
+    {
+      "git_blob_sha1": "e1e57248a484aed35098227459daa3b4f3e22d05",
+      "path": "re2ob_productcatalogservice_socket_2/traces.parquet",
+      "sha256": "4b40babacce933b96ba52f20fd931dc60718140a1960b16fe8ac9b7f92346946",
+      "size": 10136568
+    },
+    {
+      "git_blob_sha1": "6f92ef48d64a1108f83dda81c55e8aeb0b006caf",
+      "path": "re2ob_productcatalogservice_socket_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "e91715c9d5c741e77fa0ea5e22247de1764ae887",
+      "path": "re2ob_productcatalogservice_socket_3/logs.parquet",
+      "sha256": "3c5fceaeb0d9ee4f63a8cd35743cd6f2b0660a55954dcb40c6a4a4f8377316d1",
+      "size": 339205
+    },
+    {
+      "git_blob_sha1": "5e6ad80ad5fdf6d3c3f929d2b4f8d5dc7307d2d4",
+      "path": "re2ob_productcatalogservice_socket_3/metrics.parquet",
+      "sha256": "8802204a9814cd14c1840ba111f3b2b663ff7aaf2e7910d4ada96702fbaa07df",
+      "size": 150055
+    },
+    {
+      "git_blob_sha1": "c5c7c4e930156a1cefc7899aec0a337466ade0da",
+      "path": "re2ob_productcatalogservice_socket_3/traces.parquet",
+      "sha256": "cf88d62efa0d73b54b27f02877bbf04568c511c0047487b84017ff9bbda10155",
+      "size": 10215574
+    },
+    {
+      "git_blob_sha1": "bec7a7d99270ee60b8331185a0330d46089c0d75",
+      "path": "re2ob_recommendationservice_cpu_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "0938d3c272441544b7cd1c44fb8787fe6fc9e558",
+      "path": "re2ob_recommendationservice_cpu_1/logs.parquet",
+      "sha256": "b2622c7e637a9d4b11d618cf17fde180a76cd177f1234d495de6e325f415e021",
+      "size": 343682
+    },
+    {
+      "git_blob_sha1": "426a79f7ec0aad04d8e843fcffa293a26d89c890",
+      "path": "re2ob_recommendationservice_cpu_1/metrics.parquet",
+      "sha256": "6695d4e58c7383a5a32f7a936f3700aa332501d4431c49003d111d3ef282b12f",
+      "size": 154244
+    },
+    {
+      "git_blob_sha1": "571cbcff06823db5ea805b71430e25a144909b15",
+      "path": "re2ob_recommendationservice_cpu_1/traces.parquet",
+      "sha256": "59a3f6b063779d3088d8eea40bbfcf24c79cbde1fe6a6bb3af326ad0bff793b0",
+      "size": 10171322
+    },
+    {
+      "git_blob_sha1": "83369b1047f5a50c470682632c86c3187b0117cb",
+      "path": "re2ob_recommendationservice_cpu_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "207ea82d8dc8ce1d78a83145172f395fda1491c8",
+      "path": "re2ob_recommendationservice_cpu_2/logs.parquet",
+      "sha256": "827936210a69c93287a8f6a93dd56d858e0d210976b1e44eaf05042f4124a96d",
+      "size": 338464
+    },
+    {
+      "git_blob_sha1": "91aba02e9ebbaa71e3cc6d71d3ef4accf203f10f",
+      "path": "re2ob_recommendationservice_cpu_2/metrics.parquet",
+      "sha256": "7164e16e330f7afe979836e01ed7abf7d9c9c256caede854ac11500893b31df9",
+      "size": 152961
+    },
+    {
+      "git_blob_sha1": "85feca59154cd442c2a9e108c199a870bcad58c7",
+      "path": "re2ob_recommendationservice_cpu_2/traces.parquet",
+      "sha256": "7a463118ae51402404605e64b12ebb838c8b3069b281f0f6f950a708b0481840",
+      "size": 10227542
+    },
+    {
+      "git_blob_sha1": "fffe2a02b7f81684285ba8373302169f60ea31db",
+      "path": "re2ob_recommendationservice_cpu_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "461220510effead1d98f8f02007e72887f807c4e",
+      "path": "re2ob_recommendationservice_cpu_3/logs.parquet",
+      "sha256": "b8fcbd9dc4383ec0c6c5cff720fea7af8a5648f1b0d2b5c6184fd36d9f9af8ba",
+      "size": 341143
+    },
+    {
+      "git_blob_sha1": "ea321eb68867afd0107852797d458b8acfede5f0",
+      "path": "re2ob_recommendationservice_cpu_3/metrics.parquet",
+      "sha256": "1ca9985d028a24ca1dddd77d0aff71b04a59ae64b3d21332c1e5d399151984be",
+      "size": 151674
+    },
+    {
+      "git_blob_sha1": "47123b28766078ef8bfac5a4f5719172dfc0377c",
+      "path": "re2ob_recommendationservice_cpu_3/traces.parquet",
+      "sha256": "30bd86600aa79311e7f8af1146e600789c5a017c190413e126a19305b2937ff8",
+      "size": 10314393
+    },
+    {
+      "git_blob_sha1": "996e1ec089c55c0d65f26fa009c37a1dfa93a3ab",
+      "path": "re2ob_recommendationservice_delay_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "cba788c755e740b6fd490a5afb3f7983515a97b3",
+      "path": "re2ob_recommendationservice_delay_1/logs.parquet",
+      "sha256": "527236c21087fa5e03e1565d65c57d40de892508bf59bef4bfe3ffaf7fc082cf",
+      "size": 334477
+    },
+    {
+      "git_blob_sha1": "480aa8a5bc25047c83f643444eb1b1de040c7ca4",
+      "path": "re2ob_recommendationservice_delay_1/metrics.parquet",
+      "sha256": "ac702e590019b9015449286eb3123489c02ffd458009551f5cbeb51b2b6ec54f",
+      "size": 154910
+    },
+    {
+      "git_blob_sha1": "6dbbc0075bc6333d6856509f3086a158e3afbe28",
+      "path": "re2ob_recommendationservice_delay_1/traces.parquet",
+      "sha256": "146cbe4ce4a6f73c0375ebd8a413cd44b9623198a797adf1d7f9d223e5ffd533",
+      "size": 10026518
+    },
+    {
+      "git_blob_sha1": "63f84a0330a453fbe7bf757afc1df420e1a1a4c5",
+      "path": "re2ob_recommendationservice_delay_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "9e12439060e00b15bafcbda2aa181e028e0d185d",
+      "path": "re2ob_recommendationservice_delay_2/logs.parquet",
+      "sha256": "8efa7f9f2b95a314b172ca75a5aeda98051f85ccfd0a832cf59217f2423e18ad",
+      "size": 331290
+    },
+    {
+      "git_blob_sha1": "3ffbac6dee2819b94d273a3d96b4eac8910aad0a",
+      "path": "re2ob_recommendationservice_delay_2/metrics.parquet",
+      "sha256": "f4203867be1a50f8647fe2fd7e362d0b4068066b12c62524063c62d6abc6058d",
+      "size": 152389
+    },
+    {
+      "git_blob_sha1": "795d96bcceafbf537f254015ce3e63479e0878f6",
+      "path": "re2ob_recommendationservice_delay_2/traces.parquet",
+      "sha256": "ec4cb51696692e95e9684b0f10ca260e1bc8731444d2f02b5bc653d8ed99e454",
+      "size": 10028054
+    },
+    {
+      "git_blob_sha1": "4aad5d1c9a511df47c5b32ee005a13861e4bce49",
+      "path": "re2ob_recommendationservice_delay_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "f07f80f508177d3a6c5123fc2a2725b3114af6f5",
+      "path": "re2ob_recommendationservice_delay_3/logs.parquet",
+      "sha256": "c7dee90f6ed1c7c81b1f19f73158b4574e1cf2cb2d6d96b63420cb41384fc619",
+      "size": 338389
+    },
+    {
+      "git_blob_sha1": "762b76a0f000ef39a82f67f95a0b9d3befa39989",
+      "path": "re2ob_recommendationservice_delay_3/metrics.parquet",
+      "sha256": "bdf571081a68868ffd9e2bad4be6ac96d0a49a931cda4ed2cf8ee246a9b246ea",
+      "size": 151171
+    },
+    {
+      "git_blob_sha1": "7419c18177ca32fd4d0f122942d23ce919a6e4f3",
+      "path": "re2ob_recommendationservice_delay_3/traces.parquet",
+      "sha256": "5ec96e920b3a501c48c713e82129fd8fad50489c422e84161b2793bc876dba02",
+      "size": 10076281
+    },
+    {
+      "git_blob_sha1": "0b65a8c9fb4619be2fe573d795f273428a287551",
+      "path": "re2ob_recommendationservice_disk_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "1c0d7334757d07a5f1c6ccb273747abcdfb28a1d",
+      "path": "re2ob_recommendationservice_disk_1/logs.parquet",
+      "sha256": "76b12645aadb2e005cc73f82258a0943298380fa61ce4e3c72c60d50fd53868b",
+      "size": 333193
+    },
+    {
+      "git_blob_sha1": "e0d070a24aa7711a2efe53c170bb4475654e4051",
+      "path": "re2ob_recommendationservice_disk_1/metrics.parquet",
+      "sha256": "667c022923e804d160d01e04b70c18ae78f11ffd36f6b2b7886da80231784d79",
+      "size": 155684
+    },
+    {
+      "git_blob_sha1": "aea46dd4505bbe0469d9cd528da2f9547cf4067c",
+      "path": "re2ob_recommendationservice_disk_1/traces.parquet",
+      "sha256": "67772f4dab6993826d873c5b2cab5201c3653f9da23e8c02ab98f8dd17d57ff5",
+      "size": 10128918
+    },
+    {
+      "git_blob_sha1": "0e51f1cf10371c759bf87ba2930f53ea48cd3e80",
+      "path": "re2ob_recommendationservice_disk_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "e2a6659b352e05b85672e4abf2736c2906079522",
+      "path": "re2ob_recommendationservice_disk_2/logs.parquet",
+      "sha256": "0e26135d28d9b069e638b4aa0135796a0dd263da5eeaa6de92202d0f67562e69",
+      "size": 342156
+    },
+    {
+      "git_blob_sha1": "735dce1fefdc55b06b1129e970d51b58bd11a742",
+      "path": "re2ob_recommendationservice_disk_2/metrics.parquet",
+      "sha256": "73bd5326950593f6b02153ef7b286018a91d2853747a5f78f7d6a912b7edb196",
+      "size": 152725
+    },
+    {
+      "git_blob_sha1": "46edfe360b41a04bd10f34dfffce248f2c2bdace",
+      "path": "re2ob_recommendationservice_disk_2/traces.parquet",
+      "sha256": "b99334ba20d45f3242c16485ab759b16cf98de63b4716b86d0560a12a642befe",
+      "size": 10189065
+    },
+    {
+      "git_blob_sha1": "320b1c5ce36a7ebc59c3ad74da84cfd026ad8813",
+      "path": "re2ob_recommendationservice_disk_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "ef10671c00be3609cfe7a3d72cf58ef3476c80e8",
+      "path": "re2ob_recommendationservice_disk_3/logs.parquet",
+      "sha256": "f89cb068d86f805806a1c1a7b7ea5d6fb6a0b7e1b77a2955da7df8fca0afc2ae",
+      "size": 347926
+    },
+    {
+      "git_blob_sha1": "91b9f71547395a71455034c5dcda0762a9dbaebe",
+      "path": "re2ob_recommendationservice_disk_3/metrics.parquet",
+      "sha256": "2bb250b67c392a4335deea8168464124141e9070fe259ef48de0e4385fc78cc3",
+      "size": 154373
+    },
+    {
+      "git_blob_sha1": "e33864b4aaf065f492283b08a4e1f427d54b12a1",
+      "path": "re2ob_recommendationservice_disk_3/traces.parquet",
+      "sha256": "f99bb92e636ac3848f005131363fea70b60d6676f610624a846adca36086b077",
+      "size": 10335467
+    },
+    {
+      "git_blob_sha1": "205106502a563ded45e07554110bc48a029204e4",
+      "path": "re2ob_recommendationservice_loss_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "4a333e1c6d2ef0fbcd70645d7243e7b6d79a19d8",
+      "path": "re2ob_recommendationservice_loss_1/logs.parquet",
+      "sha256": "6ddaa56603a6a2a5c5afc7ba43c5d99ad1197a3abf28d3fe5fcafc4b56534220",
+      "size": 248628
+    },
+    {
+      "git_blob_sha1": "96feb9dfd0d697005bce6815b602b296401a4663",
+      "path": "re2ob_recommendationservice_loss_1/metrics.parquet",
+      "sha256": "92c9622bb656a4ab9879d9ae3bcad6ef0c4764ce3eb8ae2ada9da740236fa0f0",
+      "size": 172668
+    },
+    {
+      "git_blob_sha1": "4efe1460b8b26060ec785b7b5f177cedb451e8dd",
+      "path": "re2ob_recommendationservice_loss_1/traces.parquet",
+      "sha256": "28363eb92bc7407f763bcd7d25c61f6d0208497358a9ee93da7bd88393a23188",
+      "size": 8063232
+    },
+    {
+      "git_blob_sha1": "10f6afbe1be67217cb5f8b33cb57010bd14fa881",
+      "path": "re2ob_recommendationservice_loss_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "6237a6e10792ead8ba72b2d72f32b49b68b4cdff",
+      "path": "re2ob_recommendationservice_loss_2/logs.parquet",
+      "sha256": "10d657aa9290908189886fe4bb6ae552665a79956e5054d6ce79e5463ca21280",
+      "size": 311747
+    },
+    {
+      "git_blob_sha1": "9de34fc8966358b35183b8bc07df94a896de6d7a",
+      "path": "re2ob_recommendationservice_loss_2/metrics.parquet",
+      "sha256": "ec8e5938b8c077d8085c094a8138a2fdf174138b5de2e5f5b5618b0d69b1ab2a",
+      "size": 165385
+    },
+    {
+      "git_blob_sha1": "0d60df65b07e71189f2d7885bb07e74751678731",
+      "path": "re2ob_recommendationservice_loss_2/traces.parquet",
+      "sha256": "58d458017be446c66c42d38ada9607c86a2976b0ad5df922298d9577c3629265",
+      "size": 9464484
+    },
+    {
+      "git_blob_sha1": "9beaec1de252a1cbe9c509de91abdb5b2f888a14",
+      "path": "re2ob_recommendationservice_loss_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "bd87c9cb268e32fd05848ddb857638886304a604",
+      "path": "re2ob_recommendationservice_loss_3/logs.parquet",
+      "sha256": "689004e97e90f613753928c3c1140867c54ffbd354c4502bc4a5b15603b3a210",
+      "size": 304201
+    },
+    {
+      "git_blob_sha1": "a6be32c90f31f26ceb14ba2654eb530722e23e24",
+      "path": "re2ob_recommendationservice_loss_3/metrics.parquet",
+      "sha256": "0d67d50f608a6b74bb323171b67b5c439e614ad26102c5c075d65c6e43c0eda8",
+      "size": 164793
+    },
+    {
+      "git_blob_sha1": "af813b925f165491c8cc37bfba4d1249c57f64de",
+      "path": "re2ob_recommendationservice_loss_3/traces.parquet",
+      "sha256": "528c3e9a1e7f092bf5efc6af83f96a9e32e8b4872febd93cb5e3605b06eeaf55",
+      "size": 9285122
+    },
+    {
+      "git_blob_sha1": "e12b886a974c0163498e676bcf1b30b5430f4904",
+      "path": "re2ob_recommendationservice_mem_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "0b2255e2e16acf0447b0ab83463cd874bdb9aa69",
+      "path": "re2ob_recommendationservice_mem_1/logs.parquet",
+      "sha256": "fabf3dd6e96baf008a46ca742a612db2fa52a126748c1e1f452cd1af54a8c305",
+      "size": 340638
+    },
+    {
+      "git_blob_sha1": "b6ec998ea31837694336582a37748e7bbebe3f4b",
+      "path": "re2ob_recommendationservice_mem_1/metrics.parquet",
+      "sha256": "2d95b75fe4e5c726c74ba53199bcb8377fb0228fa2ed8067838c2a38b4463781",
+      "size": 160320
+    },
+    {
+      "git_blob_sha1": "06804d69d5119eb5fddbfd92d87a0d73d1717185",
+      "path": "re2ob_recommendationservice_mem_1/traces.parquet",
+      "sha256": "3c948e36b46d0a69f569ea091ad8d5485a2669e7c7a67f52077ea7a93e0cd709",
+      "size": 10184551
+    },
+    {
+      "git_blob_sha1": "e178d23daff10f1e740d1a689820d7ad35b4a247",
+      "path": "re2ob_recommendationservice_mem_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "447ac326b49e0da083f8166739594e2094e37441",
+      "path": "re2ob_recommendationservice_mem_2/logs.parquet",
+      "sha256": "de67f9c4f30782e6394767c9929b837216eccc48d21748b79d03711d93a23209",
+      "size": 325857
+    },
+    {
+      "git_blob_sha1": "caf6762d87590979f8353086020bfb0eb56ae108",
+      "path": "re2ob_recommendationservice_mem_2/metrics.parquet",
+      "sha256": "8cab3320fe89c122b22978739da0a2dfa805f6f473a697713234f32b152f7c97",
+      "size": 153289
+    },
+    {
+      "git_blob_sha1": "8a1db6d786aa5aaabe6a4b6e551f69cd22232c70",
+      "path": "re2ob_recommendationservice_mem_2/traces.parquet",
+      "sha256": "456d57a83409212be167beb1363457a5ac08b4d58bdc264dda9f1e3e15e21e89",
+      "size": 10015625
+    },
+    {
+      "git_blob_sha1": "5cc6a26c9e3cab6fd74afcd5c3dcc673a7dc8a72",
+      "path": "re2ob_recommendationservice_mem_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "43524606c6ecded3725b3dc33a30500b038cbb0d",
+      "path": "re2ob_recommendationservice_mem_3/logs.parquet",
+      "sha256": "4e1932592544c69600002fdda9e8fa37fdc4bb3b81370777f2f4cdee85bf720e",
+      "size": 326067
+    },
+    {
+      "git_blob_sha1": "f563251bda0c67e643495a02936c17e6ab11a27e",
+      "path": "re2ob_recommendationservice_mem_3/metrics.parquet",
+      "sha256": "cad61a8a5f39014c82dccd107bd0b131fc7fed24fd03a53870500dcd494f980b",
+      "size": 153427
+    },
+    {
+      "git_blob_sha1": "e5ffc1e618f80e0e6e396963cb7aa128e7437364",
+      "path": "re2ob_recommendationservice_mem_3/traces.parquet",
+      "sha256": "0806c1efd6181e10f1c203c41c25e917f4cdd2bb8b8a0b37c0becff051f87e10",
+      "size": 10001815
+    },
+    {
+      "git_blob_sha1": "1939c5c46d870448fe829238fa1ef1139073a783",
+      "path": "re2ob_recommendationservice_socket_1/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "7f147692cec4f15b10711edd69d790724847d6f5",
+      "path": "re2ob_recommendationservice_socket_1/logs.parquet",
+      "sha256": "b41e5750af2745be976076383d430d6b1b6f536e49a498feef661b9625f06dad",
+      "size": 235730
+    },
+    {
+      "git_blob_sha1": "02c3b4214a64a8d4edabb77b5bcec1b48bca7f10",
+      "path": "re2ob_recommendationservice_socket_1/metrics.parquet",
+      "sha256": "c37ac65df0835cffa10785162c8c73dcc601fafcaec3b7da63fbbead8358d0ab",
+      "size": 156331
+    },
+    {
+      "git_blob_sha1": "55191e7bbb968ced536e4997ce144dad79686ac1",
+      "path": "re2ob_recommendationservice_socket_1/traces.parquet",
+      "sha256": "1be24676f4033617521983c50ee5791351de13cd15b53c363c81f9e847b64649",
+      "size": 7924880
+    },
+    {
+      "git_blob_sha1": "d2a003161c029dc0be38973645f9077063c7a6f9",
+      "path": "re2ob_recommendationservice_socket_2/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "d4a99379bd36c5f6d97bbe7461308b47bcb4b55a",
+      "path": "re2ob_recommendationservice_socket_2/logs.parquet",
+      "sha256": "18162babaf0701984deea256b35213172dcad48e22f70c940d77731220ba42a3",
+      "size": 336459
+    },
+    {
+      "git_blob_sha1": "5080f774d68a042c68a1e120f0b608cd309074d7",
+      "path": "re2ob_recommendationservice_socket_2/metrics.parquet",
+      "sha256": "9c5de9512542195415fc108987f3ab38932d61d36ba791df4ae13bc2c5463c7d",
+      "size": 151437
+    },
+    {
+      "git_blob_sha1": "e57767f39fbd0afd75e52efb2c455c81034af00c",
+      "path": "re2ob_recommendationservice_socket_2/traces.parquet",
+      "sha256": "9dad19a637459844ea0a96ebd458460fd41b6d1d36444ee9cf72627278a38d16",
+      "size": 10215399
+    },
+    {
+      "git_blob_sha1": "2b86b3bd38ff9839d0037e3dca0e3529e57dfd33",
+      "path": "re2ob_recommendationservice_socket_3/inject_time.txt",
+      "sha256": null,
+      "size": 10
+    },
+    {
+      "git_blob_sha1": "06af21656486a2778406c7f7e2c7280f46ffbbec",
+      "path": "re2ob_recommendationservice_socket_3/logs.parquet",
+      "sha256": "038dee5502df2b491a3af6296c51375f71d8c10ce7daddef4add1161c18b0242",
+      "size": 337775
+    },
+    {
+      "git_blob_sha1": "bb8d666cd61b9a7163f47ee9f01743faaf73d3cf",
+      "path": "re2ob_recommendationservice_socket_3/metrics.parquet",
+      "sha256": "e8c463622aecc31adc519e998361f3623a5ac2df8a7308e1e88dee21e674e01f",
+      "size": 150905
+    },
+    {
+      "git_blob_sha1": "5b7ad99420774bb228759ab2712e733dddf00013",
+      "path": "re2ob_recommendationservice_socket_3/traces.parquet",
+      "sha256": "822042e33dd5d31620d81d65f60eb9d474430e85257effdd9a7eabfedbf1ef8c",
+      "size": 10189196
+    }
+  ],
+  "repo_id": "phamquiluan/RCAEval",
+  "revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e",
+  "subset": "RE2-OB"
+}
