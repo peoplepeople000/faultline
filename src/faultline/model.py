@@ -16,7 +16,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 class ChatClient:
     def __init__(self, *, model, api_key, base_url='https://api.openai.com/v1',
-                 temperature=None, timeout=120):
+                 temperature=None, reasoning_effort=None, timeout=120):
         url = urlsplit(base_url)
         if url.scheme != 'https' and not (url.scheme == 'http' and url.hostname in ('localhost', '127.0.0.1', '::1')):
             raise ValueError('Use HTTPS or an explicit localhost HTTP endpoint')
@@ -26,6 +26,7 @@ class ChatClient:
             raise ValueError('Model, API key and positive timeout are required')
         self.model, self.api_key = model, api_key
         self.base_url, self.temperature, self.timeout = base_url.rstrip('/'), temperature, timeout
+        self.reasoning_effort = reasoning_effort
 
     def complete(self, messages, *, max_output_tokens):
         payload = {'model': self.model, 'messages': messages,
@@ -33,6 +34,8 @@ class ChatClient:
                    'response_format': {'type': 'json_object'}}
         if self.temperature is not None:
             payload['temperature'] = self.temperature
+        if self.reasoning_effort is not None:
+            payload['reasoning_effort'] = self.reasoning_effort
         req = Request(self.base_url + '/chat/completions',
                       data=json.dumps(payload, allow_nan=False).encode(),
                       headers={'Authorization': 'Bearer ' + self.api_key, 'Content-Type': 'application/json'})

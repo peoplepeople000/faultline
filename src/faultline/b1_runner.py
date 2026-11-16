@@ -14,7 +14,7 @@ from .telemetry import TelemetryView
 
 def run_b1(*, prepared, manifest, source_config, output, selection='pilot',
            execute=False, client=None, model=None, base_url='https://api.openai.com/v1',
-           temperature=None, max_bytes=24000, records_per_source=2,
+           temperature=None, reasoning_effort=None, max_bytes=24000, records_per_source=2,
            max_output_tokens=1200, input_rate=None, output_rate=None):
     if type(max_output_tokens) is not int or max_output_tokens < 1:
         raise ValueError('Output token cap must be positive')
@@ -43,6 +43,7 @@ def run_b1(*, prepared, manifest, source_config, output, selection='pilot',
     config = copy.deepcopy(source_config)
     config['systems'] = ['B1']
     config['inference'] = {'model': model, 'base_url': base_url, 'temperature': temperature,
+                           'reasoning_effort': reasoning_effort,
                            'max_output_tokens': max_output_tokens, 'retries': 0,
                            'prompt_version': PROMPT_VERSION, 'mode': 'execute' if execute else 'preview'}
     config['b1_summary'] = {'version': SUMMARY_VERSION, 'max_bytes': max_bytes,
@@ -104,10 +105,11 @@ def add_parser(sub):
     p.add_argument('--output', type=Path, required=True, help='New directory; never overwritten')
     p.add_argument('--selection', choices=['pilot', 'development', 'held_out'], default='pilot')
     p.add_argument('--execute', action='store_true', help='Actually send telemetry to the configured API')
-    p.add_argument('--model')
+    p.add_argument('--model', default='gpt-6-luna')
     p.add_argument('--base-url', default='https://api.openai.com/v1')
     p.add_argument('--api-key-env', default='OPENAI_API_KEY')
     p.add_argument('--temperature', type=float, default=None)
+    p.add_argument('--reasoning-effort', choices=['none', 'low', 'medium', 'high', 'xhigh', 'max'])
     p.add_argument('--max-summary-bytes', type=int, default=24000)
     p.add_argument('--records-per-source', type=int, default=2)
     p.add_argument('--max-output-tokens', type=int, default=1200)
@@ -116,13 +118,18 @@ def add_parser(sub):
 
 
 def from_args(a):
+    # Freeze a simple non-reasoning starting point for Luna. Other models keep
+    # their own defaults unless the operator explicitly selects an effort.
+    effort = a.reasoning_effort
+    if effort is None and a.model == 'gpt-6-luna':
+        effort = 'none'
     client = None
     if a.execute:
         client = ChatClient(model=a.model, api_key=os.environ.get(a.api_key_env),
-                            base_url=a.base_url, temperature=a.temperature)
+                            base_url=a.base_url, temperature=a.temperature, reasoning_effort=effort)
     return run_b1(prepared=a.prepared, manifest=json.loads(a.manifest.read_text()),
                   source_config=json.loads(a.config.read_text()), output=a.output, selection=a.selection,
                   execute=a.execute, client=client, model=a.model, base_url=a.base_url,
-                  temperature=a.temperature, max_bytes=a.max_summary_bytes,
+                  temperature=a.temperature, reasoning_effort=effort, max_bytes=a.max_summary_bytes,
                   records_per_source=a.records_per_source, max_output_tokens=a.max_output_tokens,
                   input_rate=a.input_usd_per_million, output_rate=a.output_usd_per_million)

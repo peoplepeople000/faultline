@@ -35,3 +35,14 @@ def test_http_failure_does_not_expose_response_or_retry(monkeypatch):
 def test_nonlocal_plain_http_is_rejected():
     with pytest.raises(ValueError):
         ChatClient(model='m', api_key='key', base_url='http://example.com/v1')
+
+
+def test_explicit_reasoning_effort_reaches_provider(monkeypatch):
+    class Opener:
+        def open(self, request, timeout):
+            body = json.loads(request.data)
+            assert body['model'] == 'gpt-6-luna'
+            assert body['reasoning_effort'] == 'none'
+            return io.StringIO('{}')
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
+    ChatClient(model='gpt-6-luna', api_key='test', reasoning_effort='none').complete([], max_output_tokens=100)

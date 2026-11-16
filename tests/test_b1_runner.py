@@ -75,3 +75,20 @@ def test_invalid_pricing_is_rejected_before_creating_output(prepared, tmp_path, 
     with pytest.raises(ValueError):
         run_b1(**prepared, output=out, **rates)
     assert not out.exists()
+
+
+@pytest.mark.parametrize('model,expected_effort', [(None, 'none'), ('another-model', None)])
+def test_cli_freezes_luna_effort_without_applying_it_to_other_models(monkeypatch, tmp_path, model, expected_effort):
+    import argparse
+    from faultline.b1_runner import add_parser, from_args
+    parser = argparse.ArgumentParser()
+    add_parser(parser.add_subparsers(dest='command'))
+    argv = ['b1', '--output', str(tmp_path/'preview')]
+    if model is not None:
+        argv.extend(['--model', model])
+    monkeypatch.setattr('faultline.b1_runner.run_b1', lambda **kwargs: kwargs)
+    captured = from_args(parser.parse_args(argv))
+    assert captured['reasoning_effort'] == expected_effort
+    assert captured['model'] == (model or 'gpt-6-luna')
+    assert captured['client'] is None and not captured['execute']
+    assert captured['input_rate'] is None and captured['output_rate'] is None

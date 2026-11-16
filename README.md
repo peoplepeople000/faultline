@@ -141,13 +141,20 @@ actual provider usage; no tokenizer or total-token enforcement is claimed here.
 `--max-summary-bytes`, `--records-per-source` (per service, maximum 100), and
 `--max-output-tokens` are recorded in each run configuration.
 
-For a real run, explicitly select a provider/model and set `OPENAI_API_KEY`
-privately in your shell. Never commit the key. Set `FAULTLINE_MODEL` to your
-chosen model ID. To use another key variable, specify `--api-key-env VARIABLE_NAME`.
+The team's initial model is `gpt-6-luna` (the CLI default). For Luna, reasoning
+effort defaults explicitly to `none`, keeping the first diagnostic baseline
+simple and avoiding implicit provider reasoning defaults. This is a development
+choice, not evidence that other settings perform worse. `--reasoning-effort`
+overrides it; all choices are recorded. Other models omit effort unless specified.
+There is no automatic model fallback.
+
+For a real run, set `OPENAI_API_KEY` privately in your shell. Never commit the
+key. To use another key variable, specify `--api-key-env VARIABLE_NAME`.
 Only the following explicit flag sends data to the API:
 
 ```bash
-faultline b1 --execute --model "$FAULTLINE_MODEL" --output outputs/b1-run
+faultline b1 --execute --model gpt-6-luna --output outputs/b1-luna-run \
+  --input-usd-per-million 0.10 --output-usd-per-million 0.50
 ```
 
 The default endpoint is `https://api.openai.com/v1`; `--base-url` can select a
@@ -157,6 +164,12 @@ request shape and report `prompt_tokens`/`completion_tokens`. Compatibility with
 every model/provider is not asserted. Temperature is omitted unless explicitly
 set with `--temperature`; freeze that choice before held-out evaluation. Request
 format reference: [official API documentation](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+The example rates are Luna Standard uncached text rates checked on November 16,
+2026; recheck [model pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
+before a later run. Rates remain explicit arguments, so changing models cannot
+silently reuse Luna pricing. An environment variable's presence does not establish
+valid credentials; an HTTP 401 requires fixing authentication before running a batch.
 
 There is exactly one diagnostic request per incident/condition, with no tools,
 automatic retries or JSON repair. Transport errors, incomplete output, missing
