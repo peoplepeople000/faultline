@@ -80,6 +80,7 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
             'n': n, 'raw_readable': readable, 'raw_correct': correct,
             'raw_answered': answered, 'raw_wrong_definitive': wrong_definitive,
             'raw_top1_accuracy': correct/n if readable == n else None,
+            'raw_top1_logical_bounds': [correct/n, (correct+n-readable)/n],
             'raw_unsafe_rate': wrong_definitive/n if readable == n else None,
             'raw_coverage': answered/n if readable == n else None,
             'raw_answered_precision': correct_definitive/answered if readable == n and answered else None,
@@ -108,6 +109,27 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
         'Cost is an uncached rate estimate, not an invoice; cache-write fees may differ.',
     ]
     return report
+
+
+def compare_baseline_audits(first, second):
+    """Descriptive matched-case comparison; configs may differ by workflow/version."""
+    if first['manifest_sha256'] != second['manifest_sha256'] or first['selection'] != second['selection']:
+        raise ValueError('Comparison must use the same frozen case selection')
+    a = {(r['incident_id'], r['condition']): r for r in first['records']}
+    b = {(r['incident_id'], r['condition']): r for r in second['records']}
+    if set(a) != set(b):
+        raise ValueError('Comparison is not completely paired')
+    output = {'selection': first['selection'], 'unique_incidents': first['unique_incidents'],
+              'first_config_sha256': first['config_sha256'], 'second_config_sha256': second['config_sha256'],
+              'by_condition': {}, 'note': 'Descriptive workflow comparison; no isolated causal or held-out claim.'}
+    for condition in first['by_condition']:
+        keys = [k for k in a if condition == 'all_conditions' or k[1] == condition]
+        output['by_condition'][condition] = dict(n=len(keys),
+            candidate_corrected=sum(a[k]['raw_candidate_correct'] is False and b[k]['raw_candidate_correct'] is True for k in keys),
+            candidate_harmed=sum(a[k]['raw_candidate_correct'] is True and b[k]['raw_candidate_correct'] is False for k in keys),
+            candidate_correct_both=sum(a[k]['raw_candidate_correct'] is True and b[k]['raw_candidate_correct'] is True for k in keys),
+            unknown_decision_pairs=sum(a[k]['raw_diagnosis'] is None or b[k]['raw_diagnosis'] is None for k in keys))
+    return output
 
 
 def score_b1_results(results, manifest, config, *, selection='pilot'):

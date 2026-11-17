@@ -5,6 +5,7 @@ from faultline.common import digest
 from faultline.evaluation import score_b1_results
 from faultline.evaluation import audit_b1_outputs
 from faultline.evaluation import audit_baseline_outputs
+from faultline.evaluation import compare_baseline_audits
 
 
 @pytest.fixture
@@ -91,3 +92,17 @@ def test_b2_audit_recognizes_delivered_tool_citations_not_hidden_inventory(scori
         raw['content'] = json.dumps(data)
     report = audit_baseline_outputs(artifacts, manifest, config)
     assert all(r['unsupported_citation_ids'] == [] for r in report['records'])
+
+
+def test_baseline_comparison_rejects_unpaired_runs_and_tracks_unknowns(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    first = audit_b1_outputs(audit_artifacts(rows), manifest, config)
+    second = copy.deepcopy(first)
+    second['records'][0]['raw_diagnosis'] = None
+    second['records'][0]['raw_candidate_correct'] = None
+    report = compare_baseline_audits(first, second)
+    assert report['by_condition']['clean']['unknown_decision_pairs'] == 1
+    assert report['by_condition']['clean']['candidate_correct_both'] == 1
+    second['records'].pop()
+    with pytest.raises(ValueError, match='paired'):
+        compare_baseline_audits(first, second)
