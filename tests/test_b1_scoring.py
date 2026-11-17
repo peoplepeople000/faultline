@@ -4,6 +4,7 @@ import pytest
 from faultline.common import digest
 from faultline.evaluation import score_b1_results
 from faultline.evaluation import audit_b1_outputs
+from faultline.evaluation import audit_baseline_outputs
 
 
 @pytest.fixture
@@ -76,3 +77,17 @@ def test_unreadable_raw_output_is_not_guessed_or_dropped(scoring_inputs):
     assert report['by_condition']['clean']['raw_readable'] == 1
     with pytest.raises(ValueError, match='Incomplete'):
         audit_b1_outputs(artifacts[:-1], manifest, config)
+
+
+def test_b2_audit_recognizes_delivered_tool_citations_not_hidden_inventory(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    artifacts = audit_artifacts(rows)
+    for a in artifacts:
+        a['system'] = 'B2'
+        a['visible_evidence_ids'] = ['invented-inventory-entry']
+        a['messages'] = [{'role': 'tool', 'content': json.dumps({'records': [{'evidence_id':'delivered-id'}]})}]
+        raw = a['raw_response']['choices'][0]['message']
+        data = json.loads(raw['content']); data['evidence_ids'] = ['delivered-id']
+        raw['content'] = json.dumps(data)
+    report = audit_baseline_outputs(artifacts, manifest, config)
+    assert all(r['unsupported_citation_ids'] == [] for r in report['records'])

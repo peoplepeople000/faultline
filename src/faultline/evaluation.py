@@ -6,23 +6,30 @@ from .contracts import Diagnosis
 from .experiment import select_cases
 from .common import digest
 from .b1 import evidence_ids
+from .tools import collect_evidence_ids
 import json
 
 
 def audit_b1_outputs(artifacts, manifest, config, *, selection='pilot'):
+    return audit_baseline_outputs(artifacts, manifest, config, selection=selection, system='B1')
+
+
+def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', system='B2'):
     """Audit original model decisions separately from application acceptance.
 
     This never repairs a diagnosis or changes an error status. Raw-decision rates
     are reported only when all original replies have readable decision fields.
     The strict scorer continues to reject any failed application output.
     """
+    if system not in ('B1', 'B2'):
+        raise ValueError('Unsupported baseline audit')
     cases = {r['incident_id']: r for r in select_cases(manifest, selection)}
     expected = {(iid, c) for iid in cases for c in config['conditions']}
     config_hash = digest(json.dumps(config, sort_keys=True))
     records = {}
     for a in artifacts:
         key = (a['incident_id'], a['condition'])
-        if key not in expected or key in records or a['system'] != 'B1':
+        if key not in expected or key in records or a['system'] != system:
             raise ValueError('Unexpected or duplicate audit record')
         if a['manifest_sha256'] != manifest['manifest_sha256'] or a['config_sha256'] != config_hash:
             raise ValueError('Audit provenance mismatch')
@@ -37,15 +44,25 @@ def audit_b1_outputs(artifacts, manifest, config, *, selection='pilot'):
         except (KeyError, IndexError, TypeError, ValueError):
             d = None
         truth = cases[key[0]]['root_cause_service']
+        delivered_ids = evidence_ids(a['packet'])
+        if system == 'B2':
+            # Reconstruct delivery from the actual tool messages, rather than
+            # trusting a possibly stale inventory of queried-but-hidden IDs.
+            for message in a.get('messages', []):
+                if message['role'] == 'tool':
+                    delivered_ids.update(collect_evidence_ids(json.loads(message['content'])))
         records[key] = {'incident_id': key[0], 'condition': key[1], 'run_id': a['run_id'],
                         'status': a['status'], 'ground_truth': truth,
                         'raw_diagnosis': d.to_dict() if d else None,
                         'raw_candidate_correct': d.top_service == truth if d else None,
-                        'unsupported_citation_ids': sorted(set(d.evidence_ids)-evidence_ids(a['packet'])) if d else None,
+                        'unsupported_citation_ids': sorted(set(d.evidence_ids)-delivered_ids) if d else None,
+                        'model_calls': a.get('model_calls', 1), 'stop_reason': a.get('stop_reason'),
+                        'failure_stage': a.get('failure_stage'),
+                        'tool_errors': sum('error' in t['result'] for t in a.get('tool_trajectory', [])),
                         'usage': a.get('usage', {})}
     if set(records) != expected:
         raise ValueError('Incomplete audit selection')
-    report = {'selection': selection, 'unique_incidents': len(cases),
+    report = {'selection': selection, 'system': system, 'unique_incidents': len(cases),
               'service_fault_groups': len({r['group_id'] for r in cases.values()}),
               'manifest_sha256': manifest['manifest_sha256'], 'config_sha256': config_hash,
               'by_condition': {}, 'records': [records[k] for k in sorted(records)]}
@@ -78,6 +95,10 @@ def audit_b1_outputs(artifacts, manifest, config, *, selection='pilot'):
             'mean_latency_seconds': float(np.mean(times)) if all(t is not None for t in times) else None,
             'median_latency_seconds': float(np.median(times)) if all(t is not None for t in times) else None,
             'p95_latency_seconds': float(np.quantile(times, .95)) if all(t is not None for t in times) else None,
+            'model_calls': sum(r['model_calls'] for r in rows),
+            'tool_dispatches': sum(r['usage'].get('tool_calls', 0) for r in rows),
+            'tool_errors': sum(r['tool_errors'] for r in rows),
+            'forced_final_runs': sum(r['stop_reason'] == 'forced_final' for r in rows),
         }
     report['interpretation'] = [
         'Raw decision audit, not strict scorer acceptance; error statuses are unchanged.',
