@@ -6,6 +6,7 @@ from faultline.evaluation import score_b1_results
 from faultline.evaluation import audit_b1_outputs
 from faultline.evaluation import audit_baseline_outputs
 from faultline.evaluation import compare_baseline_audits
+from faultline.evaluation import score_baseline_results
 
 
 @pytest.fixture
@@ -106,3 +107,13 @@ def test_baseline_comparison_rejects_unpaired_runs_and_tracks_unknowns(scoring_i
     second['records'].pop()
     with pytest.raises(ValueError, match='paired'):
         compare_baseline_audits(first, second)
+
+
+def test_strict_b2_scoring_retains_failure_rejection(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    for row in rows: row['system'] = 'B2'
+    report = score_baseline_results(rows, manifest, config)
+    assert report['system'] == 'B2' and report['by_condition']['clean']['top1_accuracy'] == 1
+    rows[0]['status'] = 'error'
+    with pytest.raises(ValueError, match='Failed'):
+        score_baseline_results(rows, manifest, config)

@@ -133,11 +133,17 @@ def compare_baseline_audits(first, second):
 
 
 def score_b1_results(results, manifest, config, *, selection='pilot'):
-    """Strict descriptive B1 scoring; no fabricated B2/B3 pairs or effect estimates.
+    return score_baseline_results(results, manifest, config, selection=selection, system='B1')
+
+
+def score_baseline_results(results, manifest, config, *, selection='pilot', system='B2'):
+    """Strict descriptive baseline scoring; no fabricated pairs or effect estimates.
 
     Incomplete/failed runs are rejected, as in paired scoring. Failures must be
     inventoried separately; they cannot be silently removed to obtain a score.
     """
+    if system not in ('B1', 'B2'):
+        raise ValueError('Unsupported baseline system')
     cases = {r['incident_id']: r for r in select_cases(manifest, selection)}
     conditions = config['conditions']
     if not cases or not conditions or len(set(conditions)) != len(conditions):
@@ -147,12 +153,12 @@ def score_b1_results(results, manifest, config, *, selection='pilot'):
     table = {}
     for row in results:
         key = (row['incident_id'], row['condition'])
-        if row['system'] != 'B1' or key not in expected or key in table:
-            raise ValueError('Unexpected or duplicate B1 run')
+        if row['system'] != system or key not in expected or key in table:
+            raise ValueError('Unexpected or duplicate baseline run')
         if row['manifest_sha256'] != manifest['manifest_sha256'] or row['config_sha256'] != config_hash:
             raise ValueError('Result provenance mismatch')
         if row['status'] != 'ok':
-            raise ValueError('Failed runs cannot be silently excluded from B1 scoring')
+            raise ValueError('Failed runs cannot be silently excluded from baseline scoring')
         diagnosis = Diagnosis(**row['diagnosis'])
         for field in ('input_tokens', 'output_tokens', 'tool_calls', 'latency_seconds', 'estimated_cost_usd'):
             value = row['usage'].get(field)
@@ -160,8 +166,8 @@ def score_b1_results(results, manifest, config, *, selection='pilot'):
                 raise ValueError('Invalid or unknown usage')
         table[key] = (diagnosis, row['usage'])
     if set(table) != expected:
-        raise ValueError('Incomplete B1 selection')
-    report = {'selection': selection, 'system': 'B1', 'manifest_sha256': manifest['manifest_sha256'],
+        raise ValueError('Incomplete baseline selection')
+    report = {'selection': selection, 'system': system, 'manifest_sha256': manifest['manifest_sha256'],
               'config_sha256': config_hash, 'unique_incidents': len(cases),
               'service_fault_groups': len({r['group_id'] for r in cases.values()}), 'by_condition': {}}
     for condition in [*conditions, 'all_conditions']:
