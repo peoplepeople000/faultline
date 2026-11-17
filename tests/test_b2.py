@@ -1,0 +1,89 @@
+import json
+from faultline.b1 import build_summary, evidence_ids
+from faultline.b2 import infer_b2
+from faultline.telemetry import TelemetryView
+
+
+def reply(content=None, calls=None, usage=True):
+    value = {'choices': [{'finish_reason': 'tool_calls' if calls else 'stop',
+                         'message': {'content': content, 'tool_calls': calls}}]}
+    if usage: value['usage'] = {'prompt_tokens': 100, 'completion_tokens': 20}
+    return value
+
+
+def query(cid='q1', arguments=None):
+    return {'id': cid, 'type': 'function', 'function': {'name': 'query_telemetry',
+            'arguments': json.dumps(arguments or {'source': 'logs', 'service': 'frontend'})}}
+
+
+def diagnosis(eid):
+    return json.dumps({'top_service': 'checkoutservice', 'abstain': False,
+                       'evidence_ids': [eid], 'explanation': 'Synthetic fixture.', 'unreliable_evidence': False})
+
+
+def test_tool_roundtrip_citations_and_cumulative_usage(case):
+    view = TelemetryView(case)
+    packet = build_summary(view)
+    class Fake:
+        n = 0
+        def complete(self, messages, **kwargs):
+            self.n += 1
+            if self.n == 1: return reply(calls=[query()])
+            assert messages[-1]['role'] == 'tool' and messages[-1]['tool_call_id'] == 'q1'
+            eid = json.loads(messages[-1]['content'])['records'][0]['evidence_id']
+            return reply(diagnosis(eid))
+    result = infer_b2(packet, view, Fake())
+    assert result['status'] == 'ok' and result['model_calls'] == 2
+    assert result['usage']['input_tokens'] == 200 and result['usage']['tool_calls'] == 1
+    assert result['tool_trajectory'][0]['dispatched']
+
+
+def test_budget_forces_final_and_cannot_be_exceeded(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    eid = sorted(evidence_ids(packet))[0]
+    class Fake:
+        n = 0
+        def complete(self, messages, **kwargs):
+            self.n += 1
+            if self.n == 1:
+                return reply(calls=[query('a'), query('b')])
+            assert kwargs['tool_choice'] == 'none'
+            return reply(diagnosis(eid))
+    result = infer_b2(packet, view, Fake(), max_tool_calls=1)
+    assert result['status'] == 'ok' and result['usage']['tool_calls'] == 1
+    assert result['tool_requests'] == 2
+    assert result['tool_trajectory'][-1]['result']['error'] == 'tool_budget_exhausted'
+
+
+def test_unknown_citation_and_missing_usage_remain_failures(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    class Fake:
+        def complete(self, *args, **kwargs): return reply(diagnosis('not-delivered'))
+    result = infer_b2(packet, view, Fake())
+    assert result['status'] == 'error' and result['diagnosis'] is None
+    class NoUsage:
+        def complete(self, *args, **kwargs): return reply('{}', usage=False)
+    result = infer_b2(packet, view, NoUsage())
+    assert result['usage']['input_tokens'] is None
+
+
+def test_context_budget_stops_before_network_call(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    class Forbidden:
+        def complete(self, *args, **kwargs): raise AssertionError('Must not call')
+    result = infer_b2(packet, view, Forbidden(), max_context_bytes=1)
+    assert result['status'] == 'error' and result['model_calls'] == 0
+
+
+def test_transport_failure_preserves_prior_usage_without_claiming_total(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    class Fake:
+        n = 0
+        def complete(self, *args, **kwargs):
+            self.n += 1
+            if self.n == 1: return reply(calls=[query()])
+            raise TimeoutError('secret/path')
+    result = infer_b2(packet, view, Fake())
+    assert result['status'] == 'error' and result['usage']['input_tokens'] is None
+    assert result['known_token_usage']['input_tokens'] == 100
+    assert 'secret/path' not in json.dumps(result)

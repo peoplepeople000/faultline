@@ -28,10 +28,14 @@ class ChatClient:
         self.base_url, self.temperature, self.timeout = base_url.rstrip('/'), temperature, timeout
         self.reasoning_effort = reasoning_effort
 
-    def complete(self, messages, *, max_output_tokens):
+    def complete(self, messages, *, max_output_tokens, tools=None, tool_choice=None):
         payload = {'model': self.model, 'messages': messages,
                    'max_completion_tokens': max_output_tokens,
                    'response_format': {'type': 'json_object'}}
+        if tools is not None:
+            payload['tools'] = tools
+            payload['tool_choice'] = tool_choice or 'auto'
+            payload['parallel_tool_calls'] = False
         if self.temperature is not None:
             payload['temperature'] = self.temperature
         if self.reasoning_effort is not None:

@@ -46,3 +46,15 @@ def test_explicit_reasoning_effort_reaches_provider(monkeypatch):
             return io.StringIO('{}')
     monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
     ChatClient(model='gpt-6-luna', api_key='test', reasoning_effort='none').complete([], max_output_tokens=100)
+
+
+def test_tool_request_preserves_call_choice_and_disables_parallel_calls(monkeypatch):
+    class Opener:
+        def open(self, request, timeout):
+            body = json.loads(request.data)
+            assert body['tools'] == [{'type': 'function'}]
+            assert body['tool_choice'] == 'none' and body['parallel_tool_calls'] is False
+            return io.StringIO('{}')
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
+    ChatClient(model='gpt-6-luna', api_key='test', reasoning_effort='none').complete(
+        [], max_output_tokens=100, tools=[{'type': 'function'}], tool_choice='none')

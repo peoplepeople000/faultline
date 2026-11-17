@@ -103,7 +103,7 @@ def messages_for(packet):
             {'role': 'user', 'content': serialize(packet)}]
 
 
-def parse_diagnosis(text, packet):
+def parse_diagnosis(text, packet, *, allowed_evidence=None):
     data = json.loads(text)
     expected = {'top_service', 'abstain', 'evidence_ids', 'explanation', 'unreliable_evidence'}
     if not isinstance(data, dict) or set(data) != expected:
@@ -113,8 +113,9 @@ def parse_diagnosis(text, packet):
         raise ValueError('Candidate is not a canonical observed service')
     if not diagnosis.explanation.strip():
         raise ValueError('Explanation is required')
-    if not set(diagnosis.evidence_ids).issubset(evidence_ids(packet)):
-        raise ValueError('Citation was not supplied to B1')
+    allowed = evidence_ids(packet) if allowed_evidence is None else allowed_evidence
+    if not set(diagnosis.evidence_ids).issubset(allowed):
+        raise ValueError('Citation was not supplied to the model')
     if not diagnosis.abstain and not diagnosis.evidence_ids:
         raise ValueError('Definitive diagnosis requires a citation')
     return diagnosis
