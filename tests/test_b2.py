@@ -1,6 +1,6 @@
 import json
 from faultline.b1 import build_summary, evidence_ids
-from faultline.b2 import infer_b2, initial_messages, request_bytes
+from faultline.b2 import infer_b2, initial_messages, request_bytes, diagnosis_format
 from faultline.telemetry import TelemetryView
 
 
@@ -130,3 +130,28 @@ def test_cumulative_budget_reserves_a_final_request(case):
     assert result['status'] == 'ok' and result['stop_reason'] == 'forced_final'
     assert result['finalization_trigger'] == 'input_budget_reserve'
     assert result['serialized_input_bytes'] <= budget and result['model_calls'] < 8
+
+
+def test_structured_schema_adds_only_delivered_tool_ids(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    hidden = view.query('logs', service='frontend', limit=1)['records'][0]['evidence_id']
+    class Fake:
+        n = 0
+        def complete(self, messages, **kwargs):
+            self.n += 1
+            encoded = json.dumps(kwargs['response_format'])
+            if self.n == 1:
+                assert hidden not in encoded
+                return reply(calls=[query(arguments={'source':'logs','service':'frontend','limit':1})])
+            assert hidden in encoded
+            return reply(diagnosis(hidden))
+    result = infer_b2(packet, view, Fake(), constrain_output=True)
+    assert result['status'] == 'ok'
+    assert result['model_requests'][-1]['response_format']['json_schema']['strict']
+
+
+def test_large_citation_enums_are_chunked(case):
+    packet = build_summary(TelemetryView(case))
+    schema = diagnosis_format(packet, {f'e_{i:024x}' for i in range(500)})
+    branches = schema['json_schema']['schema']['properties']['evidence_ids']['items']['anyOf']
+    assert len(branches) == 3 and all(len(b['enum']) <= 200 for b in branches)

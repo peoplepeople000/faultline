@@ -58,3 +58,13 @@ def test_tool_request_preserves_call_choice_and_disables_parallel_calls(monkeypa
     monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
     ChatClient(model='gpt-6-luna', api_key='test', reasoning_effort='none').complete(
         [], max_output_tokens=100, tools=[{'type': 'function'}], tool_choice='none')
+
+
+def test_explicit_response_schema_is_transmitted(monkeypatch):
+    schema = {'type': 'json_schema', 'json_schema': {'name':'test', 'strict':True, 'schema':{}}}
+    class Opener:
+        def open(self, request, timeout):
+            assert json.loads(request.data)['response_format'] == schema
+            return io.StringIO('{}')
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
+    ChatClient(model='gpt-6-luna', api_key='test').complete([], max_output_tokens=100, response_format=schema)

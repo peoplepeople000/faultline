@@ -28,10 +28,10 @@ class ChatClient:
         self.base_url, self.temperature, self.timeout = base_url.rstrip('/'), temperature, timeout
         self.reasoning_effort = reasoning_effort
 
-    def complete(self, messages, *, max_output_tokens, tools=None, tool_choice=None):
+    def complete(self, messages, *, max_output_tokens, tools=None, tool_choice=None, response_format=None):
         payload = {'model': self.model, 'messages': messages,
                    'max_completion_tokens': max_output_tokens,
-                   'response_format': {'type': 'json_object'}}
+                   'response_format': response_format if response_format is not None else {'type': 'json_object'}}
         if tools is not None:
             payload['tools'] = tools
             payload['tool_choice'] = tool_choice or 'auto'

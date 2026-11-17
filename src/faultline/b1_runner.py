@@ -17,7 +17,8 @@ from .tools import TOOL_SCHEMAS, TOOLS_VERSION
 def run_baseline(*, prepared, manifest, source_config, output, selection='pilot',
            execute=False, client=None, model=None, base_url='https://api.openai.com/v1',
            temperature=None, reasoning_effort=None, max_bytes=24000, records_per_source=2,
-           max_output_tokens=1200, input_rate=None, output_rate=None, system='B1', agent_options=None):
+           max_output_tokens=1200, input_rate=None, output_rate=None, system='B1', agent_options=None,
+           constrain_output=False):
     if system not in ('B1', 'B2'):
         raise ValueError('Unsupported baseline system')
     budgets = {**DEFAULT_BUDGETS, **(agent_options or {})}
@@ -61,6 +62,8 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
     if system == 'B2':
         config['b2_budgets'] = budgets
         config['tools_version'] = TOOLS_VERSION
+        config['inference']['constrain_output'] = constrain_output
+        config['inference']['final_budget_reservation'] = True
     config['b1_summary'] = {'version': SUMMARY_VERSION, 'max_bytes': max_bytes,
                             'records_per_source': records_per_source, 'max_text_chars': 500}
     config['pricing_usd_per_million'] = {'input': input_rate, 'output': output_rate,
@@ -94,7 +97,8 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
                 write_json(path, artifact)  # Preserve intent if interrupted during the API call.
                 if execute:
                     inference = infer_b1(packet, client, max_output_tokens=max_output_tokens) if system == 'B1' else infer_b2(
-                        packet, view, client, max_output_tokens=max_output_tokens, **budgets)
+                        packet, view, client, max_output_tokens=max_output_tokens,
+                        constrain_output=constrain_output, **budgets)
                     artifact.update(inference)
                     usage = artifact['usage']
                     artifact['api_latency_seconds' if system == 'B1' else 'agent_latency_seconds'] = usage['latency_seconds']
@@ -164,6 +168,7 @@ def add_parser(sub, *, system='B1'):
     p.add_argument('--input-usd-per-million', type=float)
     p.add_argument('--output-usd-per-million', type=float)
     if system == 'B2':
+        p.add_argument('--constrain-output', action='store_true', help='Constrain service and citation IDs using a strict JSON schema')
         for name, default in DEFAULT_BUDGETS.items():
             p.add_argument('--'+name.replace('_', '-'), type=int, default=default)
 
@@ -179,7 +184,8 @@ def from_args(a):
         client = ChatClient(model=a.model, api_key=os.environ.get(a.api_key_env),
                             base_url=a.base_url, temperature=a.temperature, reasoning_effort=effort)
     runner = run_b2 if a.command == 'b2' else run_b1
-    extra = {'agent_options': {name: getattr(a, name) for name in DEFAULT_BUDGETS}} if a.command == 'b2' else {}
+    extra = {'agent_options': {name: getattr(a, name) for name in DEFAULT_BUDGETS},
+             'constrain_output': a.constrain_output} if a.command == 'b2' else {}
     return runner(prepared=a.prepared, manifest=json.loads(a.manifest.read_text()),
                   source_config=json.loads(a.config.read_text()), output=a.output, selection=a.selection,
                   execute=a.execute, client=client, model=a.model, base_url=a.base_url,

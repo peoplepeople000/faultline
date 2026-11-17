@@ -20,14 +20,36 @@ def initial_messages(packet):
     return [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': serialize(packet)}]
 
 
-def request_bytes(messages):
+def diagnosis_format(packet, visible_ids):
+    services = sorted(packet['incident']['services'])
+    ids = sorted(visible_ids)
+    if len(services)+len(ids) > 1000:
+        raise ValueError('Structured output enum budget exhausted')
+    # Small enum branches avoid the provider's per-enum string-length limit.
+    branches = [{'type': 'string', 'enum': ids[i:i+200]} for i in range(0, len(ids), 200)]
+    items = branches[0] if len(branches) == 1 else {'anyOf': branches} if branches else {'type': 'string'}
+    evidence = {'type': 'array', 'items': items}
+    if not ids:
+        evidence['maxItems'] = 0
+    properties = {'top_service': {'type': 'string', 'enum': services},
+                  'abstain': {'type': 'boolean'}, 'evidence_ids': evidence,
+                  'explanation': {'type': 'string'}, 'unreliable_evidence': {'type': 'boolean'}}
+    return {'type': 'json_schema', 'json_schema': {'name': 'b2_diagnosis', 'strict': True,
+            'schema': {'type': 'object', 'properties': properties,
+                       'required': list(properties), 'additionalProperties': False}}}
+
+
+def request_bytes(messages, response_format=None):
     # A serialized-content budget, not a tokenizer-specific context estimate.
-    return len(serialize({'messages': messages, 'tools': TOOL_SCHEMAS}).encode())
+    content = {'messages': messages, 'tools': TOOL_SCHEMAS}
+    if response_format is not None:
+        content['response_format'] = response_format
+    return len(serialize(content).encode())
 
 
 def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
              max_context_bytes=96000, max_total_input_bytes=384000,
-             max_tool_result_bytes=8000, max_output_tokens=1200):
+             max_tool_result_bytes=8000, max_output_tokens=1200, constrain_output=False):
     for value in (max_model_calls, max_context_bytes, max_total_input_bytes, max_output_tokens):
         if type(value) is not int or value < 1:
             raise ValueError('Model and context budgets must be positive integers')
@@ -50,7 +72,8 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
     try:
         for turn in range(max_model_calls):
             stage = 'context_budget'
-            size_before_final = request_bytes(messages)
+            response_format = diagnosis_format(packet, visible_ids) if constrain_output else None
+            size_before_final = request_bytes(messages, response_format)
             # One more investigation response grows the transcript. Stop early
             # when there is insufficient room for that request plus a later final
             # request; a reactive cap alone can strand a run without a diagnosis.
@@ -61,18 +84,20 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                 result['finalization_trigger'] = 'input_budget_reserve'
             if final:
                 messages.append({'role': 'user', 'content': 'Investigation budget reached. Return the final diagnosis JSON now using delivered evidence; abstain if needed.'})
-            size = request_bytes(messages)
+            size = request_bytes(messages, response_format)
             if size > max_context_bytes or result['serialized_input_bytes']+size > max_total_input_bytes:
                 raise ValueError('Serialized input budget exhausted')
             result['serialized_input_bytes'] += size
             result['model_calls'] += 1
             result['model_requests'].append({'message_count': len(messages), 'content_bytes': size,
-                'messages_sha256': digest(serialize(messages)), 'tool_choice': 'none' if final else 'auto'})
+                'messages_sha256': digest(serialize(messages)), 'tool_choice': 'none' if final else 'auto',
+                'response_format': response_format})
             stage = 'model_request'
             request_start = perf_counter()
             try:
+                extra = {'response_format': response_format} if response_format is not None else {}
                 reply = client.complete(messages, max_output_tokens=max_output_tokens,
-                                        tools=TOOL_SCHEMAS, tool_choice='none' if final else 'auto')
+                                        tools=TOOL_SCHEMAS, tool_choice='none' if final else 'auto', **extra)
             except Exception:
                 usage_complete = False
                 raise
@@ -132,7 +157,9 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                 response_message = {'role': 'tool', 'tool_call_id': call['id'], 'content': content}
                 # Do not silently drop old evidence. Replace an oversized result
                 # with a small explicit error, then enforce the next request cap.
-                if request_bytes([*messages, response_message]) > max_context_bytes-2048:
+                next_ids = visible_ids | collect_evidence_ids(response)
+                next_format = diagnosis_format(packet, next_ids) if constrain_output else None
+                if request_bytes([*messages, response_message], next_format) > max_context_bytes-2048:
                     response = {'error': 'context_budget_exhausted'}
                     response_message['content'] = serialize(response)
                 messages.append(response_message)
