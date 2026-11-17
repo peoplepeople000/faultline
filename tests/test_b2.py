@@ -1,6 +1,6 @@
 import json
 from faultline.b1 import build_summary, evidence_ids
-from faultline.b2 import infer_b2
+from faultline.b2 import infer_b2, initial_messages, request_bytes
 from faultline.telemetry import TelemetryView
 
 
@@ -87,3 +87,30 @@ def test_transport_failure_preserves_prior_usage_without_claiming_total(case):
     assert result['status'] == 'error' and result['usage']['input_tokens'] is None
     assert result['known_token_usage']['input_tokens'] == 100
     assert 'secret/path' not in json.dumps(result)
+
+
+def test_context_suppressed_result_does_not_grant_unseen_citations(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    hidden = view.query('logs', service='frontend', limit=1)['records'][0]['evidence_id']
+    assert hidden not in evidence_ids(packet)
+    class Fake:
+        n = 0
+        def complete(self, messages, **kwargs):
+            self.n += 1
+            if self.n == 1:
+                return reply(calls=[query(arguments={'source': 'logs', 'service': 'frontend', 'limit': 1})])
+            delivered = next(m for m in messages if m['role'] == 'tool')
+            assert json.loads(delivered['content'])['error'] == 'context_budget_exhausted'
+            return reply(diagnosis(hidden))
+    result = infer_b2(packet, view, Fake(), max_context_bytes=request_bytes(initial_messages(packet))+1200, max_model_calls=2)
+    assert result['status'] == 'error' and hidden not in result['visible_evidence_ids']
+    assert result['failure_stage'] == 'final_validation'
+
+
+def test_duplicate_tool_call_ids_fail_before_execution(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    class Fake:
+        def complete(self, *args, **kwargs): return reply(calls=[query('same'), query('same')])
+    result = infer_b2(packet, view, Fake())
+    assert result['status'] == 'error' and result['usage']['tool_calls'] == 0
+    assert result['failure_stage'] == 'tool_protocol'

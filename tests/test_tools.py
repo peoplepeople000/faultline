@@ -48,3 +48,11 @@ def test_tool_errors_do_not_expose_private_paths(case, monkeypatch):
     monkeypatch.setattr(view, 'query', broken)
     result = TelemetryTools(view).call('query_telemetry', {'source': 'logs', 'service': 'frontend'})
     assert result == {'error': 'tool_execution_failed'}
+
+
+def test_metric_summary_also_obeys_record_cap(case):
+    for i in range(60):
+        case.metrics[f'checkoutservice_extra{i}'] = 1.
+    tools = TelemetryTools(TelemetryView(case), max_result_bytes=1000000)
+    result = tools.call('summarize_metrics', {'service': 'checkoutservice'})
+    assert len(result['records']) == 50 and result['omitted_due_to_record_limit'] > 0

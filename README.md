@@ -7,8 +7,11 @@ missing/stale views, grouped splits, evidence access, paired scoring and validat
 **B1 implementation added:** bounded deterministic summaries, a replaceable
 single-call model client, strict diagnosis validation, and a preview/execution
 runner. Offline tests are not LLM performance results.
-**Not implemented:** B2, the B3 semantic verifier, the joint inference runner,
-actual LLM experiments, or the final Milestone 3 report.
+**B2 implementation added:** bounded telemetry tools, a Luna tool-calling loop,
+shared baseline execution, private trajectories and B3 reuse caches. B2 currently
+has offline tests and data previews, not real-model performance results.
+**Not implemented:** the B3 semantic verifier, joint paired execution, or the
+final Milestone 3 report. Real B1 pilot findings are linked below.
 
 ## Quick start
 
@@ -219,14 +222,27 @@ python scripts/score_b1_results.py outputs/b1-luna-pilot-v1
 
 These are development findings, not held-out results or evidence of B3 benefit.
 
+## B2 tool using agent
+
+```bash
+# Input preview only: no model calls.
+faultline b2 --selection pilot --output outputs/b2-preview-new
+```
+
+See [B2 implementation and B3 handoff](docs/b2_implementation.md) for budgets,
+execution, test scope and the cache contract. B2 uses the same initial summary as
+B1, with additional bounded read-only investigation; it has no explicit verifier.
+Only successful diagnoses produce B3 caches. No real B2 results are claimed yet.
+
 ## What teammates implement next
 
-Ta-Chun: validate B1 on the selected provider, then B2, tool adapters, trajectories
-and the joint inference runner. The B1 code is present; real-model validation and
-diagnostic performance remain unmeasured.
+Ta-Chun: validate B2 on the selected provider, inspect pilot trajectories and
+coordinate the shared B2/B3 runner/configuration. B1 has real pilot results; B2
+code and offline validation are present, with actual performance unmeasured.
 Siva: verifier policy, B3 integration, reliability/grounding review.
 Both: actual paired experiments, failure-driven iteration, report integration and
 submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.
 
-Model/provider selection is intentionally unset. Do not interpret proposed inference
-budgets as a completed experiment configuration. No accuracy gains are claimed.
+The initial model is Luna. `configs/pilot.json` retains Jim's original data
+configuration; baseline-specific inference settings are recorded separately in
+each output directory. No B2/B3 accuracy gains are claimed.

@@ -110,6 +110,8 @@ class TelemetryTools:
                             return {'error': 'invalid_tool_arguments'}
                     result = self.view.query(**args)
             changes = []
+            result['omitted_due_to_record_limit'] = max(0, len(result['records'])-50)
+            result['records'] = result['records'][:50]
             result = _clip(result, changes)
             result['truncated_string_fields'] = changes
             result['omitted_due_to_budget'] = 0

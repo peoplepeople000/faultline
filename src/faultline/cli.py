@@ -21,12 +21,13 @@ def main():
     inspect.add_argument('directory', type=Path)
     inspect.add_argument('--condition', choices=['clean','missing_logs','stale_metrics'], default='clean')
     add_parser(sub)
+    add_parser(sub, system='B2')
     a = parser.parse_args()
-    if a.command == 'b1':
+    if a.command in ('b1', 'b2'):
         try:
             result = from_args(a)
         except (ValueError, OSError) as exc:
-            parser.exit(2, f'B1 setup failed ({type(exc).__name__}); check settings and input preparation.\n')
+            parser.exit(2, f'{a.command.upper()} setup failed ({type(exc).__name__}); check settings and input preparation.\n')
         print(json.dumps(result))
         if result['failures']:
             raise SystemExit(1)
