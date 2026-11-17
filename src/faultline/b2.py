@@ -50,7 +50,15 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
     try:
         for turn in range(max_model_calls):
             stage = 'context_budget'
-            final = turn == max_model_calls-1 or tools.calls >= max_tool_calls
+            size_before_final = request_bytes(messages)
+            # One more investigation response grows the transcript. Stop early
+            # when there is insufficient room for that request plus a later final
+            # request; a reactive cap alone can strand a run without a diagnosis.
+            reserve_final = max_total_input_bytes-result['serialized_input_bytes'] < (
+                2*(size_before_final+2048)+max_tool_result_bytes+4*max_output_tokens)
+            final = turn == max_model_calls-1 or tools.calls >= max_tool_calls or reserve_final
+            if reserve_final:
+                result['finalization_trigger'] = 'input_budget_reserve'
             if final:
                 messages.append({'role': 'user', 'content': 'Investigation budget reached. Return the final diagnosis JSON now using delivered evidence; abstain if needed.'})
             size = request_bytes(messages)

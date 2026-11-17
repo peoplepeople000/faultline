@@ -114,3 +114,19 @@ def test_duplicate_tool_call_ids_fail_before_execution(case):
     result = infer_b2(packet, view, Fake())
     assert result['status'] == 'error' and result['usage']['tool_calls'] == 0
     assert result['failure_stage'] == 'tool_protocol'
+
+
+def test_cumulative_budget_reserves_a_final_request(case):
+    view = TelemetryView(case); packet = build_summary(view)
+    eid = sorted(evidence_ids(packet))[0]
+    class Fake:
+        calls = 0
+        def complete(self, messages, **kwargs):
+            self.calls += 1
+            if kwargs['tool_choice'] == 'none': return reply(diagnosis(eid))
+            return reply(calls=[query(str(self.calls))])
+    budget = 5*request_bytes(initial_messages(packet))+10000
+    result = infer_b2(packet, view, Fake(), max_total_input_bytes=budget)
+    assert result['status'] == 'ok' and result['stop_reason'] == 'forced_final'
+    assert result['finalization_trigger'] == 'input_budget_reserve'
+    assert result['serialized_input_bytes'] <= budget and result['model_calls'] < 8
