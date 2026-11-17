@@ -8,8 +8,8 @@ missing/stale views, grouped splits, evidence access, paired scoring and validat
 single-call model client, strict diagnosis validation, and a preview/execution
 runner. Offline tests are not LLM performance results.
 **B2 implementation added:** bounded telemetry tools, a Luna tool-calling loop,
-shared baseline execution, private trajectories and B3 reuse caches. B2 currently
-has offline tests and data previews, not real-model performance results.
+shared baseline execution, private trajectories and B3 reuse caches. Real Luna
+smoke/pilot runs and failure-driven development changes are recorded separately.
 **Not implemented:** the B3 semantic verifier, joint paired execution, or the
 final Milestone 3 report. Real B1 pilot findings are linked below.
 
@@ -232,13 +232,14 @@ faultline b2 --selection pilot --output outputs/b2-preview-new
 See [B2 implementation and B3 handoff](docs/b2_implementation.md) for budgets,
 execution, test scope and the cache contract. B2 uses the same initial summary as
 B1, with additional bounded read-only investigation; it has no explicit verifier.
-Only successful diagnoses produce B3 caches. No real B2 results are claimed yet.
+Only successful diagnoses produce B3 caches. All current runs are development runs.
+See [the B2 pilot report](docs/b2_luna_pilot_report.md) for actual results and limits.
 
 ## What teammates implement next
 
-Ta-Chun: validate B2 on the selected provider, inspect pilot trajectories and
-coordinate the shared B2/B3 runner/configuration. B1 has real pilot results; B2
-code and offline validation are present, with actual performance unmeasured.
+Ta-Chun: coordinate the shared B2/B3 runner/configuration, support the grounding
+review and integrate the final results. B1 and B2 development runs are available;
+B3 integration awaits the verifier implementation.
 Siva: verifier policy, B3 integration, reliability/grounding review.
 Both: actual paired experiments, failure-driven iteration, report integration and
 submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.

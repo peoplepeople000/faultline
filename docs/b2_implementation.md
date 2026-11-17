@@ -8,12 +8,12 @@ telemetry through read-only functions before producing the existing `Diagnosis`.
 There is no explicit cross-source verification stage; that remains B3's role.
 The mechanical citation and output guards are shared with B1.
 
-Implementation has offline regression/integration coverage and real-data input
-previews. No real B2 model experiment or accuracy improvement is claimed here.
-Test doubles simulate provider responses and are not performance observations.
+Implementation has offline regression/integration coverage, real-data previews,
+and real Luna smoke/pilot execution. Performance and failure findings are reported
+separately in `b2_luna_pilot_report.md`; test doubles are not performance observations.
 The original B1 pilot artifacts and findings are not overwritten.
 
-Local validation passed 82 automated tests. All 30 pilot input previews completed,
+Local validation passed 89 automated tests. All 30 pilot input previews completed,
 and every initial packet hash matched the corresponding original B1 pilot packet.
 Real-data metric query and ID-lookup checks also matched within each of the three
 views of one development incident. The private validation record is
@@ -71,7 +71,8 @@ Telemetry content remains untrusted data, not instructions.
 | Automatic retries or JSON repairs | 0 |
 
 Bytes are not tokenizer-specific token limits. Request serialization excludes
-some HTTP/model settings; these are content budgets, not wire-size limits. Actual
+some HTTP/model settings; these are content budgets, not wire-size limits. When
+structured output is enabled its dynamic schema is included in the content budget. Actual
 provider token counts and every model request's content size, message-prefix hash
 and latency are logged. Cumulative usage includes repeated conversation history.
 
@@ -87,6 +88,29 @@ A failed API call or missing usage makes total tokens unknown rather than zero;
 known partial token counts remain available separately. All failures stay in the
 results. End-to-end latency includes view loading, initial summary and the agent
 loop; per-model-request and agent-loop latency are retained separately.
+
+## Development fixes after the first real pilot
+
+The original pilot is retained under `outputs/b2-luna-pilot-v1` at inference commit
+`c4b813b`. Four outputs were rejected: one invalid citation and three cumulative
+input-budget failures. The following changes are versioned independently:
+
+- `dc8a429`: estimate room for an additional investigation round plus a final
+  request and enter finalization early when the cumulative budget is tight. Hard
+  caps still apply; this reservation is conservative rather than a guarantee for
+  every possible transcript growth pattern.
+- `1fb0d94`: add optional `--constrain-output`. Each model request receives a strict
+  JSON schema whose service choices come from the observed service list and whose
+  citation choices come only from delivered evidence IDs. Large citation enums
+  are split into supported smaller branches. The application still validates the
+  output and handles refusal/incomplete responses. This is mechanical output
+  reliability, not semantic verification or proof of a correct diagnosis.
+
+The current execution recipe enables this schema. Model, data split, initial
+summary and numerical investigation caps are unchanged. Schema and earlier
+finalization can change model behavior and cost, so a combined v1/v2 experiment
+does not isolate the individual effect of either change. V1 is never repaired or
+replaced by v2. Both targeted smoke tests are excluded from pilot totals.
 
 ## Running locally
 
@@ -135,10 +159,18 @@ decision. It is not implemented here. B2-only configuration is not yet a shared
 B1/B2/B3 frozen evaluation configuration; integrate that before paired scoring.
 The strict paired scorer still requires real B2/B3 pairs; never create fake rows.
 
-## Remaining validation
+The completed v2 pilot has 30 validated caches. A private local transfer archive,
+`outputs/b2_luna_pilot_v2_handoff.zip`, contains the source artifacts, caches and
+configuration; it is not committed or uploaded. The recipient also needs the
+matching prepared pilot data and receipts. Aggregate scores are omitted from the
+archive to keep ground-truth outcomes out of the evidence-review materials.
+`outputs/b2-grounding-review.csv` supplies eight purposively selected pilot pairs
+for two independent reviewers. All judgment fields remain blank. This sample
+supports qualitative failure analysis, not an unbiased grounding-rate estimate.
 
-- Run a real Luna tool-call smoke test, then the complete development pilot.
-- Inspect actual tool choices, errors, early stops, citations and budget exhaustion.
-- Compare accuracy, unsafe answers, coverage and full cost with B1; additional
-  retrieval/model calls are part of B2's workflow, not isolated verifier gains.
-- Coordinate the B3 policy and audit support before any held-out evaluation.
+## Remaining joint work
+
+- Review the recorded pilot trajectories and independent human grounding judgments.
+- Coordinate the B3 policy, shared evaluation configuration and cache integration.
+- Freeze settings before any held-out evaluation; additional B2 retrieval/model
+  calls are part of its workflow, not isolated verifier gains.

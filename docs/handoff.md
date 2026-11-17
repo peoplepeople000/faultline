@@ -1,5 +1,12 @@
 # Milestone 3 handoff: Jim's completed data work
 
+Historical data-handoff record: the text below describes Jim's original delivery.
+Ta-Chun's subsequent baseline implementations and real development experiments
+are available on `feat/b1-baseline`; see `b2_implementation.md`,
+`b1_luna_pilot_report.md`, `b2_luna_pilot_report.md` and
+`milestone3_tachun_contribution.md`. Original data-validation claims below are
+preserved as historical results. B3 integration still requires Siva's verifier.
+
 Prepared for Ta-Chun Tai and Siva Srinivas Venigalla. All work in this handoff is
 local; no GitHub repository has been created or pushed. Jim will review before
 publishing. The Milestone 3 deadline in the supplied course screenshot is
