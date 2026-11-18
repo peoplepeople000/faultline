@@ -10,8 +10,9 @@ runner. Offline tests are not LLM performance results.
 **B2 implementation added:** bounded telemetry tools, a Luna tool-calling loop,
 shared baseline execution, private trajectories and B3 reuse caches. Real Luna
 smoke/pilot runs and failure-driven development changes are recorded separately.
-**Not implemented:** the B3 semantic verifier, joint paired execution, or the
-final Milestone 3 report. Real B1 pilot findings are linked below.
+**B3 verifier added:** a same-view cache adapter and a hybrid gate over the
+original B2 candidate. See [B3 implementation and handoff](docs/b3_implementation.md).
+Joint paired execution and the final Milestone 3 report are not complete.
 
 ## Quick start
 
@@ -237,10 +238,9 @@ See [the B2 pilot report](docs/b2_luna_pilot_report.md) for actual results and l
 
 ## What teammates implement next
 
-Ta-Chun: coordinate the shared B2/B3 runner/configuration, support the grounding
-review and integrate the final results. B1 and B2 development runs are available;
-B3 integration awaits the verifier implementation.
-Siva: verifier policy, B3 integration, reliability/grounding review.
+Ta-Chun: integrate the B3 cache adapter into the shared B2/B3 runner, freeze
+the paired configuration, and run the comparisons.
+Siva: review grounding judgments, paired reliability results, and failure cases.
 Both: actual paired experiments, failure-driven iteration, report integration and
 submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.
 
