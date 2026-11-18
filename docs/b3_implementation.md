@@ -122,6 +122,22 @@ only, unlike reported deployed end-to-end cost.
 
 ## Verification status
 
+Provider failures remain `status=error`, not ordinary verified abstentions.
+When the client supplies its fixed HTTP-status error message, B3 records the
+numeric status; it never records arbitrary exception messages or error-response
+bodies. Transport/JSON failures remain distinct from HTTP errors, and no
+automatic retry is performed. Check the Python CA trust store when TLS fails;
+do not disable certificate verification.
+
+On a local Python installation with no trusted CA bundle, install `certifi` and
+select its bundle for the process that runs the test. This retains certificate
+verification and does not change the verifier policy or API settings:
+
+```bash
+python -m pip install certifi
+export SSL_CERT_FILE="$(python -m certifi)"
+```
+
 Offline tests exercise the policy with scripted judgments and the original B2
 runner's cache format on prepared fixtures, including replacing a metric value
 while keeping its evidence ID and timestamp. The fixtures test mechanics only.

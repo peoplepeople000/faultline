@@ -1,6 +1,7 @@
 """Gate the cached B2 candidate with current-view, cross-source evidence."""
 from dataclasses import replace
 import json
+import re
 from time import perf_counter
 
 from .b1 import serialize
@@ -199,6 +200,12 @@ def verify_diagnosis(diagnosis, view, visible_ids, client, *, metric_summaries=(
         review = _parse_review(msg['content'], records)
     except (ModelError, OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
         result['error_type'] = type(exc).__name__
+        if isinstance(exc, ModelError):
+            status = re.fullmatch(r'API HTTP status ([1-5][0-9]{2}); no automatic retry', str(exc))
+            if status:
+                result['provider_http_status'] = int(status[1])
+            elif str(exc) == 'API transport or JSON response failure; no automatic retry':
+                result['provider_failure'] = 'transport_or_json'
         return finish('unverified', 'The verification request or response failed.', failed=True)
     result['review'] = review
 

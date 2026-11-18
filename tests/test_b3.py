@@ -8,6 +8,7 @@ from faultline.b3_cache import verify_cached_b2
 from faultline.b3_evaluation import summarize_grounding
 from faultline.common import write_json
 from faultline.contracts import Diagnosis
+from faultline.model import ModelError
 
 
 class View:
@@ -132,6 +133,30 @@ def test_malformed_judgment_is_error_not_a_measured_abstention():
     result = verify(View(observation('a')), [('invented-id', 'origin', None)])
     assert (result['status'], result['verdict'], result['decision']) == ('error', 'unverified', 'abstain')
     assert result['incremental_usage']['input_tokens'] == 250
+
+
+@pytest.mark.parametrize(('message', 'expected'), [
+    ('API HTTP status 401; no automatic retry', {'provider_http_status': 401}),
+    ('API HTTP status 429; no automatic retry', {'provider_http_status': 429}),
+    ('API transport or JSON response failure; no automatic retry', {'provider_failure': 'transport_or_json'}),
+    ('private-provider-detail', {}),
+])
+def test_provider_failures_keep_only_allowlisted_diagnostics_and_do_not_retry(message, expected):
+    class BrokenClient:
+        calls = 0
+
+        def complete(self, *args, **kwargs):
+            self.calls += 1
+            raise ModelError(message)
+
+    client = BrokenClient()
+    result = verify_diagnosis(Diagnosis('checkout', False, ['l']), View(observation('l')), {'l'}, client)
+    assert result['status'] == 'error' and result['verdict'] == 'unverified'
+    assert client.calls == result['judge_calls'] == 1
+    assert {key: result[key] for key in ('provider_http_status', 'provider_failure') if key in result} == expected
+    assert result['incremental_usage']['input_tokens'] is None
+    assert result['incremental_usage']['estimated_cost_usd'] is None
+    assert 'private-provider-detail' not in json.dumps(result)
 
 
 @pytest.fixture
