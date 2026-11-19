@@ -113,12 +113,16 @@ The offline suite passed **155 tests** after these changes. The complete
 supplied observations against their original views. All baseline ranges and
 maximum timestamps were preserved. The largest joint input was 10,500 bytes.
 
-Three synthetic positive-control request attempts received HTTP 429 and produced
+Four synthetic positive-control request attempts received HTTP 429 and produced
 no model judgment; no v2 pilot inference was started. The third followed a full
 provider-requested cooldown. It identified the remaining token limit and returned
 Retry-After 23,665 seconds, with an indicated earliest retry at approximately
 09:12 America/New_York on November 19, 2026. A minute of margin is appropriate;
-capacity is not guaranteed by the timestamp. All failed attempts remain separate
+capacity is not guaranteed by the timestamp. A fourth attempt with a locally
+replaced credential still returned the token-limit error. Organization/project
+limits can be shared by keys, so replacing a key does not necessarily restore
+capacity; see the [official rate-limit guide](https://developers.openai.com/api/docs/guides/rate-limits).
+All failed attempts remain separate
 from performance data. No further model requests were sent in this window.
 See `results/b3_support_v2_validation.json` for the exact audit and capacity facts.
 

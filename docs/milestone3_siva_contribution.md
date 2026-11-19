@@ -70,10 +70,11 @@ against their original views. The eight-case review pack contains blank human
 templates and no new model judgments. Software fixtures and previews are not LLM
 performance results or human adjudication.
 
-At this checkpoint, live v2 controls/pilot remain pending provider capacity. Three
+At this checkpoint, live v2 controls/pilot remain pending provider capacity. Four
 positive synthetic-control requests received HTTP 429 before any model judgment;
-no v2 pilot requests were made. The latest check followed a complete cooldown and
-identified an exhausted token limit, with another 23,665-second Retry-After delay.
+no v2 pilot requests were made. A check after a complete cooldown identified an
+exhausted token limit, and a replacement credential encountered the same token
+limit. The latest Retry-After delay was 23,069 seconds.
 The indicated next window is around 09:12 America/New_York on November 19. These
 are capacity failures, not insufficient-evidence verdicts. No v2 benefit is
 currently established; any later run must be reported from its saved outcomes.

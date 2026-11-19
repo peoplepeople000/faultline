@@ -57,9 +57,20 @@
       "provider_error_code": "rate_limit_exceeded",
       "provider_retry_after_seconds": 23665.0,
       "provider_rate_limit_bucket": "tokens"
+    },
+    {
+      "artifact": "outputs/b3-support-v2-controls-new-key-v1/explicit_local_failure.json",
+      "status": "error",
+      "http_status": 429,
+      "model_reply_available": false,
+      "semantic_verdict_available": false,
+      "provider_error_code": "rate_limit_exceeded",
+      "provider_retry_after_seconds": 23069.0,
+      "provider_rate_limit_bucket": "tokens",
+      "credential_replaced_locally_by_user": true
     }
   ],
-  "synthetic_control_attempts": 3,
+  "synthetic_control_attempts": 4,
   "semantic_control_verdicts_received": 0,
   "pilot_model_requests": 0,
   "benchmark_scores_available": false,
@@ -67,10 +78,10 @@
     "provider_http_status": 429,
     "provider_error_code": "rate_limit_exceeded",
     "bucket": "tokens",
-    "retry_after_seconds": 23665.0,
-    "earliest_retry_utc": "2026-11-19T14:11:46.356316+00:00",
-    "earliest_retry_new_york": "2026-11-19T09:11:46.356316-05:00",
-    "safe_retry_utc": "2026-11-19T14:12:46.356316+00:00"
+    "retry_after_seconds": 23069.0,
+    "earliest_retry_utc": "2026-11-19T14:12:08.589463+00:00",
+    "earliest_retry_new_york": "2026-11-19T09:12:08.589463-05:00",
+    "safe_retry_utc": "2026-11-19T14:13:08.589463+00:00"
   },
   "limitations": [
     "Software/input validation is not measured model quality.",
