@@ -1,6 +1,7 @@
 """Paired B2 replay and B3 verification; preview by default, no diagnostic reruns."""
 import copy
 import json
+import os
 from pathlib import Path
 
 from .b1 import serialize
@@ -8,6 +9,8 @@ from .b3 import MAX_CITATIONS, MAX_INPUT_BYTES, MAX_OUTPUT_TOKENS, POLICY_VERSIO
 from .b3_cache import load_cached_b2, verify_cached_b2
 from .common import digest, sha256_file, write_json
 from .experiment import run_plan
+from .evaluation import score_results
+from .model import ChatClient
 
 RUNNER_VERSION = 'b2-b3-cache-paired-v1'
 
@@ -72,6 +75,7 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                                       'prepared': str(prepared.resolve()),
                                       'note': 'Private runner paths; never model inputs.'})
     failures = 0
+    paired_rows = []
     with (output / 'results.jsonl').open('w') as stream:
         for replay in replays:
             key = (replay['incident_id'], replay['condition'])
@@ -115,6 +119,7 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
             for row in (b2_row, b3_row):
                 write_json(output / (row['run_id'] + '.json'), row)
                 compact = {k: v for k, v in row.items() if k not in ('judge_messages', 'judge_reply')}
+                paired_rows.append(compact)
                 stream.write(serialize(compact) + '\n')
             stream.flush()
             print(f"{b3_row['status']}: {b3_row['run_id']} ({key[1]}; {b3_row.get('verdict', 'preview')})", flush=True)
@@ -123,5 +128,45 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                    performance_results=execute, b2_source_config_sha256=source_plan['config_sha256'],
                    config_sha256=plan['config_sha256'],
                    note='B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.')
+    if execute:
+        verifier_rows = [row for row in paired_rows if row['system'] == 'B3']
+        summary['judge_calls'] = (sum(row['judge_calls'] for row in verifier_rows)
+                                  if all('judge_calls' in row for row in verifier_rows) else None)
+        summary['incremental_usage_totals'] = {}
+        for field in ('input_tokens', 'output_tokens', 'tool_calls', 'latency_seconds', 'estimated_cost_usd'):
+            values = [row.get('incremental_usage', {}).get(field) for row in verifier_rows]
+            summary['incremental_usage_totals'][field] = sum(values) if all(v is not None for v in values) else None
+        try:
+            scores = score_results(paired_rows, manifest, selection=selection, conditions=config['conditions'],
+                                    seed=config['seed'], expected_config_sha256=plan['config_sha256'])
+        except ValueError:
+            summary['scoring'] = 'blocked: failed records or unknown/invalid usage; no exclusions or repairs'
+        else:
+            write_json(output / 'scores.json', scores)
+            summary['scoring'] = 'complete'
+    else:
+        summary['scoring'] = 'preview: no performance scores'
     write_json(output / 'summary.json', summary)
     return summary
+
+
+def add_parser(sub):
+    p = sub.add_parser('paired', help='Preview or execute B3 over an unchanged B2 cache selection')
+    p.add_argument('--b2-run', type=Path, required=True)
+    p.add_argument('--prepared', type=Path, default=Path('data/prepared'))
+    p.add_argument('--manifest', type=Path, default=Path('manifests/cases.json'))
+    p.add_argument('--selection', choices=['pilot', 'development', 'held_out'], default='pilot')
+    p.add_argument('--output', type=Path, required=True, help='New directory; never overwritten')
+    p.add_argument('--execute', action='store_true', help='Send cited telemetry to the B2-configured API')
+    p.add_argument('--api-key-env', default='OPENAI_API_KEY')
+
+
+def from_args(args):
+    client = None
+    if args.execute:
+        inference = json.loads((args.b2_run / 'config.json').read_text())['inference']
+        client = ChatClient(api_key=os.environ.get(args.api_key_env),
+                            **{key: inference[key] for key in ('model', 'base_url', 'temperature', 'reasoning_effort')})
+    return run_paired(prepared=args.prepared, manifest=json.loads(args.manifest.read_text()),
+                       b2_run_dir=args.b2_run, output=args.output, selection=args.selection,
+                       execute=args.execute, client=client)

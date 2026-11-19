@@ -59,6 +59,8 @@ def test_execution_rebinds_both_rows_to_shared_config_and_preserves_originals(pr
     summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
                           output=out, execute=True, client=judge)
     assert summary['failures'] == 0 and judge.calls == 3 and summary['diagnostic_api_calls'] == 0
+    assert summary['scoring'] == 'complete' and (out / 'scores.json').exists()
+    assert summary['judge_calls'] == 3 and summary['incremental_usage_totals']['input_tokens'] == 150
     rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
     assert len(rows) == 6 and {r['config_sha256'] for r in rows} == {summary['config_sha256']}
     assert all(r['b2_config_sha256'] != r['config_sha256'] for r in rows)
@@ -96,6 +98,8 @@ def test_provider_errors_are_retained_and_cannot_be_strictly_scored(prepared, ca
     summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
                           output=out, execute=True, client=Broken())
     assert summary['failures'] == 3
+    assert summary['scoring'].startswith('blocked:') and not (out / 'scores.json').exists()
+    assert summary['incremental_usage_totals']['input_tokens'] is None
     rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
     assert len(rows) == 6
     assert all(r['status'] == 'error' and r['provider_http_status'] == 429 for r in rows if r['system'] == 'B3')
@@ -112,3 +116,34 @@ def test_mismatched_client_and_existing_output_fail_before_calls(prepared, cache
         run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
                     output=cached)
     assert judge.calls == 0
+
+
+def test_cli_previews_cached_selection_without_a_key(prepared, cached, tmp_path, monkeypatch, capsys):
+    from faultline.cli import main
+    path = tmp_path / 'manifest.json'; path.write_text(json.dumps(prepared['manifest']))
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.setattr('sys.argv', ['faultline', 'paired', '--b2-run', str(cached),
+                                   '--prepared', str(prepared['prepared']), '--manifest', str(path),
+                                   '--output', str(tmp_path / 'cli-preview')])
+    main()
+    summary = json.loads(capsys.readouterr().out.splitlines()[-1])
+    assert summary['mode'] == 'preview' and summary['records'] == 6
+
+
+def test_cli_uses_the_original_model_settings(prepared, cached, tmp_path, monkeypatch):
+    from argparse import Namespace
+    from faultline import b3_runner
+    path = tmp_path / 'manifest.json'; path.write_text(json.dumps(prepared['manifest']))
+    captured = {}
+    def client(**kwargs):
+        captured.update(kwargs)
+        return ContextJudge()
+    monkeypatch.setattr(b3_runner, 'ChatClient', client)
+    monkeypatch.setenv('TEST_PAIRED_KEY', 'test-only-key')
+    summary = b3_runner.from_args(Namespace(b2_run=cached, prepared=prepared['prepared'], manifest=path,
+                                            output=tmp_path / 'cli-run', selection='pilot', execute=True,
+                                            api_key_env='TEST_PAIRED_KEY'))
+    assert summary['failures'] == 0
+    assert captured == dict(api_key='test-only-key', model='fixture', base_url='https://api.openai.com/v1',
+                            temperature=None, reasoning_effort=None)
+    assert 'test-only-key' not in (tmp_path / 'cli-run/config.json').read_text()

@@ -12,7 +12,8 @@ shared baseline execution, private trajectories and B3 reuse caches. Real Luna
 smoke/pilot runs and failure-driven development changes are recorded separately.
 **B3 verifier added:** a same-view cache adapter and a hybrid gate over the
 original B2 candidate. See [B3 implementation and handoff](docs/b3_implementation.md).
-Joint paired execution and the final Milestone 3 report are not complete.
+The `faultline paired` runner integrates cached B2/B3 execution and strict
+scoring; the final Milestone 3 team report is not complete.
 
 ## Quick start
 
@@ -238,8 +239,8 @@ See [the B2 pilot report](docs/b2_luna_pilot_report.md) for actual results and l
 
 ## What teammates implement next
 
-Ta-Chun: integrate the B3 cache adapter into the shared B2/B3 runner, freeze
-the paired configuration, and run the comparisons.
+Ta-Chun: run the integrated B2/B3 comparison, inspect reliability/cost tradeoffs,
+and integrate the measured findings into the team report.
 Siva: review grounding judgments, paired reliability results, and failure cases.
 Both: actual paired experiments, failure-driven iteration, report integration and
 submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.

@@ -57,6 +57,34 @@ timestamps, and missing logs may be invisible; neither is assumed detectable.
 
 ## Runner handoff
 
+The integrated `faultline paired` command preflights every selected B2 cache and
+its prepared files before inference. It preserves the original B2 run, writes
+normalized B2/B3 rows under a shared configuration, and pins original cache and
+artifact hashes plus current verifier/runner sources. Use a new output directory.
+The model/provider/sampling settings and pricing come from B2's saved config;
+the verifier retains its separate 1,600-token completion cap.
+
+```bash
+# Offline integrity checks and a complete paired plan, without API credentials.
+faultline paired --b2-run outputs/b2-luna-pilot-v2 \
+  --output outputs/NEW_PAIRED_PREVIEW
+
+# Explicit inference: original B2 work is replayed, never called again.
+faultline paired --b2-run outputs/b2-luna-pilot-v2 --execute \
+  --output outputs/NEW_PAIRED_RUN
+
+# Optional independent replay of the strict scorer after a successful full run.
+python scripts/score_results.py outputs/NEW_PAIRED_RUN/results.jsonl \
+  --config outputs/NEW_PAIRED_RUN/config.json --selection pilot \
+  --output outputs/NEW_PAIRED_RUN/replayed_scores.json
+```
+
+Successful complete runs write `scores.json`. API/schema/adapter failures remain
+error rows, suppress strict scoring, and are never retried or dropped. Summary
+totals distinguish incremental verification effort from B3 deployment totals.
+Full per-run artifacts contain judge prompts/replies; compact JSONL retains
+decisions, reviews and lineage. These files remain private under `outputs/`.
+
 Use Ta-Chun's private v2 run directory (`config.json`, `r_*.json`, and `b2_cache/`)
 and the matching prepared pilot data/receipts. Do not write results over the
 existing run. The Git checkout does not include these private artifacts.
