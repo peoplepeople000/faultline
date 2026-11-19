@@ -109,11 +109,24 @@ and credentials are discarded. This removes the need for an extra diagnostic
 request merely to distinguish a future quota error from a rate limit.
 
 The offline suite passed **155 tests** after these changes. The complete
-30-case preview is model-free. The first attempted synthetic positive control
-received HTTP 429 and produced no model judgment; no v2 pilot inference was
-started from that failed attempt. Semantic-control and pilot success remain
-unestablished until actual model responses are available. This status must be
-updated with the saved results, rather than treating software tests as accuracy.
+30-case preview is model-free, and an independent software audit checked 395
+supplied observations against their original views. All baseline ranges and
+maximum timestamps were preserved. The largest joint input was 10,500 bytes.
+
+Three synthetic positive-control request attempts received HTTP 429 and produced
+no model judgment; no v2 pilot inference was started. The third followed a full
+provider-requested cooldown. It identified the remaining token limit and returned
+Retry-After 23,665 seconds, with an indicated earliest retry at approximately
+09:12 America/New_York on November 19, 2026. A minute of margin is appropriate;
+capacity is not guaranteed by the timestamp. All failed attempts remain separate
+from performance data. No further model requests were sent in this window.
+See `results/b3_support_v2_validation.json` for the exact audit and capacity facts.
+
+Semantic-control and pilot success remain unestablished until actual model
+responses are available. Update this status with saved outcomes rather than
+treating software tests as accuracy. The local `b3_v2_eight_case_review.zip`
+contains the revised eight inputs and blank independent-review templates; it
+does not contain completed human judgments or v2 outcome labels.
 
 Run a preview with no model key or calls:
 

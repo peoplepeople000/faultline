@@ -70,11 +70,13 @@ against their original views. The eight-case review pack contains blank human
 templates and no new model judgments. Software fixtures and previews are not LLM
 performance results or human adjudication.
 
-At this checkpoint, live v2 controls/pilot remain pending provider capacity. An
-attempted positive synthetic control received HTTP 429 before any model judgment;
-the pilot was not started from that attempt. The next guarded attempt is queued
-after the provider-requested delay. This paragraph must be replaced with actual
-saved outcomes if that run completes; no v2 benefit is currently established.
+At this checkpoint, live v2 controls/pilot remain pending provider capacity. Three
+positive synthetic-control requests received HTTP 429 before any model judgment;
+no v2 pilot requests were made. The latest check followed a complete cooldown and
+identified an exhausted token limit, with another 23,665-second Retry-After delay.
+The indicated next window is around 09:12 America/New_York on November 19. These
+are capacity failures, not insufficient-evidence verdicts. No v2 benefit is
+currently established; any later run must be reported from its saved outcomes.
 
 The comparison remains paired over the same cached B2 views. Condition variants
 and repeated development attempts do not increase the independent incident count.
