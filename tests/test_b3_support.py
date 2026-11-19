@@ -109,6 +109,16 @@ def test_v2_runner_uses_actual_joint_response_with_shared_original_b2(prepared, 
             raw = json.loads(artifact['judge_reply']['choices'][0]['message']['content'])
             assert raw == row['review']
             assert row['diagnosis']['top_service'] == row['b2_diagnosis']['top_service']
+            packet = json.loads(artifact['judge_messages'][1]['content'])
+            cpu = next(s for s in packet['metric_comparisons']
+                       if s['service'] == 'checkoutservice' and s['metric'] == 'cpu')
+            assert cpu['pre'] == [2, 1.0, 1.5, 2.0]
+            assert len(cpu['post']) == 4 and 'post_t' in cpu
+            assert packet['window'][0] <= 0 <= cpu['post_t'] <= packet['window'][1]
+            if row['condition'] == 'clean':
+                assert cpu['post'] == [2, 20.0, 25.0, 30.0] and cpu['post_t'] == 1.0
+            elif row['condition'] == 'stale_metrics':
+                assert cpu['post'] == [2, 2.0, 2.0, 2.0] and cpu['post_t'] == 0.0
 
 
 def test_rate_limit_opens_circuit_and_preserves_unrun_pairs(prepared, cached, tmp_path):

@@ -26,6 +26,10 @@ another service's raw magnitude as though their baselines were interchangeable.
 
 All IDs resolve against the original incident/condition view. Previously clipped
 text stays clipped. Metric summary anchors bind to actual visible observations.
+Both baseline minima and maxima are retained, along with mean/count and the
+post-maximum timestamp. The supplied window makes explicit that these are window
+summaries; an extremum's timestamp is not an inferred anomaly onset. This avoids
+losing baseline variation or silently aligning early traces with later peaks.
 Private labels, filenames, perturbation receipts and condition names are excluded
 from the model packet. B2's explanation is included only as an explicitly marked
 claim to check, not independent evidence. No new unrestricted telemetry retrieval
