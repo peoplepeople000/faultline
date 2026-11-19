@@ -1,5 +1,9 @@
 # B3 v2 controls and execution status: November 19
 
+Historical checkpoint before the HTTP investigation. The unchanged request and
+all four normal-client controls subsequently passed; see `b3_http500_diagnosis.md`.
+Earlier errors and unrun rows below remain preserved as originally measured.
+
 ## Outcome
 
 Ta-Chun integrated Siva's `feat/b3-diagnostic-support-v2` at `0f9433d` into

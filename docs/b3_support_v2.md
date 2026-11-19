@@ -1,10 +1,11 @@
 # B3 v2: operational evidence support
 
-Latest Ta-Chun execution update (November 19): 160 offline tests pass. Three
-control types passed: the explicit cross-source positive and both negatives.
-The convergent-metrics positive returned HTTP 500 twice with no judgment;
-controls remain incomplete and the pilot unstarted. See `b3_support_v2_execution_status.md` and its
-tracked measurements. The capacity checkpoint below records Siva's earlier work.
+Latest Ta-Chun diagnostic update (November 19): the formerly failing request now
+succeeds unchanged, and a complete normal-client control set passed 4/4. No
+production schema or policy workaround was required. See `b3_http500_diagnosis.md`
+for evidence and uncertainty about the backend cause. Earlier incomplete rounds
+remain in `b3_support_v2_execution_status.md`; the capacity checkpoint below records
+Siva's earlier work.
 
 ## Problem diagnosed
 
