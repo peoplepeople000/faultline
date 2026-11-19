@@ -16,6 +16,14 @@ The `faultline paired` runner integrates cached B2/B3 execution and strict
 scoring; the final Milestone 3 team report is not complete.
 **First paired pilot completed:** all 30 B3 calls succeeded, but all cases were
 judged insufficient and abstained. See [paired results and coverage tradeoffs](docs/b2_b3_luna_paired_pilot_report.md).
+**Diagnostic-support v2 candidate:** an opt-in joint assessment adds explicit
+alternative checks and separates positive cross-source support from convergent
+metrics with other sources checked. It preserves B2, original citations, metric
+baseline ranges and timing, and stops on provider rate limits. See
+[v2 criteria and safeguards](docs/b3_support_v2.md). The offline suite passes 153
+tests and all 30 preview inputs validate; live v2 performance is still pending
+provider capacity. [Earlier context-trial failures](docs/b3_context_luna_pilot_report.md)
+remain preserved, with no claimed improvement from incomplete runs.
 
 ## Quick start
 
