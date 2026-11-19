@@ -1,0 +1,127 @@
+"""Paired B2 replay and B3 verification; preview by default, no diagnostic reruns."""
+import copy
+import json
+from pathlib import Path
+
+from .b1 import serialize
+from .b3 import MAX_CITATIONS, MAX_INPUT_BYTES, MAX_OUTPUT_TOKENS, POLICY_VERSION, SYSTEM_PROMPT
+from .b3_cache import load_cached_b2, verify_cached_b2
+from .common import digest, sha256_file, write_json
+from .experiment import run_plan
+
+RUNNER_VERSION = 'b2-b3-cache-paired-v1'
+
+
+def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', execute=False, client=None):
+    """Preflight every pair, preserve failures, and write to a fresh directory.
+
+    Original B2 artifacts and their config remain untouched. Normalized paired
+    rows receive a new shared config hash and explicit original-B2 lineage.
+    """
+    prepared, b2_run_dir, output = Path(prepared), Path(b2_run_dir), Path(output)
+    if execute and client is None:
+        raise ValueError('Execution requires a configured verifier client')
+    if output.exists():
+        raise FileExistsError('Use a new paired output directory')
+    source_config_path = b2_run_dir / 'config.json'
+    source_config = json.loads(source_config_path.read_text())
+    if source_config.get('systems') != ['B2'] or source_config['inference'].get('mode') != 'execute':
+        raise ValueError('Expected an executed B2 source run')
+    source_plan = run_plan(manifest, source_config, selection)
+    if not source_plan['runs']:
+        raise ValueError('Empty paired selection')
+    source_config_file_hash = sha256_file(source_config_path)
+    replays = []
+    for run in source_plan['runs']:
+        context = load_cached_b2(run_dir=b2_run_dir, run_id=run['run_id'], prepared=prepared,
+                                 manifest=manifest, selection=selection)
+        if context['config'] != source_config:
+            raise ValueError('B2 config changed during preflight')
+        cache = context['cache']
+        replays.append(dict(b2_run_id=run['run_id'], incident_id=run['incident_id'], condition=run['condition'],
+                            cache_sha256=sha256_file(b2_run_dir / 'b2_cache' / (run['run_id'] + '.json')),
+                            source_artifact_sha256=cache['source_artifact_sha256']))
+    if execute:
+        for key in ('model', 'base_url', 'temperature', 'reasoning_effort'):
+            value = source_config['inference'][key]
+            if key == 'base_url':
+                value = value.rstrip('/')
+            if getattr(client, key, value) != value:
+                raise ValueError('Verifier client does not match B2 settings')
+
+    config = copy.deepcopy(source_config)
+    config['systems'] = ['B2', 'B3']
+    config['paired_execution'] = dict(version=RUNNER_VERSION, mode='execute' if execute else 'preview',
+                                      selection=selection, retries=0, b2_is_cached=True)
+    config['b2_replay'] = dict(source_config_sha256=source_plan['config_sha256'],
+                                source_config_file_sha256=source_config_file_hash, runs=replays)
+    config['b3_verifier'] = dict(policy_version=POLICY_VERSION, kind='hybrid_gate_only',
+                                 prompt_sha256=digest(SYSTEM_PROMPT), max_citations=MAX_CITATIONS,
+                                 max_input_bytes=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
+                                 max_judge_calls=1, retries=0)
+    config['paired_implementation_sha256'] = {
+        name: sha256_file(Path(__file__).with_name(name)) for name in
+        ('b3.py', 'b3_cache.py', 'b3_runner.py', 'model.py', 'telemetry.py', 'b1.py',
+         'tools.py', 'contracts.py', 'common.py', 'experiment.py', 'evaluation.py')}
+    plan = run_plan(manifest, config, selection)
+    runs = {(r['incident_id'], r['condition'], r['system']): r for r in plan['runs']}
+    output.mkdir(parents=True, exist_ok=False)
+    write_json(output / 'config.json', config)
+    write_json(output / 'plan.json', plan)
+    write_json(output / 'source.json', {'b2_run_dir': str(b2_run_dir.resolve()),
+                                      'prepared': str(prepared.resolve()),
+                                      'note': 'Private runner paths; never model inputs.'})
+    failures = 0
+    with (output / 'results.jsonl').open('w') as stream:
+        for replay in replays:
+            key = (replay['incident_id'], replay['condition'])
+            b2_id = replay['b2_run_id']
+            cache_path = b2_run_dir / 'b2_cache' / (b2_id + '.json')
+            # Freeze both the config and each cache as checked before inference.
+            if (sha256_file(source_config_path) != source_config_file_hash
+                    or sha256_file(cache_path) != replay['cache_sha256']):
+                raise ValueError('B2 source changed after paired preflight')
+            cache = json.loads(cache_path.read_text())
+
+            def row_for(system):
+                return dict(run_id=runs[(*key, system)]['run_id'], incident_id=key[0], condition=key[1],
+                            system=system, manifest_sha256=plan['manifest_sha256'],
+                            config_sha256=plan['config_sha256'], b2_run_id=b2_id,
+                            b2_config_sha256=cache['config_sha256'],
+                            b2_source_artifact_sha256=cache['source_artifact_sha256'])
+
+            b2_row = row_for('B2') | dict(status='ok' if execute else 'preview', replayed=True,
+                                         diagnosis=cache['diagnosis'], usage=cache['usage'])
+            b3_row = row_for('B3') | {'status': 'pending' if execute else 'preview'}
+            write_json(output / (b3_row['run_id'] + '.json'), b3_row)
+            if execute:
+                try:
+                    verified = verify_cached_b2(run_dir=b2_run_dir, run_id=b2_id, prepared=prepared,
+                                                manifest=manifest, client=client, selection=selection)
+                    final = verified['diagnosis']
+                    if (final['top_service'] != cache['diagnosis']['top_service']
+                            or (cache['diagnosis']['abstain'] and not final['abstain'])):
+                        raise ValueError('Verifier violated the gate-only policy')
+                    b3_row.update(verified)
+                    b3_row.update(run_id=runs[(*key, 'B3')]['run_id'], config_sha256=plan['config_sha256'])
+                except Exception as exc:
+                    # Preserve unknown effort rather than treating an unexpected
+                    # adapter failure as a free, successfully verified abstention.
+                    b3_row.update(status='error', error_type=type(exc).__name__, verdict='unverified',
+                                  usage={field: None for field in
+                                         ('input_tokens', 'output_tokens', 'tool_calls',
+                                          'latency_seconds', 'estimated_cost_usd')})
+            failures += b3_row['status'] == 'error'
+            for row in (b2_row, b3_row):
+                write_json(output / (row['run_id'] + '.json'), row)
+                compact = {k: v for k, v in row.items() if k not in ('judge_messages', 'judge_reply')}
+                stream.write(serialize(compact) + '\n')
+            stream.flush()
+            print(f"{b3_row['status']}: {b3_row['run_id']} ({key[1]}; {b3_row.get('verdict', 'preview')})", flush=True)
+    summary = dict(mode='execute' if execute else 'preview', selection=selection, pairs=len(replays),
+                   records=2 * len(replays), failures=failures, diagnostic_api_calls=0,
+                   performance_results=execute, b2_source_config_sha256=source_plan['config_sha256'],
+                   config_sha256=plan['config_sha256'],
+                   note='B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.')
+    write_json(output / 'summary.json', summary)
+    return summary

@@ -1,0 +1,114 @@
+import json
+
+import pytest
+
+from faultline.b1_runner import run_b2
+from faultline.b3_runner import run_paired
+from faultline.common import sha256_file
+from faultline.evaluation import score_results
+from faultline.model import ModelError
+
+
+@pytest.fixture
+def cached(prepared, tmp_path):
+    class Baseline:
+        def complete(self, messages, **kwargs):
+            packet = json.loads(messages[1]['content'])
+            summary = next(item for item in packet['items'] if item['kind'] == 'metric_summary'
+                           and item['service'] == 'checkoutservice' and item['post']['max_evidence'])
+            diagnosis = dict(top_service='checkoutservice', abstain=False,
+                             evidence_ids=[summary['post']['max_evidence']['evidence_id']],
+                             explanation='Scripted B2 fixture.', unreliable_evidence=False)
+            return {'usage': {'prompt_tokens': 100, 'completion_tokens': 20}, 'choices': [
+                {'finish_reason': 'stop', 'message': {'content': json.dumps(diagnosis)}}]}
+    folder = tmp_path / 'original-b2'
+    run_b2(**prepared, output=folder, execute=True, client=Baseline(), model='fixture', input_rate=1, output_rate=2)
+    return folder
+
+
+class ContextJudge:
+    def __init__(self):
+        self.calls = 0
+
+    def complete(self, messages, **kwargs):
+        self.calls += 1
+        packet = json.loads(messages[-1]['content'])
+        assert set(packet) <= {'candidate', 'incident_time_us', 'cited_observations', 'metric_comparisons'}
+        review = dict(judgments=[dict(evidence_id=r['evidence_id'], role='context', origin_id=None,
+                                     reason='Scripted context, not a semantic evaluation.')
+                                for r in packet['cited_observations']],
+                      disagreement_ids=[], disagreement_reason='')
+        return {'usage': {'prompt_tokens': 50, 'completion_tokens': 10}, 'choices': [
+            {'finish_reason': 'stop', 'message': {'content': json.dumps(review)}}]}
+
+
+def test_preview_preflights_all_pairs_without_inference(prepared, cached, tmp_path):
+    judge = ContextJudge()
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                          output=tmp_path / 'preview', client=judge)
+    assert summary['pairs'] == 3 and summary['records'] == 6 and summary['failures'] == 0
+    assert judge.calls == 0 and summary['performance_results'] is False
+    rows = [json.loads(line) for line in (tmp_path / 'preview/results.jsonl').read_text().splitlines()]
+    assert all(row['status'] == 'preview' for row in rows)
+
+
+def test_execution_rebinds_both_rows_to_shared_config_and_preserves_originals(prepared, cached, tmp_path):
+    before = {str(p.relative_to(cached)): sha256_file(p) for p in cached.rglob('*.json')}
+    out = tmp_path / 'paired'
+    judge = ContextJudge()
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                          output=out, execute=True, client=judge)
+    assert summary['failures'] == 0 and judge.calls == 3 and summary['diagnostic_api_calls'] == 0
+    rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+    assert len(rows) == 6 and {r['config_sha256'] for r in rows} == {summary['config_sha256']}
+    assert all(r['b2_config_sha256'] != r['config_sha256'] for r in rows)
+    for b2, b3 in zip(rows[::2], rows[1::2]):
+        assert b2['system'] == 'B2' and b3['system'] == 'B3'
+        assert b3['b2_run_id'] == b2['run_id']
+        assert b3['b2_diagnosis'] == b2['diagnosis']
+        assert b3['usage']['input_tokens'] == b2['usage']['input_tokens'] + 50
+        assert b3['usage']['estimated_cost_usd'] == pytest.approx(b2['usage']['estimated_cost_usd'] + .00007)
+        assert b3['diagnosis']['abstain'] is True
+        assert 'judge_messages' not in b3
+        assert 'judge_messages' in json.loads((out / (b3['run_id'] + '.json')).read_text())
+    scored = score_results(rows, prepared['manifest'], bootstrap_samples=100,
+                            expected_config_sha256=summary['config_sha256'])
+    assert scored['by_condition']['all_conditions']['systems']['B3']['coverage'] == 0
+    assert before == {str(p.relative_to(cached)): sha256_file(p) for p in cached.rglob('*.json')}
+
+
+def test_bad_later_cache_fails_before_any_call_or_output(prepared, cached, tmp_path):
+    path = sorted((cached / 'b2_cache').glob('*.json'))[-1]
+    data = json.loads(path.read_text()); data['source_artifact_sha256'] = 'wrong'
+    path.write_text(json.dumps(data))
+    judge = ContextJudge()
+    with pytest.raises(ValueError, match='artifact hash'):
+        run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                    output=tmp_path / 'bad', execute=True, client=judge)
+    assert judge.calls == 0 and not (tmp_path / 'bad').exists()
+
+
+def test_provider_errors_are_retained_and_cannot_be_strictly_scored(prepared, cached, tmp_path):
+    class Broken:
+        def complete(self, *args, **kwargs):
+            raise ModelError('API HTTP status 429; no automatic retry')
+    out = tmp_path / 'failed'
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                          output=out, execute=True, client=Broken())
+    assert summary['failures'] == 3
+    rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+    assert len(rows) == 6
+    assert all(r['status'] == 'error' and r['provider_http_status'] == 429 for r in rows if r['system'] == 'B3')
+    with pytest.raises(ValueError, match='Failed runs'):
+        score_results(rows, prepared['manifest'], bootstrap_samples=100)
+
+
+def test_mismatched_client_and_existing_output_fail_before_calls(prepared, cached, tmp_path):
+    judge = ContextJudge(); judge.model = 'different-model'
+    with pytest.raises(ValueError, match='settings'):
+        run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                    output=tmp_path / 'mismatch', execute=True, client=judge)
+    with pytest.raises(FileExistsError):
+        run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                    output=cached)
+    assert judge.calls == 0
