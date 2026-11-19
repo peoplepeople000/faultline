@@ -23,11 +23,11 @@ def _require(check, reason):
         raise ValueError(reason)
 
 
-def verify_cached_b2(*, run_dir, run_id, prepared, manifest, client, selection='pilot'):
-    """Review one original successful B2 run without resampling it or writing files.
+def load_cached_b2(*, run_dir, run_id, prepared, manifest, selection='pilot'):
+    """Validate a cached run and its bound evidence without opening a model client.
 
-    Returns a private B3 result with B2 lineage and combined usage. The joint
-    runner assigns its own frozen shared config hash and B3 run ID.
+    The returned context is private runner metadata, never a model prompt. This
+    also lets the paired runner preflight its entire selection before inference.
     """
     provenance_start = perf_counter()
     run_dir, prepared = Path(run_dir), Path(prepared)
@@ -99,6 +99,23 @@ def verify_cached_b2(*, run_dir, run_id, prepared, manifest, client, selection='
     rates = [prices[key] for key in ('input', 'output')]
     _require(all(value is None or (type(value) in (float, int) and math.isfinite(value) and value >= 0)
                  for value in rates) and (rates[0] is None) == (rates[1] is None), 'Invalid B2 prices')
+    return dict(config=config, cache=cache, artifact=artifact, directory=directory,
+                visible_ids=visible_ids, summaries=summaries, rates=rates,
+                provenance_check_seconds=provenance_seconds)
+
+
+def verify_cached_b2(*, run_dir, run_id, prepared, manifest, client, selection='pilot'):
+    """Review one validated B2 candidate; retain lineage and combined usage.
+
+    The joint runner assigns its frozen shared config hash and B3 run ID.
+    Revalidate at use time even if the runner previously preflighted the cache.
+    """
+    context = load_cached_b2(run_dir=run_dir, run_id=run_id, prepared=prepared,
+                             manifest=manifest, selection=selection)
+    config, cache = context['config'], context['cache']
+    view_ref = cache['view_ref']
+    incident, condition = view_ref['incident_id'], view_ref['condition']
+    directory, rates = context['directory'], context['rates']
     for key, value in {'model': config['inference']['model'], 'base_url': config['inference']['base_url'].rstrip('/'),
                        'temperature': config['inference']['temperature'],
                        'reasoning_effort': config['inference']['reasoning_effort']}.items():
@@ -109,7 +126,7 @@ def verify_cached_b2(*, run_dir, run_id, prepared, manifest, client, selection='
     _require(view.describe()['incident_id'] == incident, 'Unexpected incident in prepared view')
     load_seconds = perf_counter() - load_start
     diagnosis = Diagnosis(**cache['diagnosis'])
-    result = verify_diagnosis(diagnosis, view, visible_ids, client, metric_summaries=summaries,
+    result = verify_diagnosis(diagnosis, view, context['visible_ids'], client, metric_summaries=context['summaries'],
                               input_rate=rates[0], output_rate=rates[1])
     extra = result['incremental_usage']
     extra['latency_seconds'] += load_seconds
@@ -117,9 +134,9 @@ def verify_cached_b2(*, run_dir, run_id, prepared, manifest, client, selection='
     usage = {key: None if baseline.get(key) is None or value is None else baseline[key] + value
              for key, value in extra.items()}
     result.update(system='B3', incident_id=incident, condition=condition, usage=usage,
-                  manifest_sha256=hashes['manifest_sha256'], b2_config_sha256=hashes['config_sha256'],
+                  manifest_sha256=cache['manifest_sha256'], b2_config_sha256=cache['config_sha256'],
                   b2_run_id=run_id, b2_diagnosis=diagnosis.to_dict(),
                   b2_source_artifact_sha256=cache['source_artifact_sha256'],
                   b2_transcript_sha256=cache['transcript_sha256'], view_ref=view_ref,
-                  provenance_check_seconds=provenance_seconds)
+                  provenance_check_seconds=context['provenance_check_seconds'])
     return result

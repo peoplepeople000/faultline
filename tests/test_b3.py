@@ -4,7 +4,7 @@ import pytest
 
 from faultline.b1_runner import run_b2
 from faultline.b3 import MAX_CITATIONS, verify_diagnosis
-from faultline.b3_cache import verify_cached_b2
+from faultline.b3_cache import load_cached_b2, verify_cached_b2
 from faultline.b3_evaluation import summarize_grounding
 from faultline.common import write_json
 from faultline.contracts import Diagnosis
@@ -206,6 +206,18 @@ def test_cache_replay_uses_stale_value_not_clean_value(prepared, b2_output):
         assert result['status'] == 'ok' and result['decision'] == 'abstain'
     assert values['clean'] == values['missing_logs'] == 30.0
     assert values['stale_metrics'] == 2.0
+
+
+def test_cache_preflight_needs_no_client_and_preserves_original_artifact(prepared, b2_output):
+    out, rows = b2_output
+    row = rows['stale_metrics']
+    before = (out / (row['run_id'] + '.json')).read_bytes()
+    context = load_cached_b2(run_dir=out, run_id=row['run_id'], prepared=prepared['prepared'],
+                             manifest=prepared['manifest'])
+    assert context['cache']['diagnosis'] == row['diagnosis']
+    assert context['directory'] == prepared['prepared'] / 'evidence' / row['incident_id']
+    assert context['cache']['view_ref']['condition'] == 'stale_metrics'
+    assert (out / (row['run_id'] + '.json')).read_bytes() == before
 
 
 @pytest.mark.parametrize(('target', 'error'), [('condition', 'cache provenance'), ('artifact', 'artifact hash'),
