@@ -85,6 +85,28 @@ Uncertainty is not automatically labeled injected corruption.
 
 ## Runtime and evidence of correctness
 
+### Reproducible live-control gate
+
+Ta-Chun's `faultline.b3_controls` module runs four separately saved synthetic
+controls: explicit local failure with positive cross-source support, convergent
+local metrics with a non-corroborating source check, normal-only evidence, and
+affirmative dependency counterevidence. It uses the unchanged production v2
+prompt, schema, parser, structural gate and caps, with B2's original model settings.
+Expected outcomes never enter model messages. These sanity checks do not measure
+benchmark performance or replace independent grounding review.
+
+```bash
+python -m faultline.b3_controls --b2-run outputs/b2-luna-pilot-v2 \
+  --output outputs/NEW_CONTROL_PREVIEW
+python -m faultline.b3_controls --b2-run outputs/b2-luna-pilot-v2 --execute \
+  --output outputs/NEW_LIVE_CONTROLS
+```
+
+The first model/schema/semantic failure stops remaining control calls and records
+them as `not_run`. A full pilot is authorized by this workflow only when
+`summary.json` has `proceed_to_pilot=true`. Control replies and usage are separate
+from paired benchmark results. Provider cooldowns still apply to any later attempt.
+
 The policy uses one same-model call, a 14,000-byte joint messages/schema budget,
 at most 24 supplied evidence IDs and 800 output tokens. A joint assessment replaces
 the verbose per-record origin/corroboration inventory. Caps and source/config
