@@ -5,6 +5,8 @@ import pytest
 from faultline.b3_support import gate_assessment, parse_assessment, response_format
 from faultline.b3_runner import run_paired
 from faultline.model import ModelError
+from faultline.b1_runner import run_b2
+from faultline.contracts import Diagnosis
 from test_b3_runner import cached  # shared original-cache fixture, not model results
 
 
@@ -137,3 +139,42 @@ def test_rate_limit_opens_circuit_and_preserves_unrun_pairs(prepared, cached, tm
     assert [row['status'] for row in verifier] == ['error', 'not_run', 'not_run']
     assert [row['actual_request_attempts'] for row in verifier] == [1, 0, 0]
     assert len(rows) == 6 and summary['scoring'].startswith('blocked')
+
+
+@pytest.mark.parametrize('original_abstain', [False, True])
+def test_supported_joint_reply_preserves_candidate_and_original_abstention(prepared, tmp_path, original_abstain):
+    class B2Fixture:
+        def complete(self, messages, **kwargs):
+            packet = json.loads(messages[1]['content'])
+            cpu = next(row for row in packet['items'] if row['kind'] == 'metric_summary'
+                       and row['service'] == 'checkoutservice' and row['metric'] == 'cpu')
+            diagnosis = Diagnosis('checkoutservice', original_abstain,
+                                  [cpu['post']['max_evidence']['evidence_id']], 'Scripted cache fixture')
+            return {'usage': {'prompt_tokens': 100, 'completion_tokens': 20}, 'choices': [
+                {'finish_reason': 'stop', 'message': {'content': json.dumps(diagnosis.to_dict())}}]}
+    class PositiveFixture:
+        def complete(self, messages, **kwargs):
+            packet = json.loads(messages[-1]['content'])
+            cpu = next(row for row in packet['metric_comparisons']
+                       if row['service'] == packet['candidate'] and row['metric'] == 'cpu')
+            span = next(row for row in packet['observations']
+                        if row['service'] == packet['candidate'] and row['source'] == 'traces' and row['t'] >= 0)
+            # This fixture exercises the accept path; it is not a semantic label.
+            review = assessment(support_mode='cross_source', supporting_ids=[cpu['id'], span['id']],
+                                 checked_ids=[span['id']])
+            return {'usage': {'prompt_tokens': 50, 'completion_tokens': 30}, 'choices': [
+                {'finish_reason': 'stop', 'message': {'content': json.dumps(review)}}]}
+    baseline = tmp_path / 'original'
+    run_b2(**prepared, output=baseline, execute=True, client=B2Fixture(), model='fixture', input_rate=1, output_rate=2)
+    out = tmp_path / 'joint-supported'
+    result = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=baseline,
+                        output=out, execute=True, client=PositiveFixture(), diagnostic_support=True)
+    assert result['failures'] == 0 and result['scoring'] == 'complete'
+    rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+    clean = next(row for row in rows if row['system'] == 'B3' and row['condition'] == 'clean')
+    assert clean['verdict'] == 'supported'
+    assert clean['diagnosis']['abstain'] is original_abstain
+    assert clean['decision'] == ('abstain' if original_abstain else 'accept')
+    assert clean['diagnosis']['top_service'] == clean['b2_diagnosis']['top_service']
+    assert clean['usage']['input_tokens'] == 150 and clean['usage']['output_tokens'] == 50
+    assert clean['usage']['estimated_cost_usd'] == pytest.approx(.00025)
