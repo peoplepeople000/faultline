@@ -1,5 +1,11 @@
 # B3 v2: operational evidence support
 
+Latest Ta-Chun execution update (November 19): 160 offline tests pass. Three
+control types passed: the explicit cross-source positive and both negatives.
+The convergent-metrics positive returned HTTP 500 twice with no judgment;
+controls remain incomplete and the pilot unstarted. See `b3_support_v2_execution_status.md` and its
+tracked measurements. The capacity checkpoint below records Siva's earlier work.
+
 ## Problem diagnosed
 
 The proposal asks whether available independent signals substantiate a root-service
@@ -106,6 +112,8 @@ The first model/schema/semantic failure stops remaining control calls and record
 them as `not_run`. A full pilot is authorized by this workflow only when
 `summary.json` has `proceed_to_pilot=true`. Control replies and usage are separate
 from paired benchmark results. Provider cooldowns still apply to any later attempt.
+`--control NAME` can check one independent case in a fresh directory. Partial
+selections never authorize a pilot, and they do not replace any earlier result.
 
 The policy uses one same-model call, a 14,000-byte joint messages/schema budget,
 at most 24 supplied evidence IDs and 800 output tokens. A joint assessment replaces
