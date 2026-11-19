@@ -3,7 +3,10 @@
 Latest Ta-Chun diagnostic update (November 19): the formerly failing request now
 succeeds unchanged, and a complete normal-client control set passed 4/4. No
 production schema or policy workaround was required. See `b3_http500_diagnosis.md`
-for evidence and uncertainty about the backend cause. Earlier incomplete rounds
+for evidence and uncertainty about the backend cause. The complete follow-up
+pilot accepted seven correct answers, all through the weaker metric route;
+positive cross-source accepts remained zero. See `b3_support_v2_pilot_report.md`.
+Earlier incomplete rounds
 remain in `b3_support_v2_execution_status.md`; the capacity checkpoint below records
 Siva's earlier work.
 
@@ -138,6 +141,8 @@ HTTP failures retain only allowlisted provider codes (`rate_limit_exceeded`,
 a numeric Retry-After delay. Arbitrary provider error bodies, account IDs, URLs
 and credentials are discarded. This removes the need for an extra diagnostic
 request merely to distinguish a future quota error from a rate limit.
+
+### Original Siva checkpoint before the later control and pilot follow-up
 
 The offline suite passed **155 tests** after these changes. The complete
 30-case preview is model-free, and an independent software audit checked 395

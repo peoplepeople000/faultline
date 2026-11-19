@@ -70,6 +70,8 @@ The full control gate has now passed without a schema workaround. The original
 paired-pilot authorization can resume over the same cached B2 diagnoses in a new
 directory, retaining all old control and pilot results. No model replacement or
 policy relaxation is justified by this HTTP failure investigation.
+The authorized follow-up subsequently completed all 30 pairs without API errors;
+see `b3_support_v2_pilot_report.md` for measured outcomes and support-mode limits.
 
 ```bash
 # Recreate the formerly failing input with the ordinary client, in a NEW directory.

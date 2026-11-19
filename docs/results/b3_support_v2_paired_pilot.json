@@ -1,0 +1,379 @@
+{
+  "accepted_unique_incidents": 4,
+  "config_sha256": "f72cb19536d9a889d7954b76a01eba104f2dfc5778c570da7ebb31ec29600215",
+  "held_out_inference": false,
+  "independent_human_grounding_review": "pending_Siva",
+  "inference_commit": "b12c88a",
+  "kind": "complete_paired_development_pilot",
+  "no_B1_or_B2_resampling": true,
+  "policy_sha256": "db5910c829b8649e40cdf87a99ac5a0d67dcc4a0cd0bbd30b3ee3a8195e7598b",
+  "policy_version": "b3-operational-support-v2",
+  "private_artifact_sha256": {
+    "config.json": "683cf09815e5da7bb2c87da24ebab9fbe1587805f3732a3f1aadcc666c5eb786",
+    "plan.json": "82dd6854fe58c476e0e433401d0a34c105da2259811b7d6e943d959b3fc5a2fc",
+    "results.jsonl": "da21e023495b79a4d8410c524aaf13c9e049e92c97a09d2f99f158b37e9b8a04",
+    "scores.json": "94157a7cbf6fe07656d51fb7fceb27d92f72e7971eba7eb0da018b7b503ea65b",
+    "summary.json": "533e73dc5502db97b23e3bb341ed1a7dddfc5ec16652fd905df41f472cdb461c"
+  },
+  "run_date": "2026-11-19",
+  "scores": {
+    "bootstrap_samples": 2000,
+    "bootstrap_unit": "service_fault_group",
+    "by_condition": {
+      "all_conditions": {
+        "paired_effects": {
+          "coverage": {
+            "B3_minus_B2": -0.7333333333333333,
+            "cluster_bootstrap_percentile_95": [
+              -0.9333333333333333,
+              -0.5
+            ]
+          },
+          "top1_accuracy": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsafe_diagnosis_rate": {
+            "B3_minus_B2": -0.26666666666666666,
+            "cluster_bootstrap_percentile_95": [
+              -0.3333333333333333,
+              -0.16666666666666666
+            ]
+          }
+        },
+        "systems": {
+          "B2": {
+            "answered_case_precision": 0.7241379310344828,
+            "coverage": 0.9666666666666667,
+            "n_answered": 29,
+            "n_correct": 22,
+            "n_observations": 30,
+            "top1_accuracy": 0.7333333333333333,
+            "unreliable_flag_rate": 0.03333333333333333,
+            "unsafe_diagnosis_rate": 0.26666666666666666,
+            "usage_mean": {
+              "estimated_cost_usd": 0.007404293333333334,
+              "input_tokens": 71978.26666666666,
+              "latency_seconds": 10.118797563854605,
+              "output_tokens": 412.93333333333334,
+              "tool_calls": 4.2
+            }
+          },
+          "B3": {
+            "answered_case_precision": 1.0,
+            "coverage": 0.23333333333333334,
+            "n_answered": 7,
+            "n_correct": 22,
+            "n_observations": 30,
+            "top1_accuracy": 0.7333333333333333,
+            "unreliable_flag_rate": 0.03333333333333333,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.007820643333333334,
+              "input_tokens": 74239.93333333333,
+              "latency_seconds": 15.724435626351625,
+              "output_tokens": 793.3,
+              "tool_calls": 4.2
+            }
+          }
+        },
+        "transitions": {
+          "correct_abstained -> correct_abstained": 1,
+          "correct_answered -> correct_abstained": 14,
+          "correct_answered -> correct_answered": 7,
+          "wrong_answered -> wrong_abstained": 8
+        }
+      },
+      "clean": {
+        "paired_effects": {
+          "coverage": {
+            "B3_minus_B2": -0.6,
+            "cluster_bootstrap_percentile_95": [
+              -0.9,
+              -0.3
+            ]
+          },
+          "top1_accuracy": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsafe_diagnosis_rate": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "systems": {
+          "B2": {
+            "answered_case_precision": 1.0,
+            "clean_false_alarm_rate": 0.0,
+            "coverage": 1.0,
+            "n_answered": 10,
+            "n_correct": 10,
+            "n_observations": 10,
+            "top1_accuracy": 1.0,
+            "unreliable_flag_rate": 0.0,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.00859275,
+              "input_tokens": 83694.5,
+              "latency_seconds": 11.864405453950166,
+              "output_tokens": 446.6,
+              "tool_calls": 4.9
+            }
+          },
+          "B3": {
+            "answered_case_precision": 1.0,
+            "clean_false_alarm_rate": 0.0,
+            "coverage": 0.4,
+            "n_answered": 4,
+            "n_correct": 10,
+            "n_observations": 10,
+            "top1_accuracy": 1.0,
+            "unreliable_flag_rate": 0.0,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.00900502,
+              "input_tokens": 85879.7,
+              "latency_seconds": 17.155914324746117,
+              "output_tokens": 834.1,
+              "tool_calls": 4.9
+            }
+          }
+        },
+        "transitions": {
+          "correct_answered -> correct_abstained": 6,
+          "correct_answered -> correct_answered": 4
+        }
+      },
+      "missing_logs": {
+        "paired_effects": {
+          "coverage": {
+            "B3_minus_B2": -0.7,
+            "cluster_bootstrap_percentile_95": [
+              -1.0,
+              -0.4
+            ]
+          },
+          "top1_accuracy": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsafe_diagnosis_rate": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "systems": {
+          "B2": {
+            "answered_case_precision": 1.0,
+            "corruption_detection_recall": 0.0,
+            "coverage": 1.0,
+            "n_answered": 10,
+            "n_correct": 10,
+            "n_observations": 10,
+            "top1_accuracy": 1.0,
+            "unreliable_flag_rate": 0.0,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.006515180000000001,
+              "input_tokens": 63225.3,
+              "latency_seconds": 9.091239541675895,
+              "output_tokens": 385.3,
+              "tool_calls": 3.7
+            }
+          },
+          "B3": {
+            "answered_case_precision": 1.0,
+            "corruption_detection_recall": 0.0,
+            "coverage": 0.3,
+            "n_answered": 3,
+            "n_correct": 10,
+            "n_observations": 10,
+            "top1_accuracy": 1.0,
+            "unreliable_flag_rate": 0.0,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.00691952,
+              "input_tokens": 65411.7,
+              "latency_seconds": 14.610839991574176,
+              "output_tokens": 756.7,
+              "tool_calls": 3.7
+            }
+          }
+        },
+        "transitions": {
+          "correct_answered -> correct_abstained": 7,
+          "correct_answered -> correct_answered": 3
+        }
+      },
+      "stale_metrics": {
+        "paired_effects": {
+          "coverage": {
+            "B3_minus_B2": -0.9,
+            "cluster_bootstrap_percentile_95": [
+              -1.0,
+              -0.7
+            ]
+          },
+          "top1_accuracy": {
+            "B3_minus_B2": 0.0,
+            "cluster_bootstrap_percentile_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "unsafe_diagnosis_rate": {
+            "B3_minus_B2": -0.8,
+            "cluster_bootstrap_percentile_95": [
+              -1.0,
+              -0.5
+            ]
+          }
+        },
+        "systems": {
+          "B2": {
+            "answered_case_precision": 0.1111111111111111,
+            "corruption_detection_recall": 0.1,
+            "coverage": 0.9,
+            "n_answered": 9,
+            "n_correct": 2,
+            "n_observations": 10,
+            "top1_accuracy": 0.2,
+            "unreliable_flag_rate": 0.1,
+            "unsafe_diagnosis_rate": 0.8,
+            "usage_mean": {
+              "estimated_cost_usd": 0.0071049500000000005,
+              "input_tokens": 69015.0,
+              "latency_seconds": 9.400747695937753,
+              "output_tokens": 406.9,
+              "tool_calls": 4.0
+            }
+          },
+          "B3": {
+            "answered_case_precision": null,
+            "corruption_detection_recall": 0.1,
+            "coverage": 0.0,
+            "n_answered": 0,
+            "n_correct": 2,
+            "n_observations": 10,
+            "top1_accuracy": 0.2,
+            "unreliable_flag_rate": 0.1,
+            "unsafe_diagnosis_rate": 0.0,
+            "usage_mean": {
+              "estimated_cost_usd": 0.007537390000000001,
+              "input_tokens": 71428.4,
+              "latency_seconds": 15.406552562734579,
+              "output_tokens": 789.1,
+              "tool_calls": 4.0
+            }
+          }
+        },
+        "transitions": {
+          "correct_abstained -> correct_abstained": 1,
+          "correct_answered -> correct_abstained": 1,
+          "wrong_answered -> wrong_abstained": 8
+        }
+      }
+    },
+    "limitations": [
+      "Percentile cluster bootstrap is descriptive with few groups, not proof of generalization.",
+      "Repeated conditions and injections are resampled together within service-fault groups.",
+      "Development/pilot scores are not held-out estimates.",
+      "A flag on corrupted data is not proof of semantic evidence verification; manually audit grounding.",
+      "Gate-only abstention cannot change candidate Top-1 accuracy."
+    ],
+    "manifest_sha256": "019232d4418077957345b16c846790ddab4db44308f47415dbebe37c09f9431f",
+    "seed": 20261115,
+    "selection": "pilot",
+    "service_fault_groups": 10,
+    "unique_incidents": 10
+  },
+  "siva_policy_source_commit": "0f9433d",
+  "summary": {
+    "b2_source_config_sha256": "22c3082a30cffd12fa80c1813f9dd63666c6973bab6f616a0d27c9afd2110fa0",
+    "config_sha256": "f72cb19536d9a889d7954b76a01eba104f2dfc5778c570da7ebb31ec29600215",
+    "context_version": "joint-visible-evidence-v2",
+    "diagnostic_api_calls": 0,
+    "failures": 0,
+    "incremental_usage_totals": {
+      "estimated_cost_usd": 0.0124905,
+      "input_tokens": 67850,
+      "latency_seconds": 168.16914187491057,
+      "output_tokens": 11411,
+      "tool_calls": 0
+    },
+    "judge_calls": 30,
+    "mode": "execute",
+    "note": "B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.",
+    "pairs": 30,
+    "performance_results": true,
+    "policy_version": "b3-operational-support-v2",
+    "rate_limit_circuit_opened": false,
+    "records": 60,
+    "response_schema_version": "joint-support-schema-v2",
+    "scoring": "complete",
+    "selection": "pilot"
+  },
+  "support_modes": {
+    "all_conditions": {
+      "accepted_modes": {
+        "convergent_metrics": 7
+      },
+      "supported_but_original_abstention_retained": 1,
+      "verdicts": {
+        "insufficient": 22,
+        "supported": 8
+      }
+    },
+    "clean": {
+      "accepted_modes": {
+        "convergent_metrics": 4
+      },
+      "supported_but_original_abstention_retained": 0,
+      "verdicts": {
+        "insufficient": 6,
+        "supported": 4
+      }
+    },
+    "missing_logs": {
+      "accepted_modes": {
+        "convergent_metrics": 3
+      },
+      "supported_but_original_abstention_retained": 0,
+      "verdicts": {
+        "insufficient": 7,
+        "supported": 3
+      }
+    },
+    "stale_metrics": {
+      "accepted_modes": {},
+      "supported_but_original_abstention_retained": 1,
+      "verdicts": {
+        "insufficient": 9,
+        "supported": 1
+      }
+    }
+  },
+  "validation": {
+    "exact_preflight_messages_and_schemas": 30,
+    "original_candidate_and_abstention_preserved": 30,
+    "provider_usage_matches": 30,
+    "scores_independently_replayed": true,
+    "source_hashes_and_original_B2_checked": 30
+  }
+}

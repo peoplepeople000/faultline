@@ -1,5 +1,9 @@
 # Siva: verification, reliability evaluation and failure analysis
 
+This preserves Siva's pre-execution checkpoint. Subsequent unchanged-request
+diagnostics and the complete v2 pilot are recorded in `b3_http500_diagnosis.md`
+and `b3_support_v2_pilot_report.md`. Independent human grounding remains pending.
+
 ## Implemented contribution
 
 I implemented B3 as a hybrid verification stage over the exact cached B2 diagnosis.

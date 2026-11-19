@@ -21,9 +21,12 @@ alternative checks and separates positive cross-source support from convergent
 metrics with other sources checked. It preserves B2, original citations, metric
 baseline ranges and timing, and stops on provider rate limits. See
 [v2 criteria and safeguards](docs/b3_support_v2.md). The offline suite passes 160
-tests and all 30 preview inputs validate. Three live control types passed; the
-remaining control returned HTTP 500 twice, so no v2 pilot was started. See
-[the measured execution status](docs/b3_support_v2_execution_status.md).
+tests and all 30 preview inputs validate. The previously failing request subsequently
+succeeded unchanged and all four controls passed. The complete v2 pilot accepted
+7/30 (all correct) with zero wrong definitive answers, but all accepts used the
+weaker convergent-metrics route, with zero positive cross-source accepts. See
+[HTTP diagnosis](docs/b3_http500_diagnosis.md) and
+[the measured v2 pilot](docs/b3_support_v2_pilot_report.md).
 [Earlier context-trial failures](docs/b3_context_luna_pilot_report.md)
 remain preserved, with no claimed improvement from incomplete runs.
 
@@ -253,7 +256,8 @@ See [the B2 pilot report](docs/b2_luna_pilot_report.md) for actual results and l
 
 Ta-Chun: support review handoff, preserve paired provenance, and integrate measured
 findings into the team report. The first complete paired pilot is available.
-Siva: complete grounding review and analyze the all-abstention failure mode.
+Siva: complete v2 grounding review and analyze withheld answers and the absence
+of positive cross-source accepts; assess the weaker metric-support route separately.
 Both: decide whether a versioned development revision is justified, freeze policy
 before held-out evaluation, and integrate/submit the report. Read the original
 TA follow-up checklist in `docs/handoff.md`.
