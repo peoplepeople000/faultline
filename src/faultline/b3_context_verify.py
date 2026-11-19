@@ -6,6 +6,28 @@ from .b3_cache import load_cached_b2
 from .b3_context_preview import build_context_preview, delivered_observations
 from .contracts import Diagnosis
 from .telemetry import TelemetryView
+from .common import digest
+from .b1 import serialize
+
+
+RESPONSE_SCHEMA_VERSION = 'b3-review-schema-v1'
+
+
+def review_response_format(evidence_ids):
+    """Constrain representation, leaving every evidence role available to the LLM."""
+    ids = sorted(evidence_ids)
+    entry = {'type': 'object', 'properties': {
+        'evidence_id': {'type': 'string', 'enum': ids},
+        'role': {'type': 'string', 'enum': ['origin', 'corroborates', 'contradicts', 'context']},
+        'reason': {'type': 'string', 'minLength': 1, 'maxLength': 600},
+        'origin_id': {'type': ['string', 'null'], 'enum': ids + [None]}},
+        'required': ['evidence_id', 'role', 'reason', 'origin_id'], 'additionalProperties': False}
+    schema = {'type': 'object', 'properties': {
+        'judgments': {'type': 'array', 'items': entry, 'minItems': len(ids), 'maxItems': len(ids)},
+        'disagreement_ids': {'type': 'array', 'items': {'type': 'string', 'enum': ids}, 'maxItems': 2},
+        'disagreement_reason': {'type': 'string', 'maxLength': 600}},
+        'required': ['judgments', 'disagreement_ids', 'disagreement_reason'], 'additionalProperties': False}
+    return {'type': 'json_schema', 'json_schema': {'name': 'b3_evidence_review', 'strict': True, 'schema': schema}}
 
 
 class SelectedDeliveredView:
@@ -23,7 +45,8 @@ class SelectedDeliveredView:
 
 
 def verify_cached_b2_context(*, run_dir, run_id, prepared, manifest, client,
-                             selection='pilot', expected_prompt_sha256=None):
+                             selection='pilot', expected_prompt_sha256=None,
+                             strict_review_schema=False, expected_response_format_sha256=None):
     import json
 
     bound = load_cached_b2(run_dir=run_dir, run_id=run_id, prepared=prepared,
@@ -46,6 +69,9 @@ def verify_cached_b2_context(*, run_dir, run_id, prepared, manifest, client,
         raise ValueError('Context input changed after paired preflight')
     packet = json.loads(preview['messages'][1]['content'])
     selected_view = SelectedDeliveredView(view.describe(), packet)
+    response_format = review_response_format(selected_view.records) if strict_review_schema else None
+    if expected_response_format_sha256 is not None and digest(serialize(response_format)) != expected_response_format_sha256:
+        raise ValueError('Response schema changed after paired preflight')
     expanded = Diagnosis(**(original.to_dict() | {'evidence_ids': list(selected_view.records)}))
     preparation_seconds = perf_counter() - start
 
@@ -56,6 +82,8 @@ def verify_cached_b2_context(*, run_dir, run_id, prepared, manifest, client,
             if self.calls or messages != preview['messages']:
                 raise ValueError('Verifier input differs from the context preview')
             self.calls += 1
+            if response_format is not None:
+                kwargs['response_format'] = response_format
             return client.complete(messages, **kwargs)
 
     guarded = ExactInputClient()
@@ -78,4 +106,6 @@ def verify_cached_b2_context(*, run_dir, run_id, prepared, manifest, client,
                   b2_source_artifact_sha256=cache['source_artifact_sha256'],
                   b2_transcript_sha256=cache['transcript_sha256'], view_ref=cache['view_ref'],
                   provenance_check_seconds=bound['provenance_check_seconds'])
+    if strict_review_schema:
+        result.update(response_schema_version=RESPONSE_SCHEMA_VERSION, judge_response_format=response_format)
     return result

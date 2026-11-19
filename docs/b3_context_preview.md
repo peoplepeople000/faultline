@@ -110,7 +110,7 @@ python -m faultline.cli paired \
   --prepared /absolute/path/to/data/prepared \
   --manifest /absolute/path/to/manifests/cases.json \
   --output /absolute/path/to/outputs/NEW_CONTEXT_PAIRED_RUN \
-  --with-delivered-context --execute
+  --with-delivered-context --strict-review-schema --execute
 ```
 
 Omit `--execute` for a complete paired preview with zero model calls. The key
@@ -120,6 +120,19 @@ Compare actual coverage and wrong definitive answers together after new inferenc
 retaining zero coverage would remain an unhelpful outcome. Any acceptance change
 should be a separate ablation, so context and policy effects can be distinguished.
 The input builder and integration tests alone do not establish better decisions.
+
+`--strict-review-schema` is an explicit response-format variant. It sends the
+existing review fields as a strict JSON schema, including the required nullable
+`origin_id`, all four possible roles and the actual supplied evidence IDs. The
+parser/gate stays strict, and replies are never filled in or repaired locally.
+The schema and its hash are frozen per input before inference and saved with the
+raw reply. The complete messages plus schema must fit the input-byte budget.
+This addresses two missing-field failures observed in the first real context
+trial, which remains preserved and unscored. A new full-selection run must be
+reported separately rather than replacing only the failed rows.
+
+This use of required fields and nullable values follows the
+[official Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 The existing API client uses `max_completion_tokens` with a 1,600-token cap and
 JSON-object mode; actual usage and complete replies are saved. These parameters

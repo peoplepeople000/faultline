@@ -8,7 +8,7 @@ from .b1 import serialize
 from .b3 import MAX_CITATIONS, MAX_INPUT_BYTES, MAX_OUTPUT_TOKENS, POLICY_VERSION, SYSTEM_PROMPT
 from .b3_cache import load_cached_b2, verify_cached_b2
 from .b3_context_preview import CONTEXT_VERSION, preview_cached_context
-from .b3_context_verify import verify_cached_b2_context
+from .b3_context_verify import RESPONSE_SCHEMA_VERSION, review_response_format, verify_cached_b2_context
 from .common import digest, sha256_file, write_json
 from .experiment import run_plan
 from .evaluation import score_results
@@ -18,13 +18,15 @@ RUNNER_VERSION = 'b2-b3-cache-paired-v1'
 
 
 def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', execute=False, client=None,
-               with_delivered_context=False):
+               with_delivered_context=False, strict_review_schema=False):
     """Preflight every pair, preserve failures, and write to a fresh directory.
 
     Original B2 artifacts and their config remain untouched. Normalized paired
     rows receive a new shared config hash and explicit original-B2 lineage.
     """
     prepared, b2_run_dir, output = Path(prepared), Path(b2_run_dir), Path(output)
+    if strict_review_schema and not with_delivered_context:
+        raise ValueError('The strict schema ablation requires explicit delivered-context mode')
     if execute and client is None:
         raise ValueError('Execution requires a configured verifier client')
     if output.exists():
@@ -52,6 +54,11 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                                               manifest=manifest, selection=selection)
             if not preview['ready_within_input_budget']:
                 raise ValueError('A context packet exceeds the byte budget before inference')
+            if strict_review_schema:
+                ids = preview['original_citation_ids'] + [r['evidence_id'] for r in preview['selected_context']]
+                preview['response_format'] = review_response_format(ids)
+                if preview['input_bytes'] + len(serialize(preview['response_format']).encode()) > MAX_INPUT_BYTES:
+                    raise ValueError('Context plus response schema exceeds the byte budget')
             replays[-1]['context_preview'] = preview
     if execute:
         for key in ('model', 'base_url', 'temperature', 'reasoning_effort'):
@@ -77,6 +84,10 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
         config['b2_replay']['runs'] = [
             {k: v for k, v in replay.items() if k != 'context_preview'} |
             {'context_prompt_sha256': replay['context_preview']['prompt_sha256']} for replay in replays]
+        if strict_review_schema:
+            config['b3_verifier']['response_schema_version'] = RESPONSE_SCHEMA_VERSION
+            for frozen, replay in zip(config['b2_replay']['runs'], replays):
+                frozen['context_response_format_sha256'] = digest(serialize(replay['context_preview']['response_format']))
     config['paired_implementation_sha256'] = {
         name: sha256_file(Path(__file__).with_name(name)) for name in
         ('b3.py', 'b3_cache.py', 'b3_runner.py', 'model.py', 'telemetry.py', 'b1.py',
@@ -127,6 +138,9 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                     verifier = verify_cached_b2_context if with_delivered_context else verify_cached_b2
                     extra_args = ({'expected_prompt_sha256': replay['context_preview']['prompt_sha256']}
                                   if with_delivered_context else {})
+                    if strict_review_schema:
+                        extra_args.update(strict_review_schema=True,
+                                          expected_response_format_sha256=digest(serialize(replay['context_preview']['response_format'])))
                     verified = verifier(run_dir=b2_run_dir, run_id=b2_id, prepared=prepared,
                                          manifest=manifest, client=client, selection=selection, **extra_args)
                     final = verified['diagnosis']
@@ -157,6 +171,8 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                    note='B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.')
     if with_delivered_context:
         summary['context_version'] = CONTEXT_VERSION
+    if strict_review_schema:
+        summary['response_schema_version'] = RESPONSE_SCHEMA_VERSION
     if execute:
         verifier_rows = [row for row in paired_rows if row['system'] == 'B3']
         summary['judge_calls'] = (sum(row['judge_calls'] for row in verifier_rows)
@@ -190,6 +206,8 @@ def add_parser(sub):
     p.add_argument('--api-key-env', default='OPENAI_API_KEY')
     p.add_argument('--with-delivered-context', action='store_true',
                    help='Separate input ablation: add bounded B2-delivered context, keeping v1 gate criteria')
+    p.add_argument('--strict-review-schema', action='store_true',
+                   help='Separate response-format ablation enforcing the existing required review fields')
 
 
 def from_args(args):
@@ -201,4 +219,5 @@ def from_args(args):
     return run_paired(prepared=args.prepared, manifest=json.loads(args.manifest.read_text()),
                        b2_run_dir=args.b2_run, output=args.output, selection=args.selection,
                        execute=args.execute, client=client,
-                       with_delivered_context=getattr(args, 'with_delivered_context', False))
+                       with_delivered_context=getattr(args, 'with_delivered_context', False),
+                       strict_review_schema=getattr(args, 'strict_review_schema', False))

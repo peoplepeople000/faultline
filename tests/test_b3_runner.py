@@ -232,3 +232,44 @@ def test_changed_context_prompt_fails_before_request(prepared, cached):
         verify_cached_b2_context(run_dir=cached, run_id=run['run_id'], prepared=prepared['prepared'],
                                  manifest=prepared['manifest'], client=judge, expected_prompt_sha256='wrong')
     assert judge.calls == 0
+
+
+def test_strict_response_schema_is_frozen_and_sent_without_editing_reply(prepared, cached, tmp_path):
+    class StrictFixture(ExpandedContextJudge):
+        def complete(self, messages, **kwargs):
+            fmt = kwargs['response_format']
+            assert fmt['type'] == 'json_schema' and fmt['json_schema']['strict'] is True
+            entry = fmt['json_schema']['schema']['properties']['judgments']['items']
+            assert set(entry['required']) == {'evidence_id', 'role', 'reason', 'origin_id'}
+            assert set(entry['properties']['role']['enum']) == {'origin', 'corroborates', 'contradicts', 'context'}
+            return super().complete(messages, **kwargs)
+    out = tmp_path / 'strict-fixture'
+    judge = StrictFixture()
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                          output=out, execute=True, client=judge,
+                          with_delivered_context=True, strict_review_schema=True)
+    assert summary['failures'] == 0 and summary['scoring'] == 'complete' and judge.calls == 3
+    config = json.loads((out / 'config.json').read_text())
+    assert config['b3_verifier']['response_schema_version'] == summary['response_schema_version']
+    assert all('context_response_format_sha256' in row for row in config['b2_replay']['runs'])
+    for row in map(json.loads, (out / 'results.jsonl').read_text().splitlines()):
+        if row['system'] == 'B3':
+            artifact = json.loads((out / (row['run_id'] + '.json')).read_text())
+            raw = json.loads(artifact['judge_reply']['choices'][0]['message']['content'])
+            assert artifact['review'] == raw
+            assert artifact['judge_response_format']['json_schema']['strict'] is True
+
+
+def test_missing_origin_id_remains_a_failure_even_in_strict_mode(prepared, cached, tmp_path):
+    class MissingField(ExpandedContextJudge):
+        def complete(self, messages, **kwargs):
+            reply = super().complete(messages, **kwargs)
+            content = json.loads(reply['choices'][0]['message']['content'])
+            del content['judgments'][0]['origin_id']
+            reply['choices'][0]['message']['content'] = json.dumps(content)
+            return reply
+    out = tmp_path / 'invalid-strict-fixture'
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                          output=out, execute=True, client=MissingField(),
+                          with_delivered_context=True, strict_review_schema=True)
+    assert summary['failures'] == 3 and summary['scoring'].startswith('blocked')
