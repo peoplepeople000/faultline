@@ -70,6 +70,11 @@ the verbose per-record origin/corroboration inventory. Caps and source/config
 hashes are frozen before inference. Model/provider, effort and temperature remain
 the B2 settings. All usage and actual replies are logged.
 
+Each assessment list contains at most four IDs and each explanation at most 240
+characters. The schema reuses one closed evidence-ID definition instead of
+repeating its enumeration. These representation limits bound completion length
+without selecting an answer or weakening the minimum evidence checks.
+
 The runner stops sending requests immediately after the first HTTP 429. Remaining
 planned pairs are retained as `not_run`, with zero request attempts, not invented
 abstentions. Any error/unrun record blocks strict complete-selection scoring.

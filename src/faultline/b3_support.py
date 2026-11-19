@@ -64,12 +64,12 @@ limitations. Keep each explanation under 45 words. Do not invent observations.
 
 def response_format(ids):
     ids = sorted(ids)
-    properties = {key: {'type': 'array', 'items': {'$ref': '#/$defs/evidence_id'}, 'maxItems': 6}
+    properties = {key: {'type': 'array', 'items': {'$ref': '#/$defs/evidence_id'}, 'maxItems': 4}
                   for key in ('supporting_ids', 'checked_ids', 'counter_ids', 'alternative_ids')}
     properties.update(verdict={'type': 'string', 'enum': ['supported', 'contradicted', 'insufficient']},
                       support_mode={'type': 'string', 'enum': ['cross_source', 'convergent_metrics', 'none']},
                       alternative_strength={'type': 'string', 'enum': ['stronger', 'comparable', 'weaker', 'not_established']})
-    properties.update({key: {'type': 'string', 'minLength': 1, 'maxLength': 400}
+    properties.update({key: {'type': 'string', 'minLength': 1, 'maxLength': 240}
                        for key in ('localization', 'cross_source_check', 'alternative_check', 'limitations')})
     return {'type': 'json_schema', 'json_schema': {'name': 'diagnostic_support_v2', 'strict': True,
             'schema': {'type': 'object', 'properties': properties,
@@ -170,12 +170,12 @@ def parse_assessment(content, ids):
     for key, schema in expected.items():
         value = review[key]
         if schema['type'] == 'array':
-            if (not isinstance(value, list) or len(value) > 6 or len(set(value)) != len(value)
+            if (not isinstance(value, list) or len(value) > 4 or len(set(value)) != len(value)
                     or any(eid not in ids for eid in value)):
                 raise ValueError('Invalid assessment evidence IDs')
         elif not isinstance(value, str) or ('enum' in schema and value not in schema['enum']):
             raise ValueError('Invalid assessment category')
-        elif 'enum' not in schema and not 1 <= len(value.strip()) <= 400:
+        elif 'enum' not in schema and not 1 <= len(value.strip()) <= 240:
             raise ValueError('Invalid assessment explanation')
     return review
 
