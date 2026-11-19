@@ -1,5 +1,9 @@
 # B2 tool using agent implementation
 
+These B2-stage notes precede B3 integration. The completed paired development
+experiment is documented in `b2_b3_luna_paired_pilot_report.md`; the original
+B2 pilot and cache contract below are preserved.
+
 ## Scope and status
 
 B2 is a bounded RCA agent using `gpt-6-luna` with `reasoning_effort=none`.

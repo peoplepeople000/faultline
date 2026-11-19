@@ -1,81 +1,86 @@
 # Ta Chun baseline and experiment contribution for Milestone 3
 
-This is a report-ready contribution, not a complete team submission. Merge with
-Jim's data-method notes and Siva's actual verifier work. No verifier results should
-be inserted until measured.
+This is a report-ready contribution, not the complete team submission. Combine
+with Jim's data-method notes and Siva's actual grounding review/failure analysis.
+Measurements below describe development pilots, not held-out performance.
 
 ## System implemented
 
-We implemented B1, a single-call Luna baseline over a deterministic current-view
-summary, and B2, a Luna agent with bounded telemetry queries, metric summaries
-and evidence lookup. Both use the same initial packets on every pilot pair.
-B2 permits up to eight model requests and 12 tool dispatches; byte-based context
-budgets, completion caps and explicit stopping rules bound investigation. Model
-inputs exclude ground truth, answer-bearing filenames and perturbation metadata.
+We implemented B1, a single-call Luna baseline over a deterministic telemetry
+summary, and B2, a bounded tool-using agent starting from the same summary.
+Read-only tools query logs/metrics/traces, summarize metrics and resolve evidence
+IDs against the current view. Model inputs exclude labels and perturbation metadata.
+Prompts, replies, trajectories, failures, hashes and usage are retained.
 
-The shared runner validates prepared-data provenance and preserves prompts,
-provider replies, tool trajectories, failures, hashes, tokens, cost estimates and
-latency. Successful B2 runs emit same-view diagnosis caches for B3, including the
-full B2 cost. B3 itself is not yet implemented.
+Siva implemented B3 as a hybrid gate: Python validates provenance, evidence, time
+and trace relationships; one call to the same Luna model judges cited evidence.
+Acceptance requires candidate-local initiating-cause evidence and another modality
+supporting that mechanism. Contradiction or insufficient support causes abstention.
+The candidate is fixed and a B2 abstention cannot become an answer.
 
-## Baseline and current results
+Ta-Chun integrated whole-selection cache preflight, paired execution, shared
+configuration, failure preservation and strict scoring. B3 reuses exact B2 v2
+diagnoses/citations. Its usage includes cached B2 plus incremental verification.
+The integration passed 124 tests before the full paired run.
 
-We ran 10 development-pilot incidents under clean, missing-log and stale-metric
-conditions: 30 observations per system, but only 10 incidents/groups. No held-out
-inference was performed. Both systems used `gpt-6-luna`, reasoning effort `none`,
-and provider-default temperature.
+## Experiments and results
 
-Candidate accuracy scores `top_service`, including abstentions. Wrong definitive
-means a wrong candidate with `abstain=false`, divided by all observations;
-coverage is the fraction answered. Semantic support is a separate human-review
-outcome and has not been measured yet.
+We ran B1, two B2 development iterations and one complete B2/B3 paired pilot.
+Each uses 10 incidents under clean, missing-log and stale-metric views: 30
+observations per system but only 10 service-fault groups. Luna used reasoning
+effort `none` and provider-default temperature.
 
-| Condition | B1 candidate correct | B2 v2 candidate correct | B1 wrong definitive | B2 v2 wrong definitive | B1/B2 answered |
-| --- | --- | --- | --- | --- | --- |
-| Clean | 10/10 | 10/10 | 0/10 | 0/10 | 10/10; 10/10 |
-| Missing logs | 10/10 | 10/10 | 0/10 | 0/10 | 10/10; 10/10 |
-| Stale metrics | 1/10 | 2/10 | 6/10 | 8/10 | 6/10; 9/10 |
+| Aggregate metric | B1 | B2 v2 | B3 v1 |
+| --- | --- | --- | --- |
+| Candidate correct / all | 21/30 | 22/30 | 22/30 |
+| Answered / all | 26/30 | 29/30 | 0/30 |
+| Wrong definitive / all | 6/30 | 8/30 | 0/30 |
+| Answered-case precision | 76.9% | 72.4% | Undefined |
+| Estimated cost USD | 0.0262 | 0.2221 | 0.2295 |
+| Mean seconds | 3.37 | 10.12 | 13.99 |
 
-B1 raw candidate accuracy was 21/30 (70%); one correct clean reply had an invalid
-citation, giving accepted-and-correct/all of 20/30 (66.7%). B2 v2 was 22/30
-(73.3%), with all 30 outputs accepted. B2 answered more often but increased
-aggregate wrong definitive answers from 20% to 26.7%. Estimated cost increased
-from $0.0262 to $0.2221 and mean latency from 3.37 to 10.12 seconds. Estimates
-exclude smoke tests and are simplified token-rate estimates, not invoices.
+Candidate accuracy includes abstentions. Wrong definitive means an incorrect
+candidate with `abstain=false`, divided by all observations. B1's figures audit
+original replies; one correct reply had an invalid citation, giving accepted-and-
+correct/all of 20/30. All 30 B2 v2 outputs and all 60 paired records passed strict
+validation. The paired run made 30 verifier calls and no new B2 calls.
+Incremental verification cost was estimated at $0.0074 using simplified token
+rates, not invoices.
 
-## Experiments and changes attempted
+## What worked, failed and changed
 
-B2 v1 completed 30 attempts but produced one invalid-citation rejection and three
-input-budget failures. We added early final-budget reservation and dynamic strict
-output schemas restricting services/citations to supplied choices. A complete
-new v2 run had zero rejected outputs and generated all 30 reusable caches.
-V1 was retained without repair or selective retry. Both changes were enabled
-together; stochastic variation and their individual effects were not isolated.
-Schema validity is mechanical reliability, not semantic evidence verification.
+B2 v1 had one invalid-citation rejection and three input-budget failures. Early
+final-budget reservation and strict service/citation schemas reduced rejections
+from 4/30 to 0/30 in a complete new v2 run. Original failures were retained;
+the two changes were not experimentally isolated. Mechanical validity does not
+establish causal support.
 
-## What worked and failed
+The B3 integration worked operationally, but every judgment was `insufficient`.
+The judge labeled all 133 observations as context; no origin/corroboration pair
+qualified. B3 withheld all eight wrong B2 answers and all 21 correct answers,
+retaining one existing abstention. Even clean and missing-log coverage fell from
+10/10 each to zero. Gate-only candidate accuracy stayed unchanged. The zero wrong-
+answer rate therefore does not demonstrate useful selective verification.
 
-Tool calling, current-view access, trajectory capture and usage accounting worked.
-B2 made 156 model requests and 126 tool dispatches, including 51 trace queries.
-For one stale emailservice incident, extra traces identified slow confirmation
-calls and corrected B1's wrong candidate. However, eight stale cases still ended
-in incorrect definitive diagnoses. In two cases B1 had abstained but B2 answered
-incorrectly after additional investigation. Plausible trace narratives and latency
-symptoms did not reliably establish the initiating service. Targeted stale values
-hide root metrics, and querying the same view cannot recover their originals.
+Five citation sets had only one modality, but the other 25 also failed.
+Possible causes include limited cited evidence, conservative origin criteria and
+judge calibration. These remain hypotheses. Benchmark-correct answers are not
+automatically supported, so the 21 withheld correct answers cannot yet be called
+human-verified false rejections. Independent support review is pending.
 
-## Remaining gaps and final two weeks
+## Remaining gaps and prioritized final two weeks
 
-The primary B2/B3 research comparison, independent human grounding review and
-held-out evaluation remain incomplete. Siva's verifier is not available yet.
-Current baseline comparisons are descriptive development findings, not evidence
-of verification benefit or generalization.
+The main comparison now executes, but useful coverage and independent grounding
+have not been demonstrated. No held-out inference was performed. First, Siva will
+review a small citation sample independently with another reviewer, preserving
+judgments before unblinding where feasible, and analyze rejection causes. Prepared
+packets omit conditions, labels and B3 outcomes; they are not completed reviews.
 
-First priority is to implement and integrate explicit support/contradiction/
-insufficiency criteria over cached B2 diagnoses and complete a small independent
-grounding review. Next, freeze the shared model, budgets, verifier policy and
-evaluation configuration; run paired B2/B3 development tests and inspect harmful
-as well as helpful decisions. In the final week, run the fixed 60-incident held-out
-selection under all three conditions without test-driven tuning, analyze reliability/cost tradeoffs, and
-finish the team report and replay demo. Contradictory-signal synthesis, new
-datasets and UI work remain outside the core scope.
+Next, use the review to decide whether policy revision is justified. Version
+any change and run a complete new development iteration, retaining v1. Report
+both withheld wrong and withheld correct answers; do not tune only for zero wrong
+answers. Then freeze the policy/configuration before the final week's 60-incident
+held-out evaluation across three conditions, followed by report/demo integration.
+New datasets, UI work and broader agent features remain outside the core scope.
+The current all-abstention result is a documented limitation, not evidence that
+the project's success criteria have been met.

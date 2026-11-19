@@ -14,6 +14,8 @@ smoke/pilot runs and failure-driven development changes are recorded separately.
 original B2 candidate. See [B3 implementation and handoff](docs/b3_implementation.md).
 The `faultline paired` runner integrates cached B2/B3 execution and strict
 scoring; the final Milestone 3 team report is not complete.
+**First paired pilot completed:** all 30 B3 calls succeeded, but all cases were
+judged insufficient and abstained. See [paired results and coverage tradeoffs](docs/b2_b3_luna_paired_pilot_report.md).
 
 ## Quick start
 
@@ -239,11 +241,12 @@ See [the B2 pilot report](docs/b2_luna_pilot_report.md) for actual results and l
 
 ## What teammates implement next
 
-Ta-Chun: run the integrated B2/B3 comparison, inspect reliability/cost tradeoffs,
-and integrate the measured findings into the team report.
-Siva: review grounding judgments, paired reliability results, and failure cases.
-Both: actual paired experiments, failure-driven iteration, report integration and
-submission. Read the explicit TA follow-up checklist in `docs/handoff.md`.
+Ta-Chun: support review handoff, preserve paired provenance, and integrate measured
+findings into the team report. The first complete paired pilot is available.
+Siva: complete grounding review and analyze the all-abstention failure mode.
+Both: decide whether a versioned development revision is justified, freeze policy
+before held-out evaluation, and integrate/submit the report. Read the original
+TA follow-up checklist in `docs/handoff.md`.
 
 The initial model is Luna. `configs/pilot.json` retains Jim's original data
 configuration; baseline-specific inference settings are recorded separately in

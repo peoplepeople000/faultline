@@ -1,5 +1,10 @@
 # B3: evidence verification gate
 
+The first complete paired pilot is now documented in
+[`b2_b3_luna_paired_pilot_report.md`](b2_b3_luna_paired_pilot_report.md): all 30
+verifier calls succeeded but all decisions were insufficient/abstain. Grounding
+review remains pending. Policy details below describe that measured version.
+
 B3 reuses the **exact cached B2 candidate and citations**. It does not rerun the
 diagnostic agent, search for a better service, or convert a B2 abstention into an
 answer. The primary comparison is paired B2 vs. B3; B1 is contextual.
@@ -171,4 +176,5 @@ runner's cache format on prepared fixtures, including replacing a metric value
 while keeping its evidence ID and timestamp. The fixtures test mechanics only.
 The judge can still confuse symptoms with origins or be influenced by telemetry
 text; prompt instructions and structural checks do not establish semantic
-correctness. No real B3 pilot or human grounding result is reported here.
+correctness. Actual pilot results are reported separately above; independent
+human grounding judgments remain pending.

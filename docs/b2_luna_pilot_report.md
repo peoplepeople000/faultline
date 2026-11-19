@@ -1,5 +1,9 @@
 # B2 Luna development pilot and baseline comparison
 
+Historical B2-stage report (November 17). Subsequent B3 implementation and the
+November 18 paired pilot are in `b2_b3_luna_paired_pilot_report.md`; statements
+below about B3 availability describe the earlier stage.
+
 ## Outcome
 
 We completed two full B2 development runs on November 17, 2026, using the same
