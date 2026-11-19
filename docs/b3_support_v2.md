@@ -76,6 +76,19 @@ abstentions. Any error/unrun record blocks strict complete-selection scoring.
 Existing runs remain untouched. The provider's cooldown must be respected before
 new inference; its earliest retry time is not a promise of capacity.
 
+HTTP failures retain only allowlisted provider codes (`rate_limit_exceeded`,
+`insufficient_quota`, `billing_hard_limit_reached`), a requests/tokens category and
+a numeric Retry-After delay. Arbitrary provider error bodies, account IDs, URLs
+and credentials are discarded. This removes the need for an extra diagnostic
+request merely to distinguish a future quota error from a rate limit.
+
+The offline suite passed **153 tests** after these changes. The complete
+30-case preview is model-free. The first attempted synthetic positive control
+received HTTP 429 and produced no model judgment; no v2 pilot inference was
+started from that failed attempt. Semantic-control and pilot success remain
+unestablished until actual model responses are available. This status must be
+updated with the saved results, rather than treating software tests as accuracy.
+
 Run a preview with no model key or calls:
 
 ```bash

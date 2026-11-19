@@ -1,12 +1,19 @@
 """Small replaceable Chat Completions client; standard library only, no retries."""
 import json
+import re
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 
 class ModelError(RuntimeError):
-    pass
+    def __init__(self, message, *, provider_code=None, retry_after_seconds=None, rate_limit_bucket=None):
+        super().__init__(message)
+        self.provider_code = provider_code if provider_code in (
+            'rate_limit_exceeded', 'insufficient_quota', 'billing_hard_limit_reached') else None
+        self.rate_limit_bucket = rate_limit_bucket if rate_limit_bucket in ('requests', 'tokens') else None
+        self.retry_after_seconds = (retry_after_seconds if type(retry_after_seconds) in (int, float)
+                                    and 0 <= retry_after_seconds <= 86400 else None)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -47,6 +54,19 @@ class ChatClient:
             with build_opener(NoRedirect()).open(req, timeout=self.timeout) as response:
                 return json.load(response)
         except HTTPError as exc:
-            raise ModelError(f'API HTTP status {exc.code}; no automatic retry') from None
+            details = {}
+            try:
+                body = json.loads(exc.read(65536))
+                if isinstance(body, dict) and isinstance(body.get('error'), dict):
+                    details = body['error']
+            except (ValueError, OSError, AttributeError, TypeError, KeyError):
+                pass
+            retry = (exc.headers or {}).get('Retry-After', '')
+            seconds = float(retry) if isinstance(retry, str) and re.fullmatch(r'[0-9]+(?:\.[0-9]+)?', retry) else None
+            # Only fixed code/category enums and numeric delay survive. Never save
+            # arbitrary messages, account IDs, URLs or the provider's error body.
+            raise ModelError(f'API HTTP status {exc.code}; no automatic retry',
+                              provider_code=details.get('code'), rate_limit_bucket=details.get('type'),
+                              retry_after_seconds=seconds) from None
         except (URLError, TimeoutError, OSError, ValueError):
             raise ModelError('API transport or JSON response failure; no automatic retry') from None

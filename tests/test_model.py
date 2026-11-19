@@ -68,3 +68,23 @@ def test_explicit_response_schema_is_transmitted(monkeypatch):
             return io.StringIO('{}')
     monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
     ChatClient(model='gpt-6-luna', api_key='test').complete([], max_output_tokens=100, response_format=schema)
+
+
+@pytest.mark.parametrize(('code', 'bucket', 'retry', 'expected'), [
+    ('rate_limit_exceeded', 'requests', '1728', ('rate_limit_exceeded', 'requests', 1728)),
+    ('insufficient_quota', 'insufficient_quota', '0', ('insufficient_quota', None, 0)),
+    ('private-error-code', 'private-account', 'private-header', (None, None, None)),
+])
+def test_error_diagnostics_keep_only_safe_enums_and_numeric_delay(monkeypatch, code, bucket, retry, expected):
+    class Opener:
+        def open(self, *args, **kwargs):
+            body = json.dumps({'error': {'code': code, 'type': bucket, 'message': 'private-secret-body'}}).encode()
+            raise HTTPError('https://private-url.example', 429, 'private-reason',
+                            {'Retry-After': retry}, io.BytesIO(body))
+    monkeypatch.setattr('faultline.model.build_opener', lambda *_: Opener())
+    with pytest.raises(ModelError) as exc:
+        ChatClient(model='fixture', api_key='test-key').complete([], max_output_tokens=1)
+    error = exc.value
+    assert (error.provider_code, error.rate_limit_bucket, error.retry_after_seconds) == expected
+    assert str(error) == 'API HTTP status 429; no automatic retry'
+    assert 'private' not in str(error.__dict__)

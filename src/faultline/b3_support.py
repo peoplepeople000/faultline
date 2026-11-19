@@ -259,6 +259,11 @@ def verify_cached_b2_support(*, run_dir, run_id, prepared, manifest, client, sel
         match = re.fullmatch(r'API HTTP status ([1-5][0-9]{2}); no automatic retry', str(error))
         if isinstance(error, ModelError) and match:
             result['provider_http_status'] = int(match[1])
+            for field, attribute in [('provider_error_code', 'provider_code'),
+                                     ('provider_retry_after_seconds', 'retry_after_seconds'),
+                                     ('provider_rate_limit_bucket', 'rate_limit_bucket')]:
+                if getattr(error, attribute, None) is not None:
+                    result[field] = getattr(error, attribute)
     accept = verdict == 'supported' and not original.abstain and result['status'] == 'ok'
     review = result.get('review', {})
     explanation = f"{verdict} ({review.get('support_mode', 'none')}): " + review.get('localization', 'Verification failed.')
