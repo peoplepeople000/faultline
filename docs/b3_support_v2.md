@@ -41,6 +41,23 @@ insufficient. It must cite supplied observations and give concrete reasons.
 Strict JSON schema constrains representation, not which verdict is produced.
 The raw reply is retained without filling missing fields or repairing judgments.
 
+```mermaid
+flowchart TD
+    A[Cached B2 candidate and same-view evidence] --> B[Validate hashes, records, times and delivered IDs]
+    B -->|Valid input| C[LLM assesses localization, other sources and alternatives]
+    B -->|Invalid input| I[Reject invalid evidence]
+    C -->|API or schema failure| E[Error: unverified]
+    C --> D{Joint support judgment}
+    D -->|Insufficient or contradicted| N[Abstain with cited reason]
+    D -->|Supported| M{Declared evidence mode}
+    M --> X[Cross-source: positive signals in two sources]
+    M --> Y[Convergent metrics: two local families and another source checked]
+    X --> G[Deterministic evidence and gate-only safeguards]
+    Y --> G
+    G -->|Passes and B2 answered| P[Accept the same candidate]
+    G -->|Fails or B2 abstained| N
+```
+
 ## Acceptance modes and deterministic safeguards
 
 | Mode | Required interpretation | Mechanical checks |
