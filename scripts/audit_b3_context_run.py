@@ -56,7 +56,9 @@ def audit(directory, source, manifest, source_commit=None):
             assert artifact['diagnosis']['top_service'] == original['diagnosis']['top_service']
             assert not original['diagnosis']['abstain'] or artifact['diagnosis']['abstain']
         if 'judge_messages' not in artifact:
-            assert artifact['status'] == 'error'
+            assert artifact['status'] in ('error', 'not_run')
+            if artifact['status'] == 'not_run':
+                assert artifact['actual_request_attempts'] == artifact['judge_calls'] == 0
             continue
         preview = read(directory / 'input_previews' / (source_id + '.json'))
         assert artifact['judge_messages'] == preview['messages']
@@ -66,11 +68,16 @@ def audit(directory, source, manifest, source_commit=None):
             assert artifact['judge_response_format'] == preview['response_format']
             assert digest(serialize(artifact['judge_response_format'])) == replay['context_response_format_sha256']
         packet = json.loads(artifact['judge_messages'][1]['content'])
-        original_ids, extras = packet['original_b2_citation_ids'], packet['additional_context_ids']
+        joint = artifact.get('policy_version') == 'b3-operational-support-v2'
+        if joint:
+            original_ids = packet['original_citation_ids']
+            extras = [eid for eid in preview['record_catalog'] if eid not in original_ids]
+        else:
+            original_ids, extras = packet['original_b2_citation_ids'], packet['additional_context_ids']
         assert original_ids == original['diagnosis']['evidence_ids']
         assert not set(original_ids) & set(extras)
         assert set(original_ids + extras) <= set(original['visible_evidence_ids'])
-        assert len(original_ids + extras) <= 12
+        assert len(original_ids + extras) <= (24 if joint else 12)
         assert len(serialize(artifact['judge_messages']).encode('utf-8')) <= 16000
         checked_prompts += 1
         if artifact['status'] == 'error':
@@ -81,10 +88,20 @@ def audit(directory, source, manifest, source_commit=None):
         assert reply['choices'][0]['finish_reason'] == 'stop'
         review = json.loads(reply['choices'][0]['message']['content'])
         assert review == artifact['review']
-        assert {j['evidence_id'] for j in review['judgments']} == set(original_ids + extras)
-        roles.update(j['role'] for j in review['judgments'])
-        effective.update(artifact['effective_roles'].values())
-        demotions += sum(j['role'] != artifact['effective_roles'][j['evidence_id']] for j in review['judgments'])
+        if joint:
+            from faultline.b3_support import gate_assessment, parse_assessment
+            assert parse_assessment(reply['choices'][0]['message']['content'], preview['record_catalog']) == review
+            actual, checks = gate_assessment(review, preview['record_catalog'], preview['summary_catalog'],
+                                             original['diagnosis']['top_service'],
+                                             original['packet']['incident']['incident_time_us'])
+            assert actual == artifact['verdict'] and checks == artifact['semantic_gate_checks']
+            roles.update([review['support_mode']])
+            effective.update([artifact['support_mode']])
+        else:
+            assert {j['evidence_id'] for j in review['judgments']} == set(original_ids + extras)
+            roles.update(j['role'] for j in review['judgments'])
+            effective.update(artifact['effective_roles'].values())
+            demotions += sum(j['role'] != artifact['effective_roles'][j['evidence_id']] for j in review['judgments'])
         for reported, provider in [('input_tokens', 'prompt_tokens'), ('output_tokens', 'completion_tokens')]:
             assert artifact['incremental_usage'][reported] == reply['usage'][provider]
         for field, value in artifact['incremental_usage'].items():
@@ -98,11 +115,14 @@ def audit(directory, source, manifest, source_commit=None):
                                         conditions=config['conditions'], seed=config['seed'],
                                         expected_config_sha256=plan['config_sha256'])
         assert replayed_scores == read(directory / 'scores.json')
+    joint_policy = config['b3_verifier']['policy_version'] == 'b3-operational-support-v2'
     return {'kind': 'completed_context_run_audit', 'pairs': summary['pairs'], 'records': len(rows),
             'source_hashes_match': True, 'original_b2_preserved': True,
             'exact_prompts_checked': checked_prompts, 'actual_request_attempts': requests,
             'statuses': dict(statuses), 'verdicts': dict(verdicts),
-            'reported_models': dict(models), 'raw_roles': dict(roles), 'effective_roles': dict(effective),
+            'reported_models': dict(models), 'raw_roles': {} if joint_policy else dict(roles),
+            'effective_roles': {} if joint_policy else dict(effective),
+            'raw_support_modes': dict(roles) if joint_policy else {},
             'role_demotions': demotions, 'strict_scores_reproduced': replayed_scores is not None,
             'all_conditions_scores': replayed_scores['by_condition']['all_conditions'] if replayed_scores else None,
             'note': 'Real saved replies audited. No new model requests; not human semantic adjudication.'}
