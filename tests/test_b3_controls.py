@@ -60,3 +60,16 @@ def test_semantic_control_failure_blocks_remaining_calls(tmp_path):
     result = run_controls(output=tmp_path / 'semantic-fail', b2_run_dir=source(tmp_path), execute=True, client=judge)
     assert judge.calls == 1 and result['passed'] == 0 and result['not_run'] == 3
     assert result['errors'] == 0 and not result['proceed_to_pilot']
+
+
+def test_isolated_control_pass_never_authorizes_a_full_pilot(tmp_path):
+    class NegativeFixture:
+        def complete(self, *args, **kwargs):
+            review = dict(verdict='insufficient', support_mode='none', supporting_ids=[], checked_ids=[],
+                          counter_ids=[], alternative_ids=[], alternative_strength='not_established',
+                          localization='Fixture.', cross_source_check='Fixture.', alternative_check='Fixture.', limitations='Fixture.')
+            return {'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(review)}}]}
+    result = run_controls(output=tmp_path / 'isolated', b2_run_dir=source(tmp_path), execute=True,
+                           client=NegativeFixture(), control_names=['negative_normal_only'])
+    assert result['all_passed'] is True and result['full_control_set'] is False
+    assert result['proceed_to_pilot'] is False and result['request_attempts'] == 1

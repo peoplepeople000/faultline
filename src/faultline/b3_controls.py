@@ -79,9 +79,13 @@ def build_controls():
     return [positive, convergent, normal, negative]
 
 
-def run_controls(*, output, b2_run_dir, execute=False, client=None):
+def run_controls(*, output, b2_run_dir, execute=False, client=None, control_names=None):
     output, b2_run_dir = Path(output), Path(b2_run_dir)
     source = json.loads((b2_run_dir / 'config.json').read_text())
+    available = {item['name']: item for item in build_controls()}
+    names = list(available) if control_names is None else list(control_names)
+    if not names or len(names) != len(set(names)) or not set(names) <= set(available):
+        raise ValueError('Unknown, duplicate or empty control selection')
     if execute and client is None:
         raise ValueError('Live controls require a configured client')
     if execute:
@@ -93,11 +97,13 @@ def run_controls(*, output, b2_run_dir, execute=False, client=None):
                   policy_version=policy.POLICY_VERSION, policy_sha256=sha256_file(Path(policy.__file__)),
                   control_source_sha256=sha256_file(Path(__file__)), inference=source['inference'],
                   max_output_tokens=policy.MAX_OUTPUT_TOKENS, max_input_bytes=policy.MAX_INPUT_BYTES,
+                  control_names=names,
                   retries=0, mode='execute' if execute else 'preview')
     write_json(output / 'config.json', config)
     results = []
     blocked = False
-    for item in build_controls():
+    for name in names:
+        item = available[name]
         messages = [{'role': 'system', 'content': policy.SYSTEM_PROMPT},
                     {'role': 'user', 'content': serialize(item['packet'])}]
         fmt = policy.response_format(item['records'])
@@ -150,7 +156,9 @@ def run_controls(*, output, b2_run_dir, execute=False, client=None):
                    errors=sum(r['status'] == 'error' for r in results),
                    not_run=sum(r['status'] == 'not_run' for r in results),
                    all_passed=execute and all(r.get('passed') is True for r in results),
-                   proceed_to_pilot=execute and all(r.get('passed') is True for r in results),
+                   full_control_set=set(names) == set(available),
+                   proceed_to_pilot=execute and set(names) == set(available)
+                                      and all(r.get('passed') is True for r in results),
                    note='Synthetic controls are sanity checks, not evidence of benchmark effectiveness.')
     write_json(output / 'summary.json', summary)
     return summary
@@ -162,13 +170,16 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--execute', action='store_true')
     parser.add_argument('--api-key-env', default='OPENAI_API_KEY')
+    parser.add_argument('--control', action='append', choices=[item['name'] for item in build_controls()],
+                        help='Run an isolated control; partial sets never authorize a pilot')
     args = parser.parse_args()
     client = None
     if args.execute:
         inference = json.loads((args.b2_run / 'config.json').read_text())['inference']
         client = ChatClient(api_key=os.environ.get(args.api_key_env),
                             **{key: inference[key] for key in ('model', 'base_url', 'temperature', 'reasoning_effort')})
-    result = run_controls(output=args.output, b2_run_dir=args.b2_run, execute=args.execute, client=client)
+    result = run_controls(output=args.output, b2_run_dir=args.b2_run, execute=args.execute, client=client,
+                           control_names=args.control)
     print(json.dumps(result))
     if args.execute and not result['all_passed']: raise SystemExit(1)
 
