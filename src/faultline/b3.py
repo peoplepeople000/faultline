@@ -118,7 +118,8 @@ def _has_metric_comparison(row, records, comparisons, onset):
                and prior.get('value') is not None and prior['value'] != row['value'] for prior in records.values())
 
 
-def verify_diagnosis(diagnosis, view, visible_ids, client, *, metric_summaries=(), input_rate=None, output_rate=None):
+def verify_diagnosis(diagnosis, view, visible_ids, client, *, metric_summaries=(), input_rate=None,
+                     output_rate=None, additional_context_ids=None):
     """Assess citations, not alternate candidates. The cache adapter binds the view."""
     start = perf_counter()
     usage = dict(input_tokens=0, output_tokens=0, tool_calls=0, estimated_cost_usd=0.0)
@@ -175,6 +176,16 @@ def verify_diagnosis(diagnosis, view, visible_ids, client, *, metric_summaries=(
         observations.append({key: value[:500] if key in clipped else value for key, value in record.items()}
                             | ({'truncated_fields': sorted(clipped)} if clipped else {}))
     packet = {'candidate': candidate, 'incident_time_us': onset, 'cited_observations': observations}
+    if additional_context_ids is not None:
+        extras = list(additional_context_ids)
+        if len(set(extras)) != len(extras) or not set(extras) <= records.keys():
+            raise ValueError('Invalid additional context IDs')
+        original_ids = [eid for eid in records if eid not in extras]
+        if not original_ids:
+            raise ValueError('The original B2 citation footprint must be preserved')
+        packet.update(original_b2_citation_ids=original_ids, additional_context_ids=extras,
+                      cited_observations=[row for row in observations if row['evidence_id'] not in extras],
+                      additional_observations=[row for row in observations if row['evidence_id'] in extras])
     metric_context = _metric_context(records, metric_summaries)
     if metric_context:
         packet['metric_comparisons'] = metric_context

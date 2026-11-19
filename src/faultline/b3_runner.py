@@ -7,6 +7,8 @@ from pathlib import Path
 from .b1 import serialize
 from .b3 import MAX_CITATIONS, MAX_INPUT_BYTES, MAX_OUTPUT_TOKENS, POLICY_VERSION, SYSTEM_PROMPT
 from .b3_cache import load_cached_b2, verify_cached_b2
+from .b3_context_preview import CONTEXT_VERSION, preview_cached_context
+from .b3_context_verify import verify_cached_b2_context
 from .common import digest, sha256_file, write_json
 from .experiment import run_plan
 from .evaluation import score_results
@@ -15,7 +17,8 @@ from .model import ChatClient
 RUNNER_VERSION = 'b2-b3-cache-paired-v1'
 
 
-def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', execute=False, client=None):
+def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', execute=False, client=None,
+               with_delivered_context=False):
     """Preflight every pair, preserve failures, and write to a fresh directory.
 
     Original B2 artifacts and their config remain untouched. Normalized paired
@@ -44,6 +47,12 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
         replays.append(dict(b2_run_id=run['run_id'], incident_id=run['incident_id'], condition=run['condition'],
                             cache_sha256=sha256_file(b2_run_dir / 'b2_cache' / (run['run_id'] + '.json')),
                             source_artifact_sha256=cache['source_artifact_sha256']))
+        if with_delivered_context:
+            preview = preview_cached_context(run_dir=b2_run_dir, run_id=run['run_id'], prepared=prepared,
+                                              manifest=manifest, selection=selection)
+            if not preview['ready_within_input_budget']:
+                raise ValueError('A context packet exceeds the byte budget before inference')
+            replays[-1]['context_preview'] = preview
     if execute:
         for key in ('model', 'base_url', 'temperature', 'reasoning_effort'):
             value = source_config['inference'][key]
@@ -62,15 +71,30 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                                  prompt_sha256=digest(SYSTEM_PROMPT), max_citations=MAX_CITATIONS,
                                  max_input_bytes=MAX_INPUT_BYTES, max_output_tokens=MAX_OUTPUT_TOKENS,
                                  max_judge_calls=1, retries=0)
+    if with_delivered_context:
+        config['b3_verifier']['context_version'] = CONTEXT_VERSION
+        config['b3_verifier']['kind'] = 'hybrid_gate_only_with_delivered_context'
+        config['b2_replay']['runs'] = [
+            {k: v for k, v in replay.items() if k != 'context_preview'} |
+            {'context_prompt_sha256': replay['context_preview']['prompt_sha256']} for replay in replays]
     config['paired_implementation_sha256'] = {
         name: sha256_file(Path(__file__).with_name(name)) for name in
         ('b3.py', 'b3_cache.py', 'b3_runner.py', 'model.py', 'telemetry.py', 'b1.py',
          'tools.py', 'contracts.py', 'common.py', 'experiment.py', 'evaluation.py')}
+    if with_delivered_context:
+        config['paired_implementation_sha256'].update({
+            name: sha256_file(Path(__file__).with_name(name)) for name in
+            ('b3_context_preview.py', 'b3_context_verify.py')})
     plan = run_plan(manifest, config, selection)
     runs = {(r['incident_id'], r['condition'], r['system']): r for r in plan['runs']}
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / 'config.json', config)
     write_json(output / 'plan.json', plan)
+    if with_delivered_context:
+        preview_dir = output / 'input_previews'
+        preview_dir.mkdir()
+        for replay in replays:
+            write_json(preview_dir / (replay['b2_run_id'] + '.json'), replay['context_preview'])
     write_json(output / 'source.json', {'b2_run_dir': str(b2_run_dir.resolve()),
                                       'prepared': str(prepared.resolve()),
                                       'note': 'Private runner paths; never model inputs.'})
@@ -100,8 +124,11 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
             write_json(output / (b3_row['run_id'] + '.json'), b3_row)
             if execute:
                 try:
-                    verified = verify_cached_b2(run_dir=b2_run_dir, run_id=b2_id, prepared=prepared,
-                                                manifest=manifest, client=client, selection=selection)
+                    verifier = verify_cached_b2_context if with_delivered_context else verify_cached_b2
+                    extra_args = ({'expected_prompt_sha256': replay['context_preview']['prompt_sha256']}
+                                  if with_delivered_context else {})
+                    verified = verifier(run_dir=b2_run_dir, run_id=b2_id, prepared=prepared,
+                                         manifest=manifest, client=client, selection=selection, **extra_args)
                     final = verified['diagnosis']
                     if (final['top_service'] != cache['diagnosis']['top_service']
                             or (cache['diagnosis']['abstain'] and not final['abstain'])):
@@ -128,6 +155,8 @@ def run_paired(*, prepared, manifest, b2_run_dir, output, selection='pilot', exe
                    performance_results=execute, b2_source_config_sha256=source_plan['config_sha256'],
                    config_sha256=plan['config_sha256'],
                    note='B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.')
+    if with_delivered_context:
+        summary['context_version'] = CONTEXT_VERSION
     if execute:
         verifier_rows = [row for row in paired_rows if row['system'] == 'B3']
         summary['judge_calls'] = (sum(row['judge_calls'] for row in verifier_rows)
@@ -159,6 +188,8 @@ def add_parser(sub):
     p.add_argument('--output', type=Path, required=True, help='New directory; never overwritten')
     p.add_argument('--execute', action='store_true', help='Send cited telemetry to the B2-configured API')
     p.add_argument('--api-key-env', default='OPENAI_API_KEY')
+    p.add_argument('--with-delivered-context', action='store_true',
+                   help='Separate input ablation: add bounded B2-delivered context, keeping v1 gate criteria')
 
 
 def from_args(args):
@@ -169,4 +200,5 @@ def from_args(args):
                             **{key: inference[key] for key in ('model', 'base_url', 'temperature', 'reasoning_effort')})
     return run_paired(prepared=args.prepared, manifest=json.loads(args.manifest.read_text()),
                        b2_run_dir=args.b2_run, output=args.output, selection=args.selection,
-                       execute=args.execute, client=client)
+                       execute=args.execute, client=client,
+                       with_delivered_context=getattr(args, 'with_delivered_context', False))

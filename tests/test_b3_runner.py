@@ -147,3 +147,88 @@ def test_cli_uses_the_original_model_settings(prepared, cached, tmp_path, monkey
     assert captured == dict(api_key='test-only-key', model='fixture', base_url='https://api.openai.com/v1',
                             temperature=None, reasoning_effort=None)
     assert 'test-only-key' not in (tmp_path / 'cli-run/config.json').read_text()
+
+
+class ExpandedContextJudge:
+    """Scripted fixture for mechanics; never a semantic performance result."""
+    def __init__(self, *, support=False):
+        self.calls = 0
+        self.support = support
+
+    def complete(self, messages, **kwargs):
+        self.calls += 1
+        packet = json.loads(messages[-1]['content'])
+        originals = packet['cited_observations']
+        added = packet['additional_observations']
+        assert packet['original_b2_citation_ids'] == [r['evidence_id'] for r in originals]
+        assert packet['additional_context_ids'] == [r['evidence_id'] for r in added]
+        local_trace = next((r for r in added if r['source'] == 'traces'
+                            and r['service'] == packet['candidate']
+                            and r['timestamp_us'] >= packet['incident_time_us']), None)
+        origin = originals[0]['evidence_id']
+        judgments = []
+        for row in originals + added:
+            role, link = 'context', None
+            if self.support and local_trace:
+                if row['evidence_id'] == origin:
+                    role = 'origin'
+                elif row['evidence_id'] == local_trace['evidence_id']:
+                    role, link = 'corroborates', origin
+            judgments.append(dict(evidence_id=row['evidence_id'], role=role, origin_id=link,
+                                  reason='Scripted gate fixture, not a semantic finding.'))
+        review = dict(judgments=judgments, disagreement_ids=[], disagreement_reason='')
+        return {'usage': {'prompt_tokens': 50, 'completion_tokens': 10}, 'choices': [
+            {'finish_reason': 'stop', 'message': {'content': json.dumps(review)}}]}
+
+
+def test_context_ablation_previews_and_executes_with_original_b2_unchanged(prepared, cached, tmp_path):
+    before = {str(p.relative_to(cached)): sha256_file(p) for p in cached.rglob('*.json')}
+    judge = ExpandedContextJudge()
+    preview_dir = tmp_path / 'context-preview'
+    preview = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                         output=preview_dir, client=judge, with_delivered_context=True)
+    assert judge.calls == 0 and preview['performance_results'] is False
+    assert len(list((preview_dir / 'input_previews').glob('*.json'))) == 3
+    out = tmp_path / 'context-executed-fixture'
+    summary = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                         output=out, execute=True, client=judge, with_delivered_context=True)
+    assert summary['scoring'] == 'complete' and summary['failures'] == 0 and judge.calls == 3
+    config = json.loads((out / 'config.json').read_text())
+    assert config['b3_verifier']['context_version'] == summary['context_version']
+    assert {'b3_context_preview.py', 'b3_context_verify.py'} <= config['paired_implementation_sha256'].keys()
+    rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+    for b2, b3 in zip(rows[::2], rows[1::2]):
+        original = json.loads((cached / (b3['b2_run_id'] + '.json')).read_text())
+        assert b3['b2_diagnosis'] == b2['diagnosis'] == original['diagnosis']
+        assert b2['usage'] == original['usage']
+        assert b3['actual_request_attempts'] == 1 and b3['decision'] == 'abstain'
+        assert b3['context_prompt_sha256'] == b3['judge_prompt_sha256']
+        assert b3['usage']['input_tokens'] == b2['usage']['input_tokens'] + 50
+        artifact = json.loads((out / (b3['run_id'] + '.json')).read_text())
+        packet = json.loads(artifact['judge_messages'][1]['content'])
+        assert set(b3['effective_roles']) == set(packet['original_b2_citation_ids'] + packet['additional_context_ids'])
+    assert before == {str(p.relative_to(cached)): sha256_file(p) for p in cached.rglob('*.json')}
+
+
+def test_added_context_can_supply_a_qualifying_role_without_changing_gate_criteria(prepared, cached, tmp_path):
+    judge = ExpandedContextJudge(support=True)
+    out = tmp_path / 'supported-context-fixture'
+    result = run_paired(prepared=prepared['prepared'], manifest=prepared['manifest'], b2_run_dir=cached,
+                        output=out, execute=True, client=judge, with_delivered_context=True)
+    assert result['failures'] == 0
+    rows = [json.loads(line) for line in (out / 'results.jsonl').read_text().splitlines()]
+    clean = next(r for r in rows if r['system'] == 'B3' and r['condition'] == 'clean')
+    assert clean['verdict'] == 'supported' and clean['decision'] == 'accept'
+    assert clean['diagnosis']['top_service'] == clean['b2_diagnosis']['top_service']
+    assert any(eid in {r['evidence_id'] for r in clean['selected_context']}
+               for eid in clean['diagnosis']['evidence_ids'])
+
+
+def test_changed_context_prompt_fails_before_request(prepared, cached):
+    from faultline.b3_context_verify import verify_cached_b2_context
+    run = json.loads((cached / 'results.jsonl').read_text().splitlines()[0])
+    judge = ExpandedContextJudge()
+    with pytest.raises(ValueError, match='changed after paired preflight'):
+        verify_cached_b2_context(run_dir=cached, run_id=run['run_id'], prepared=prepared['prepared'],
+                                 manifest=prepared['manifest'], client=judge, expected_prompt_sha256='wrong')
+    assert judge.calls == 0

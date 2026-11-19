@@ -6,11 +6,12 @@ limitation is that the judge sees only the final citations and eligible summarie
 while B2 used additional evidence in reaching its diagnosis. This candidate
 improvement tests the input footprint separately from the acceptance criterion.
 
-This implementation **only prepares inputs**. It cannot call a model or produce
-an answer, verdict or measured accuracy. B1/B2, the v1 verifier, its system prompt,
-and the paired runner are unchanged. A real context ablation still requires explicit
-runner integration, frozen configuration and new paired verifier calls. Human
-support adjudication remains separate work.
+The preview builder **only prepares inputs** and cannot produce a model answer.
+A separate opt-in runner integration can now execute the context ablation with
+`--with-delivered-context`. B1/B2 and the v1 system prompt/acceptance criteria are
+unchanged; the default citation-only path remains available. The new input mode
+explicitly distinguishes original B2 citations from additional delivered context.
+Human support adjudication remains separate work.
 
 ## Selection and evidence boundaries
 
@@ -90,21 +91,41 @@ child spans for GetCart (4.647 ms) and GetProduct (2.379 ms) that B2 had already
 received. This repairs an identifiable context omission. Those spans alone do not
 establish a cause, and no new judgment about the packet has been generated.
 
-## Integration proposal
+## Paired execution
 
-First compare the preview footprint with v1 on the reviewed packets. If the team
-pursues live inference, use a separate versioned context experiment, all 30 fixed
-B2 caches, the original model settings and unchanged v1 acceptance criteria. The
-new runner must validate judgment coverage against the union of original and
-added IDs, preserve the original B2 diagnosis/usage, bind all records to the
-current view and freeze hashes of both gate and context-selection code. Added
-context is not part of the original B2 citation set; retain that distinction in
-artifacts and any new human review.
+The opt-in runner uses all 30 fixed B2 caches, original model settings and
+unchanged v1 acceptance criteria. It preflights the entire selection, saves every
+context input before inference, freezes both gate and context implementation
+hashes and rechecks the exact input hash at use time. An exact-input client guard
+checks the generated request against the preview before sending it. Judgment
+coverage includes both original and added IDs. Original B2 diagnoses/usage are
+preserved, and the gate still cannot change a candidate or upgrade a B2 abstention.
+The selected-record view preserves prior text clipping. Added context is not part
+of the original B2 citation set; retain that distinction in artifacts and human
+review. API/schema failures remain errors, and no retries are made.
 
-The existing paired runner does not consume this new packet schema yet. Do not
-feed these preview JSONs to the scorer or reuse v1 judge replies for a changed
-prompt. Report actual coverage and wrong definitive answers together after new
-inference; retaining zero coverage would remain an unhelpful outcome. Any change
-to acceptance criteria should be a separate ablation, so context and policy
-effects can be distinguished. Nothing here establishes that richer context will
-improve the judge's decisions.
+```bash
+python -m faultline.cli paired \
+  --b2-run /absolute/path/to/outputs/b2-luna-pilot-v2 \
+  --prepared /absolute/path/to/data/prepared \
+  --manifest /absolute/path/to/manifests/cases.json \
+  --output /absolute/path/to/outputs/NEW_CONTEXT_PAIRED_RUN \
+  --with-delivered-context --execute
+```
+
+Omit `--execute` for a complete paired preview with zero model calls. The key
+comes from the configured environment variable, never a notebook or result file.
+Do not score standalone preview JSONs or reuse v1 replies for a changed prompt.
+Compare actual coverage and wrong definitive answers together after new inference;
+retaining zero coverage would remain an unhelpful outcome. Any acceptance change
+should be a separate ablation, so context and policy effects can be distinguished.
+The input builder and integration tests alone do not establish better decisions.
+
+The existing API client uses `max_completion_tokens` with a 1,600-token cap and
+JSON-object mode; actual usage and complete replies are saved. These parameters
+were checked against the [official Chat Completions documentation](https://developers.openai.com/api/reference/python/resources/chat/subresources/completions/methods/create).
+The same `gpt-6-luna` alias is retained, with no model substitution. The
+[official model page](https://developers.openai.com/api/docs/models/gpt-6-luna)
+lists standard input/output rates of $0.10/$0.50 per million tokens and distinct
+cache read/write rates. The paired scorer retains the original simplified cost
+estimate for comparability; it is not an invoice.
