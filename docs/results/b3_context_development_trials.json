@@ -1,0 +1,157 @@
+{
+  "kind": "development_trials_not_complete_performance_evaluation",
+  "inference_date_local": "2026-11-19",
+  "trials": [
+    {
+      "name": "b2-b3-context-luna-pilot-v1",
+      "summary": {
+        "b2_source_config_sha256": "22c3082a30cffd12fa80c1813f9dd63666c6973bab6f616a0d27c9afd2110fa0",
+        "config_sha256": "81e754824cb2405e397f5ec23744e2f7c47a1949dc515477596bf830e4758896",
+        "context_version": "b3-delivered-context-preview-v1",
+        "diagnostic_api_calls": 0,
+        "failures": 2,
+        "incremental_usage_totals": {
+          "estimated_cost_usd": 0.014811800000000003,
+          "input_tokens": 56753,
+          "latency_seconds": 193.37644445616752,
+          "output_tokens": 18273,
+          "tool_calls": 0
+        },
+        "judge_calls": 30,
+        "mode": "execute",
+        "note": "B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.",
+        "pairs": 30,
+        "performance_results": true,
+        "records": 60,
+        "scoring": "blocked: failed records or unknown/invalid usage; no exclusions or repairs",
+        "selection": "pilot"
+      },
+      "audit": {
+        "actual_request_attempts": 30,
+        "effective_roles": {
+          "context": 281
+        },
+        "exact_prompts_checked": 30,
+        "kind": "completed_context_run_audit",
+        "note": "Real saved replies audited. No new model requests; not human semantic adjudication.",
+        "original_b2_preserved": true,
+        "pairs": 30,
+        "raw_roles": {
+          "context": 281
+        },
+        "records": 60,
+        "reported_models": {
+          "gpt-6-luna": 28
+        },
+        "role_demotions": 0,
+        "source_hashes_match": true,
+        "statuses": {
+          "error": 2,
+          "ok": 28
+        },
+        "strict_scores_reproduced": false,
+        "verdicts": {
+          "insufficient": 28,
+          "unverified": 2
+        }
+      },
+      "known_usage_only": {
+        "input_tokens": 56753,
+        "output_tokens": 18273,
+        "estimated_cost_usd": 0.014811800000000003
+      },
+      "unknown_usage_records": 0,
+      "http_error_counts": {},
+      "all_rows_retained": true
+    },
+    {
+      "name": "b2-b3-context-luna-pilot-v2",
+      "summary": {
+        "b2_source_config_sha256": "22c3082a30cffd12fa80c1813f9dd63666c6973bab6f616a0d27c9afd2110fa0",
+        "config_sha256": "af4ed1cd4432e991231a84d0908556eae0b3864852c28a4d1172ff56de26ba43",
+        "context_version": "b3-delivered-context-preview-v1",
+        "diagnostic_api_calls": 0,
+        "failures": 22,
+        "incremental_usage_totals": {
+          "estimated_cost_usd": null,
+          "input_tokens": null,
+          "latency_seconds": 72.3132075034082,
+          "output_tokens": null,
+          "tool_calls": 0
+        },
+        "judge_calls": 30,
+        "mode": "execute",
+        "note": "B3 deployment usage includes original B2 plus incremental verification; replay billing is incremental only.",
+        "pairs": 30,
+        "performance_results": true,
+        "records": 60,
+        "response_schema_version": "b3-review-schema-v1",
+        "scoring": "blocked: failed records or unknown/invalid usage; no exclusions or repairs",
+        "selection": "pilot"
+      },
+      "audit": {
+        "actual_request_attempts": 30,
+        "effective_roles": {
+          "context": 82
+        },
+        "exact_prompts_checked": 30,
+        "kind": "completed_context_run_audit",
+        "note": "Real saved replies audited. No new model requests; not human semantic adjudication.",
+        "original_b2_preserved": true,
+        "pairs": 30,
+        "raw_roles": {
+          "context": 82
+        },
+        "records": 60,
+        "reported_models": {
+          "gpt-6-luna": 8
+        },
+        "role_demotions": 0,
+        "source_hashes_match": true,
+        "statuses": {
+          "error": 22,
+          "ok": 8
+        },
+        "strict_scores_reproduced": false,
+        "verdicts": {
+          "insufficient": 8,
+          "unverified": 22
+        }
+      },
+      "known_usage_only": {
+        "input_tokens": 20386,
+        "output_tokens": 4747,
+        "estimated_cost_usd": 0.0044120999999999995
+      },
+      "unknown_usage_records": 22,
+      "http_error_counts": {
+        "429": 22
+      },
+      "all_rows_retained": true
+    }
+  ],
+  "provider_diagnostic": {
+    "kind": "provider_diagnostic_not_a_performance_result",
+    "created_at_utc": "2026-11-19T06:27:49.108466+00:00",
+    "max_completion_tokens": 1,
+    "request_attempts": 1,
+    "http_status": 429,
+    "error_code": "rate_limit_exceeded",
+    "error_type": "requests",
+    "rate_limit_headers": {
+      "Retry-After": "1728",
+      "x-ratelimit-limit-requests": "50",
+      "x-ratelimit-limit-tokens": "100000",
+      "x-ratelimit-remaining-requests": "0",
+      "x-ratelimit-remaining-tokens": "0"
+    }
+  },
+  "earliest_provider_retry_after_utc": "2026-11-19T06:56:37.108466+00:00",
+  "earliest_provider_retry_after_new_york": "2026-11-19T01:56:37.108466-05:00",
+  "b2_diagnostic_reruns": 0,
+  "verifier_request_attempts": 60,
+  "separate_provider_diagnostic_attempts": 1,
+  "total_api_request_attempts": 61,
+  "known_usage_estimate_usd": 0.019223900000000002,
+  "note": "The 22 rate-limit error records have unknown usage; known subtotal is not a full invoice. No errors were converted into insufficient verdicts. No strict full-selection performance scores are available for either new trial."
+}

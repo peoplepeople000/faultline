@@ -1,8 +1,11 @@
 """Audit completed real context pairs against original caches and saved inputs."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
+import re
+import subprocess
 
 from faultline.b1 import serialize
 from faultline.common import digest, sha256_file, write_json
@@ -13,11 +16,19 @@ def read(path):
     return json.loads(path.read_text())
 
 
-def audit(directory, source, manifest):
+def audit(directory, source, manifest, source_commit=None):
     config, plan = read(directory / 'config.json'), read(directory / 'plan.json')
     assert digest(json.dumps(config, sort_keys=True)) == plan['config_sha256']
     for name, expected in config['paired_implementation_sha256'].items():
-        assert sha256_file(Path(__file__).resolve().parents[1] / 'src/faultline' / name) == expected
+        if source_commit is None:
+            actual = sha256_file(Path(__file__).resolve().parents[1] / 'src/faultline' / name)
+        else:
+            if not re.fullmatch(r'[0-9a-f]{7,40}', source_commit):
+                raise ValueError('Source commit must be a hexadecimal commit ID')
+            content = subprocess.check_output(['git', 'show', f'{source_commit}:src/faultline/{name}'],
+                                               cwd=Path(__file__).resolve().parents[1])
+            actual = hashlib.sha256(content).hexdigest()
+        assert actual == expected
     rows = [json.loads(line) for line in (directory / 'results.jsonl').read_text().splitlines()]
     assert len(rows) == len(plan['runs'])
     by_key = {(r['incident_id'], r['condition'], r['system']): r for r in rows}
@@ -103,10 +114,11 @@ def main():
     parser.add_argument('--b2-run', type=Path, required=True)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--source-commit', help='Audit frozen Git source when the checkout has since advanced')
     args = parser.parse_args()
     if args.output.exists():
         parser.error('Use a new audit output file.')
-    result = audit(args.run, args.b2_run, read(args.manifest))
+    result = audit(args.run, args.b2_run, read(args.manifest), args.source_commit)
     write_json(args.output, result)
     print(json.dumps({k: v for k, v in result.items() if k != 'all_conditions_scores'}, indent=2))
 
