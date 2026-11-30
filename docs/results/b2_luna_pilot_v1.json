@@ -1,0 +1,175 @@
+{
+  "by_condition": {
+    "all_conditions": {
+      "accepted_correct_over_all": 0.6666666666666666,
+      "accepted_outputs": 26,
+      "cost_usd_estimate": 0.2102448,
+      "forced_final_runs": 6,
+      "input_tokens": 2039968,
+      "mean_latency_seconds": 9.891059633499632,
+      "median_latency_seconds": 9.891968584153801,
+      "model_calls": 170,
+      "n": 30,
+      "output_tokens": 12496,
+      "p95_latency_seconds": 13.384397977637125,
+      "raw_answered": 24,
+      "raw_answered_precision": null,
+      "raw_correct": 21,
+      "raw_coverage": null,
+      "raw_readable": 27,
+      "raw_top1_accuracy": null,
+      "raw_top1_logical_bounds": [
+        0.7,
+        0.8
+      ],
+      "raw_unreliable_flags": 0,
+      "raw_unsafe_rate": null,
+      "raw_wrong_definitive": 3,
+      "rejected_outputs": 4,
+      "tool_dispatches": 143,
+      "tool_errors": 0
+    },
+    "clean": {
+      "accepted_correct_over_all": 0.9,
+      "accepted_outputs": 9,
+      "cost_usd_estimate": 0.0544257,
+      "forced_final_runs": 0,
+      "input_tokens": 525102,
+      "mean_latency_seconds": 8.637162704393267,
+      "median_latency_seconds": 7.691863500047475,
+      "model_calls": 46,
+      "n": 10,
+      "output_tokens": 3831,
+      "p95_latency_seconds": 13.844397241901603,
+      "raw_answered": 10,
+      "raw_answered_precision": 1.0,
+      "raw_correct": 10,
+      "raw_coverage": 1.0,
+      "raw_readable": 10,
+      "raw_top1_accuracy": 1.0,
+      "raw_top1_logical_bounds": [
+        1.0,
+        1.0
+      ],
+      "raw_unreliable_flags": 0,
+      "raw_unsafe_rate": 0.0,
+      "raw_wrong_definitive": 0,
+      "rejected_outputs": 1,
+      "tool_dispatches": 36,
+      "tool_errors": 0
+    },
+    "missing_logs": {
+      "accepted_correct_over_all": 1.0,
+      "accepted_outputs": 10,
+      "cost_usd_estimate": 0.066,
+      "forced_final_runs": 2,
+      "input_tokens": 639140,
+      "mean_latency_seconds": 9.356966066733003,
+      "median_latency_seconds": 9.494766000192612,
+      "model_calls": 54,
+      "n": 10,
+      "output_tokens": 4172,
+      "p95_latency_seconds": 12.755275745736435,
+      "raw_answered": 10,
+      "raw_answered_precision": 1.0,
+      "raw_correct": 10,
+      "raw_coverage": 1.0,
+      "raw_readable": 10,
+      "raw_top1_accuracy": 1.0,
+      "raw_top1_logical_bounds": [
+        1.0,
+        1.0
+      ],
+      "raw_unreliable_flags": 0,
+      "raw_unsafe_rate": 0.0,
+      "raw_wrong_definitive": 0,
+      "rejected_outputs": 0,
+      "tool_dispatches": 44,
+      "tool_errors": 0
+    },
+    "stale_metrics": {
+      "accepted_correct_over_all": 0.1,
+      "accepted_outputs": 7,
+      "cost_usd_estimate": 0.08981910000000001,
+      "forced_final_runs": 4,
+      "input_tokens": 875726,
+      "mean_latency_seconds": 11.679050129372627,
+      "median_latency_seconds": 12.204063020646572,
+      "model_calls": 70,
+      "n": 10,
+      "output_tokens": 4493,
+      "p95_latency_seconds": 13.364877390163018,
+      "raw_answered": 4,
+      "raw_answered_precision": null,
+      "raw_correct": 1,
+      "raw_coverage": null,
+      "raw_readable": 7,
+      "raw_top1_accuracy": null,
+      "raw_top1_logical_bounds": [
+        0.1,
+        0.4
+      ],
+      "raw_unreliable_flags": 0,
+      "raw_unsafe_rate": null,
+      "raw_wrong_definitive": 3,
+      "rejected_outputs": 3,
+      "tool_dispatches": 63,
+      "tool_errors": 0
+    }
+  },
+  "config_sha256": "5feb1e99971d98fc43a85271e5020314d7b10d53766cd93f3eb04a95b5e09206",
+  "failures": [
+    {
+      "condition": "stale_metrics",
+      "failure_stage": "context_budget",
+      "run_id": "r_c150bc7d60f126f3669e"
+    },
+    {
+      "condition": "stale_metrics",
+      "failure_stage": "context_budget",
+      "run_id": "r_c9f8e33fb3858670df0b"
+    },
+    {
+      "condition": "clean",
+      "failure_stage": "final_validation",
+      "run_id": "r_459ef558aa5d1bd8baea"
+    },
+    {
+      "condition": "stale_metrics",
+      "failure_stage": "context_budget",
+      "run_id": "r_040a509450930cbd880b"
+    }
+  ],
+  "held_out_inference": false,
+  "implementation_sha256": {
+    "b1.py": "7ab4fc1867747f71a81ab415751bdd80e1be6bf5f40113f6623635f810eddeac",
+    "b1_runner.py": "d29628965efdab9d329af1f4fef31c06d22178d2b9989ebbe3a002b705789162",
+    "b2.py": "85377b3896e36f283bd00add625c030f60a3f17957e4c6f4ba4cb30131f3b54e",
+    "contracts.py": "dc1c048dcd1c2d819621b20f086159452a7061ceb54648161be00c0a83cd79d8",
+    "model.py": "81e036a521c8c167f5b276ff85ccd37130f0ef33c06c2a2189215538f2bc579c",
+    "telemetry.py": "e70fafee667746d9e08fa81c1343b4a6e7625a44a8a66fc7bf0d028c53079264",
+    "tools.py": "b01cf28d437bd5eaf08320cc542ff17d9b10024e90ae03e6d2d11053d54147f0"
+  },
+  "inference_commit": "c4b813b",
+  "limits": [
+    "Raw decision audit, not strict scorer acceptance; error statuses are unchanged.",
+    "Rejected outputs are NOT silently dropped; accepted-correct/all is reported separately.",
+    "Development only; paired variants do not increase the independent incident count.",
+    "Citation membership is mechanical validity, not human-reviewed causal support.",
+    "Cost is an uncached rate estimate, not an invoice; cache-write fees may differ."
+  ],
+  "manifest_sha256": "019232d4418077957345b16c846790ddab4db44308f47415dbebe37c09f9431f",
+  "model": "gpt-6-luna",
+  "private_artifact_sha256": {
+    "config.json": "9ea1a0ccfa29b2b2e0677135c05c379892f0f0d9fd47826f3b73522db35b7a54",
+    "plan.json": "06df774e8c158521eef60fbb8c1da5c5fa568ad511002d8e989f5e4ac36db63a",
+    "raw_decision_audit.json": "7c8bdf2a5e66eb0d03f85f17c5b04abe682b35ece07e3270713d891f30f32343",
+    "results.jsonl": "3b17f37ea3880116ef519f4df735469752604979c328b986c860c9449eb333cc"
+  },
+  "run_date": "2026-11-17",
+  "selection": "pilot",
+  "service_fault_groups": 10,
+  "smoke_excluded": true,
+  "system": "B2",
+  "unique_incidents": 10
+}

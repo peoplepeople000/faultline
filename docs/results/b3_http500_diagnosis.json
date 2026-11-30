@@ -1,0 +1,137 @@
+{
+  "assessment": "No deterministic malformed-input/schema defect found. The formerly failing body succeeded unchanged and the normal client passed all controls. Intermittent provider-side processing failure is a hypothesis, not a verified backend root cause.",
+  "backend_root_cause": "unavailable_without_provider_logs",
+  "code_commit": "b12c88a",
+  "exact_reproduction": {
+    "benchmark_inference": false,
+    "completion_cap_unchanged": 800,
+    "http_status": 200,
+    "kind": "exact_request_reproduction_check_not_benchmark",
+    "messages_identical": true,
+    "model_and_sampling_identical": true,
+    "new_artifact": "outputs/b3-http500-exact-reproduction-v1/result.json",
+    "original_failed_artifact": "outputs/b3-support-v2-controls-maxtai-v2/positive_convergent_metrics.json",
+    "policy_code_modified": false,
+    "response_schema_identical": true,
+    "support_mode": "convergent_metrics",
+    "verdict": "supported",
+    "wire_payload_bytes": 5638
+  },
+  "inference_or_policy_code_changed": false,
+  "kind": "api_500_input_schema_investigation_not_benchmark_performance",
+  "limitations": [
+    "Earlier failed raw HTTP wire bytes were not saved; identity is verified at messages/schema/settings level using unchanged constructors.",
+    "Success now does not rule out a transient server bug triggered by a valid schema.",
+    "Synthetic controls do not establish benchmark performance."
+  ],
+  "normal_client_control_results": [
+    {
+      "artifact_sha256": "71c12464bd98067a7fd0b39718935a601d9f89ca5b571a384fab50f01e366839",
+      "http_success": true,
+      "name": "positive_cross_source",
+      "support_mode": "cross_source",
+      "verdict": "supported"
+    },
+    {
+      "artifact_sha256": "7ca8c99053159a52d1dcf957e2d23eb9c6b000c4b721f36b4a4b1f2d285e9ab3",
+      "http_success": true,
+      "name": "positive_convergent_metrics",
+      "support_mode": "convergent_metrics",
+      "verdict": "supported"
+    },
+    {
+      "artifact_sha256": "f7ba2e7fa5de24144a2ac0db33051dba2ba5a87a6ed371fd95dfe4d3b663762e",
+      "http_success": true,
+      "name": "negative_normal_only",
+      "support_mode": "none",
+      "verdict": "insufficient"
+    },
+    {
+      "artifact_sha256": "13f51a107b34b6daecabe838cbb4e49029f26c309eb647211e8327048991baf9",
+      "http_success": true,
+      "name": "negative_dependency_counterevidence",
+      "support_mode": "none",
+      "verdict": "contradicted"
+    }
+  ],
+  "normal_client_full_control_summary": {
+    "all_passed": true,
+    "controls": 4,
+    "errors": 0,
+    "full_control_set": true,
+    "kind": "synthetic_controls_not_benchmark_performance",
+    "mode": "execute",
+    "not_run": 0,
+    "note": "Synthetic controls are sanity checks, not evidence of benchmark effectiveness.",
+    "passed": 4,
+    "proceed_to_pilot": true,
+    "request_attempts": 4
+  },
+  "official_references": [
+    "https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=chat",
+    "https://developers.openai.com/api/reference/overview/",
+    "https://developers.openai.com/api/docs/guides/error-codes"
+  ],
+  "offline_audit": {
+    "controls": [
+      {
+        "finite_values_and_metric_ranges": true,
+        "json_roundtrip": true,
+        "name": "positive_cross_source",
+        "schema_stats": {
+          "enum_values": 13,
+          "max_depth": 4,
+          "properties": 11,
+          "refs": 4
+        },
+        "wire_payload_bytes": 5675
+      },
+      {
+        "finite_values_and_metric_ranges": true,
+        "json_roundtrip": true,
+        "name": "positive_convergent_metrics",
+        "schema_stats": {
+          "enum_values": 15,
+          "max_depth": 4,
+          "properties": 11,
+          "refs": 4
+        },
+        "wire_payload_bytes": 5638
+      },
+      {
+        "finite_values_and_metric_ranges": true,
+        "json_roundtrip": true,
+        "name": "negative_normal_only",
+        "schema_stats": {
+          "enum_values": 14,
+          "max_depth": 4,
+          "properties": 11,
+          "refs": 4
+        },
+        "wire_payload_bytes": 5458
+      },
+      {
+        "finite_values_and_metric_ranges": true,
+        "json_roundtrip": true,
+        "name": "negative_dependency_counterevidence",
+        "schema_stats": {
+          "enum_values": 13,
+          "max_depth": 4,
+          "properties": 11,
+          "refs": 4
+        },
+        "wire_payload_bytes": 5640
+      }
+    ],
+    "model_requests": 0,
+    "success_and_failure_schema_equal_except_evidence_enum": true
+  },
+  "private_artifact_sha256": {
+    "control_summary": "1a5ebb2080540dc85b7ec362395a7a27b3a3db9af1b1c8bb4af0b3696f29ec0c",
+    "diagnostic_script": "24a078e9829a175303f6fdf7dbaf79e53a76f8861437a4b89816207aa68024a7",
+    "exact_result": "9bc221cae3ede7387973b383fc2a2414d5e7cec23cda058f788c4655b3aaab7f",
+    "offline_audit": "6932a1e6694ad21f8c98f57009e798b10d600eda6642ec9d4447d6871e5e925b"
+  },
+  "production_schema_changed": false,
+  "run_date": "2026-11-19"
+}

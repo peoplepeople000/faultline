@@ -1,0 +1,266 @@
+{
+  "complete_model_replies": 4,
+  "control_inference_commits": [
+    "8996b18",
+    "78190e1"
+  ],
+  "control_rounds": [
+    {
+      "config_sha256": "551d6daebc61c9492bf19811dd97bd66c46bb5b0eb0fa176ddf9a062dbdac764",
+      "control_inference_commit": "8996b18",
+      "controls": [
+        {
+          "actual_request_attempts": 0,
+          "artifact_sha256": "4bbca01adfd7a2107a8d19fa2fb9acfe69a85181af19bc249a6cb5a14dfddc81",
+          "effective_verdict": null,
+          "name": "negative_dependency_counterevidence",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "status": "not_run"
+        },
+        {
+          "actual_request_attempts": 0,
+          "artifact_sha256": "12789ef249c5da3ab5cb9bfe2b26f95482f8743758c2b8c749615f3b581d11f1",
+          "effective_verdict": null,
+          "name": "negative_normal_only",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "status": "not_run"
+        },
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "f6c3cdaaf5599f349a0d62aaa246c0d7b8dbc2032502205dca989688a3a5fde8",
+          "effective_verdict": null,
+          "name": "positive_convergent_metrics",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": 500,
+          "provider_retry_after_seconds": null,
+          "status": "error"
+        },
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "60e4085fbe03d1c630aac8bd01ec3b99d13ecb2e08975d58afb898637dc8928c",
+          "effective_verdict": "supported",
+          "known_provider_usage": {
+            "completion_tokens": 198,
+            "prompt_tokens": 1034
+          },
+          "name": "positive_cross_source",
+          "passed": true,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "response_model": "gpt-6-luna",
+          "status": "ok"
+        }
+      ],
+      "directory": "outputs/b3-support-v2-controls-maxtai-v1",
+      "summary": {
+        "all_passed": false,
+        "controls": 4,
+        "errors": 1,
+        "kind": "synthetic_controls_not_benchmark_performance",
+        "mode": "execute",
+        "not_run": 2,
+        "note": "Synthetic controls are sanity checks, not evidence of benchmark effectiveness.",
+        "passed": 1,
+        "proceed_to_pilot": false,
+        "request_attempts": 2
+      },
+      "summary_sha256": "7229350d1b473fb47cb50e0f881059030438142825e3e3ed2ce2ee1efbc9b625"
+    },
+    {
+      "config_sha256": "551d6daebc61c9492bf19811dd97bd66c46bb5b0eb0fa176ddf9a062dbdac764",
+      "control_inference_commit": "8996b18",
+      "controls": [
+        {
+          "actual_request_attempts": 0,
+          "artifact_sha256": "4bbca01adfd7a2107a8d19fa2fb9acfe69a85181af19bc249a6cb5a14dfddc81",
+          "effective_verdict": null,
+          "name": "negative_dependency_counterevidence",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "status": "not_run"
+        },
+        {
+          "actual_request_attempts": 0,
+          "artifact_sha256": "12789ef249c5da3ab5cb9bfe2b26f95482f8743758c2b8c749615f3b581d11f1",
+          "effective_verdict": null,
+          "name": "negative_normal_only",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "status": "not_run"
+        },
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "aa03e440e7fd4538504230fac770f7d38d623fc93176c15d839663df6c584b39",
+          "effective_verdict": null,
+          "name": "positive_convergent_metrics",
+          "passed": null,
+          "provider_error_code": null,
+          "provider_http_status": 500,
+          "provider_retry_after_seconds": null,
+          "status": "error"
+        },
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "4befdd9913936c347412141e168f0dff82349e9c0683eb0e3c8ff29c619fc60f",
+          "effective_verdict": "supported",
+          "known_provider_usage": {
+            "completion_tokens": 200,
+            "prompt_tokens": 1034
+          },
+          "name": "positive_cross_source",
+          "passed": true,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "response_model": "gpt-6-luna",
+          "status": "ok"
+        }
+      ],
+      "directory": "outputs/b3-support-v2-controls-maxtai-v2",
+      "summary": {
+        "all_passed": false,
+        "controls": 4,
+        "errors": 1,
+        "kind": "synthetic_controls_not_benchmark_performance",
+        "mode": "execute",
+        "not_run": 2,
+        "note": "Synthetic controls are sanity checks, not evidence of benchmark effectiveness.",
+        "passed": 1,
+        "proceed_to_pilot": false,
+        "request_attempts": 2
+      },
+      "summary_sha256": "7229350d1b473fb47cb50e0f881059030438142825e3e3ed2ce2ee1efbc9b625"
+    },
+    {
+      "config_sha256": "9e96813802dc544762d12d90285f45eb60ed3198e9302f1e10a0d8780cf85487",
+      "control_inference_commit": "78190e1",
+      "controls": [
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "2da0f9edbeeec2ede03b639a2c5c48cc497923fb23c6b3a779df86b70fda4bd3",
+          "effective_verdict": "insufficient",
+          "known_provider_usage": {
+            "completion_tokens": 177,
+            "prompt_tokens": 1012
+          },
+          "name": "negative_normal_only",
+          "passed": true,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "response_model": "gpt-6-luna",
+          "status": "ok"
+        }
+      ],
+      "directory": "outputs/b3-support-v2-control-negative-normal-maxtai-v1",
+      "summary": {
+        "all_passed": true,
+        "controls": 1,
+        "errors": 0,
+        "full_control_set": false,
+        "kind": "synthetic_controls_not_benchmark_performance",
+        "mode": "execute",
+        "not_run": 0,
+        "note": "Synthetic controls are sanity checks, not evidence of benchmark effectiveness.",
+        "passed": 1,
+        "proceed_to_pilot": false,
+        "request_attempts": 1
+      },
+      "summary_sha256": "abc00d9189d111f03f826bf1bc22534676a270724e0c3bb626eca33c242fab1d"
+    },
+    {
+      "config_sha256": "50f3cf274790563801ddb4cd681ed36312e1fb7d792ebf991a0553a30ee7fbd6",
+      "control_inference_commit": "78190e1",
+      "controls": [
+        {
+          "actual_request_attempts": 1,
+          "artifact_sha256": "53de0bfc6e3b841a88672ad76580cea15616a13e5f3305647aa48346fc413a72",
+          "effective_verdict": "contradicted",
+          "known_provider_usage": {
+            "completion_tokens": 187,
+            "prompt_tokens": 1014
+          },
+          "name": "negative_dependency_counterevidence",
+          "passed": true,
+          "provider_error_code": null,
+          "provider_http_status": null,
+          "provider_retry_after_seconds": null,
+          "response_model": "gpt-6-luna",
+          "status": "ok"
+        }
+      ],
+      "directory": "outputs/b3-support-v2-control-negative-dependency-maxtai-v1",
+      "summary": {
+        "all_passed": true,
+        "controls": 1,
+        "errors": 0,
+        "full_control_set": false,
+        "kind": "synthetic_controls_not_benchmark_performance",
+        "mode": "execute",
+        "not_run": 0,
+        "note": "Synthetic controls are sanity checks, not evidence of benchmark effectiveness.",
+        "passed": 1,
+        "proceed_to_pilot": false,
+        "request_attempts": 1
+      },
+      "summary_sha256": "abc00d9189d111f03f826bf1bc22534676a270724e0c3bb626eca33c242fab1d"
+    }
+  ],
+  "distinct_controls_semantically_passed": 3,
+  "distinct_controls_without_model_verdict": 1,
+  "failed_call_usage": "unknown; do not assume zero",
+  "kind": "controls_and_execution_status_not_pilot_performance",
+  "known_response_usage": {
+    "input_tokens": 4094,
+    "output_tokens": 762
+  },
+  "limitations": [
+    "Synthetic controls do not establish benchmark effectiveness or independent grounding.",
+    "HTTP errors are not insufficient-evidence verdicts.",
+    "No v2 policy, data, model setting or output cap was changed to make controls pass.",
+    "Old B1/B2 and B3 v1 results remain unchanged.",
+    "No repeated background requests or automatic retries are scheduled.",
+    "Passing isolated controls cannot authorize an incomplete full control set."
+  ],
+  "offline_audit": {
+    "b3_source_commit": "0f9433d",
+    "baseline_ranges_and_post_times_preserved": true,
+    "cases": 30,
+    "kind": "offline_input_and_preservation_audit_not_model_performance",
+    "max_catalog_ids": 17,
+    "max_input_bytes": 10500,
+    "model_calls": 0,
+    "observations_checked": 395,
+    "old_B2_and_B3_v1_artifact_hashes_unchanged": true,
+    "original_citations_preserved": true,
+    "same_view_records": true
+  },
+  "passed_control_verdicts": {
+    "negative_dependency_counterevidence": "contradicted",
+    "negative_normal_only": "insufficient",
+    "positive_cross_source": "supported"
+  },
+  "pilot_model_requests": 0,
+  "pilot_scores_available": false,
+  "policy_sha256": "db5910c829b8649e40cdf87a99ac5a0d67dcc4a0cd0bbd30b3ee3a8195e7598b",
+  "policy_version": "b3-operational-support-v2",
+  "proceed_to_pilot": false,
+  "provider_http_500_errors": 2,
+  "reason": "The convergent-metrics positive control returned HTTP 500 in both separately preserved attempts. All other control types passed; full pilot remains unauthorized by the control gate.",
+  "request_attempts": 6,
+  "run_date": "2026-11-19",
+  "siva_source_commit": "0f9433d",
+  "tests_passed": 160
+}

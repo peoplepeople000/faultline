@@ -1,5 +1,13 @@
 # Experiment protocol and TA feedback response
 
+This document records the original data handoff protocol. Subsequent real B1/B2
+development runs and engineering iterations are documented in
+`b1_luna_pilot_report.md`, `b2_luna_pilot_report.md` and
+`b2_b3_luna_paired_pilot_report.md`. Statements below about no
+LLM runs describe that earlier handoff, not the current repository state. The
+frozen data split and corruption policies are unchanged; no held-out inference
+has been performed in these development runs.
+
 ## Frozen data design
 
 The pinned RE2-OB inventory has 90 incidents: five injected root services, six

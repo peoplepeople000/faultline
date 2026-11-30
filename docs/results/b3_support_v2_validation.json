@@ -1,0 +1,91 @@
+{
+  "kind": "v2_validation_and_capacity_status_not_performance",
+  "policy_version": "b3-operational-support-v2",
+  "implementation_commit": "95cfd9c",
+  "tests_passed": 155,
+  "offline_input_audit": {
+    "kind": "offline_input_validation_not_performance",
+    "source_commit": "95cfd9c",
+    "model_calls": 0,
+    "cases": 30,
+    "condition_counts": {
+      "clean": 10,
+      "missing_logs": 10,
+      "stale_metrics": 10
+    },
+    "source_and_original_b2_hashes_match": true,
+    "original_citations_preserved": true,
+    "all_records_match_same_condition_view": true,
+    "validated_observations": 395,
+    "baseline_minima_and_peak_times_preserved": true,
+    "no_runner_metadata_in_model_packet": true,
+    "max_input_bytes": 10500,
+    "max_catalog_ids": 17,
+    "input_token_estimate": 73997,
+    "encoding": "o200k_base_fallback_not_exact_provider_accounting",
+    "max_output_tokens_per_request": 800,
+    "input_estimate_plus_pilot_output_caps": 97997,
+    "note": "No model verdicts or human support labels inferred."
+  },
+  "control_attempts": [
+    {
+      "artifact": "outputs/b3-support-v2-controls/explicit_local_failure.json",
+      "status": "error",
+      "http_status": 429,
+      "model_reply_available": false,
+      "semantic_verdict_available": false,
+      "provider_error_code": null,
+      "provider_retry_after_seconds": null,
+      "provider_rate_limit_bucket": null
+    },
+    {
+      "artifact": "outputs/b3-support-v2-controls/explicit_local_failure_attempt2.json",
+      "status": "error",
+      "http_status": 429,
+      "model_reply_available": false,
+      "semantic_verdict_available": false,
+      "provider_error_code": "rate_limit_exceeded",
+      "provider_retry_after_seconds": 1728.0,
+      "provider_rate_limit_bucket": "requests"
+    },
+    {
+      "artifact": "outputs/b3-support-v2-controls-guarded-r2/explicit_local_failure_result.json",
+      "status": "error",
+      "http_status": 429,
+      "model_reply_available": false,
+      "semantic_verdict_available": false,
+      "provider_error_code": "rate_limit_exceeded",
+      "provider_retry_after_seconds": 23665.0,
+      "provider_rate_limit_bucket": "tokens"
+    },
+    {
+      "artifact": "outputs/b3-support-v2-controls-new-key-v1/explicit_local_failure.json",
+      "status": "error",
+      "http_status": 429,
+      "model_reply_available": false,
+      "semantic_verdict_available": false,
+      "provider_error_code": "rate_limit_exceeded",
+      "provider_retry_after_seconds": 23069.0,
+      "provider_rate_limit_bucket": "tokens",
+      "credential_replaced_locally_by_user": true
+    }
+  ],
+  "synthetic_control_attempts": 4,
+  "semantic_control_verdicts_received": 0,
+  "pilot_model_requests": 0,
+  "benchmark_scores_available": false,
+  "latest_capacity_blocker": {
+    "provider_http_status": 429,
+    "provider_error_code": "rate_limit_exceeded",
+    "bucket": "tokens",
+    "retry_after_seconds": 23069.0,
+    "earliest_retry_utc": "2026-11-19T14:12:08.589463+00:00",
+    "earliest_retry_new_york": "2026-11-19T09:12:08.589463-05:00",
+    "safe_retry_utc": "2026-11-19T14:13:08.589463+00:00"
+  },
+  "limitations": [
+    "Software/input validation is not measured model quality.",
+    "No v2 pilot inference or independent human adjudication is complete.",
+    "Source hashes, views and old results remain preserved."
+  ]
+}
