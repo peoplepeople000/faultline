@@ -1,0 +1,28 @@
+{
+  "all_entries_readback_verified": true,
+  "attempted_B3_requests": 360,
+  "branch": "feat/b3-source-comparison",
+  "bytes": 21716117,
+  "date": "2026-12-01",
+  "delivery_status": "local_only_user_requested_no_handoff_yet",
+  "evidence_warning": "This analysis bundle includes evaluator labels and outcomes; do not use it as a model prompt or claim blinded review.",
+  "files": 2215,
+  "invalid_B3_outputs": 2,
+  "invalid_rows_retained": true,
+  "kind": "verified_local_analysis_bundle_not_handed_off",
+  "new_Drive_uploads": 0,
+  "original_prepared_data_zip_sha256": "05ce64b32724d3863d7885ba127ec356329955ce7bc49c250f80bca69f784da5",
+  "path": "outputs/FAULTLINE_COMPLETED_EXPERIMENTS_v1.zip",
+  "planned_B3_requests": 360,
+  "remaining_for_Siva": [
+    "final comparison table",
+    "invalid-output treatment and uncertainty",
+    "grounding review",
+    "failure analysis"
+  ],
+  "sha256": "77e1f13fa6f499505e540fe594736503ef6858a68b2bd5cb0814faab9ad430a5",
+  "source_policy": "b3-common-source-policy-v3",
+  "teammate_messages_sent": 0,
+  "tests_passed": 211,
+  "valid_B3_outputs": 358
+}
