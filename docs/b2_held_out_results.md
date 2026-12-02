@@ -101,7 +101,29 @@ passed archive readback/hash checks. Exact ZIP hashes are recorded in
 
 Each ZIP includes `TRANSFER_MANIFEST.json`; source hashes and readback validation
 are recorded in `outputs/held-out-transfer-validation-v1.json`. Raw artifacts
-remain local and Git-ignored; no new Drive upload or teammate message was sent.
+remain Git-ignored. The verified handoff is now in the existing
+[Final Project Drive folder](https://drive.google.com/drive/folders/1cIfQMaMdZGxmyU2kPX-HIxpHnSLSDXIv):
+
+- [B2 handoff ZIP](https://drive.google.com/file/d/1smWWEEtplWgX06P6Rn2U8oJzcGqDggWj/view?usp=drivesdk)
+- [Complete prepared-data ZIP](https://drive.google.com/file/d/1CdaS3WiMDUtUch_jzIJAwf3Jq1Ih5Ch3/view?usp=drivesdk)
+- [Start-here README](https://drive.google.com/file/d/138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA/view?usp=drivesdk)
+
+Max uploaded the complete data ZIP directly after the connector's size limit
+blocked it. The unused split uploads/restore helper were moved to recoverable
+Trash. Use the two complete ZIPs above; no restore script is needed. Folder
+membership, names and byte sizes were checked against local files. Local archive
+hash verification and cloud metadata readback are recorded separately in
+`docs/results/siva_held_out_drive_handoff.json`; no remote checksum claim is made.
+
+Exclude the root-level `TRANSFER_MANIFEST.json` when extracting each ZIP to avoid
+a same-name prompt; the inventory can still be inspected inside each archive:
+
+```bash
+unzip -n /path/to/faultline-b2-held-out-v1-handoff.zip -x TRANSFER_MANIFEST.json
+unzip -n /path/to/faultline-held-out-prepared-v1.zip -x TRANSFER_MANIFEST.json
+```
+
+The teammate chat message is a draft for Max to send; no message was sent automatically.
 
 Siva should freeze the common decision policy, metrics-only/full-source filtering
 and positive/negative controls, then supply the code branch. Both settings must

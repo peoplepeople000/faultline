@@ -1,0 +1,50 @@
+{
+  "branch": "feat/held-out-b2-readiness",
+  "checked_code_commit": "4891996",
+  "communication": "Chat handoff drafted for user to send; no teammate message sent.",
+  "date": "2026-12-01",
+  "files": [
+    {
+      "bytes": 10363491,
+      "id": "1smWWEEtplWgX06P6Rn2U8oJzcGqDggWj",
+      "local_sha256": "cb2119fe2a64bfeace52a4f9895fcfe0c189b696feea63ff719201d436c36a37",
+      "name": "faultline-b2-held-out-v1-handoff.zip",
+      "uploaded_by": "assistant",
+      "url": "https://drive.google.com/file/d/1smWWEEtplWgX06P6Rn2U8oJzcGqDggWj/view?usp=drivesdk"
+    },
+    {
+      "bytes": 849038470,
+      "id": "1CdaS3WiMDUtUch_jzIJAwf3Jq1Ih5Ch3",
+      "local_sha256": "05ce64b32724d3863d7885ba127ec356329955ce7bc49c250f80bca69f784da5",
+      "name": "faultline-held-out-prepared-v1.zip",
+      "uploaded_by": "user",
+      "url": "https://drive.google.com/file/d/1CdaS3WiMDUtUch_jzIJAwf3Jq1Ih5Ch3/view?usp=drivesdk"
+    },
+    {
+      "bytes": 3053,
+      "id": "138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA",
+      "local_sha256": "94ba57062ffba76afa3fc7084619b342441650171c2a555b3e50055feffba7c6",
+      "name": "SIVA_HELD_OUT_HANDOFF_README.txt",
+      "uploaded_by": "assistant",
+      "url": "https://drive.google.com/file/d/138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA/view?usp=drivesdk"
+    }
+  ],
+  "folder": {
+    "id": "1cIfQMaMdZGxmyU2kPX-HIxpHnSLSDXIv",
+    "url": "https://drive.google.com/drive/folders/1cIfQMaMdZGxmyU2kPX-HIxpHnSLSDXIv"
+  },
+  "kind": "verified_Drive_handoff_for_Siva",
+  "pending": "Siva supplies common-policy source settings and development controls; Max then integrates/runs paired held-out B3.",
+  "verification": {
+    "B2_request_attempts": 882,
+    "B2_successful": 180,
+    "blank_grounding_review_rows": 180,
+    "caches_validated": 180,
+    "cloud_folder_membership_names_sizes_checked": true,
+    "local_original_zip_hashes_match": true,
+    "remote_content_checksum_verified": false,
+    "temporary_split_uploads_removed_to_recoverable_trash": 7,
+    "tests_passed": 183,
+    "transfer_format": "two_complete_ZIPs_plus_README"
+  }
+}
