@@ -209,15 +209,16 @@ def run_batch(*, config, plan, prepared, output, selection, execute, client, res
     prepared, output = Path(prepared), Path(output)
     rates = config['pricing_usd_per_million']
     with Progress(output, config, plan, resume=resume) as store:
+        # Check every completed cache before starting any remaining case.
+        for old in store.artifacts.values():
+            if old['status'] == 'ok':
+                expected = cache_record(old, config, prepared)
+                path = output / 'b2_cache' / (old['run_id'] + '.json')
+                if path.exists() and json.loads(path.read_text()) != expected:
+                    raise ValueError('Completed B2 cache was changed')
+                if not path.exists(): atomic_json(path, expected)
         for run in plan['runs']:
-            old = store.artifacts[run['run_id']]
-            if old['status'] in TERMINAL:
-                if old['status'] == 'ok':
-                    expected = cache_record(old, config, prepared)
-                    path = output / 'b2_cache' / (run['run_id'] + '.json')
-                    if path.exists() and json.loads(path.read_text()) != expected:
-                        raise ValueError('Completed B2 cache was changed')
-                    if not path.exists(): atomic_json(path, expected)
+            if store.artifacts[run['run_id']]['status'] in TERMINAL:
                 continue
             artifact = store.base(run) | dict(status='pending', model_calls=0)
             store.save(artifact)
