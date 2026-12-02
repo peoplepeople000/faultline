@@ -38,12 +38,15 @@ Its integrity/readback audit is `outputs/jim-handoff-validation-2026-12-01.json`
 
 ## 2. Readiness gaps before inference
 
-| Gap | Finding on main | Action/owner |
+Findings below distinguish the original main snapshot from preparation completed
+on `feat/held-out-b2-readiness` (December 1). No new held-out inference has run.
+
+| Gap | Current finding | Action/owner |
 | --- | --- | --- |
-| Held-out telemetry | Local raw/prepared data contain only the 10 pilot incidents. ZIP contains no telemetry or prepared-data receipts. All 60 held-out incidents still need preparation here. | Ta-Chun: download pinned files and prepare separate views. |
+| Held-out telemetry | Ready locally: all 60 incidents prepared separately; all 180 conditions pass data replay and match Jim's B1 initial-summary hashes. | Ta-Chun: retain validation artifacts and receipts; transfer only when requested. |
 | Two verifier settings | No metrics-only source selector exists. Current v2 accepts only positive cross-source support or convergent metrics with a non-metric check. Removing logs/traces alone makes both routes impossible. | Siva: define and implement one common, meaningful decision policy for both source settings before freezing. |
 | Rejection-rule revision | Main still rejects the entire assessment if any active supporting metric lacks a qualifying comparison. The same check also blocked one review-insufficient case. | Siva: test any eligibility annotation/filter/reassessment fix on development data; do not simply delete the guard based on the four positives. |
-| B2 capacity/recovery | B3 has a 429 circuit breaker, but B2 does not preserve the corresponding structured HTTP diagnostic or stop later cases. Neither runner has a supported resume CLI. | Ta-Chun: add minimal stop/checkpoint/attempt accounting before a long run; test without changing B2's diagnostic behavior. |
+| B2 capacity/recovery | B2 now stops on HTTP 429, saves per-request/tool checkpoints, and supports explicit `--resume` for untouched cases. Started failures remain errors. B3 recovery still needs review for the eventual two-arm runner. | Ta-Chun: use the frozen B2 policy and retain all failures; see `docs/b2_implementation.md`. |
 | Final table | Strict paired scoring rejects B1's nine failures and accepts only system labels B1/B2/B3. Two B3 variants cannot simply be concatenated as duplicate B3 rows. | Ta-Chun: score each paired arm separately and aggregate a provenance-checked comparison; keep B1 contextual and report its raw/validated results explicitly. |
 
 ## 3. Stage A: acquire and validate data (Ta-Chun, can start first)
@@ -66,10 +69,9 @@ Its integrity/readback audit is `outputs/jim-handoff-validation-2026-12-01.json`
    each B1-compatible initial summary and compare its hash with Jim's corresponding
    B1 artifact for all 180 pairs. This is an input-equivalence check, not tuning
    against held-out answers. Stop and resolve provenance mismatches before calls.
-5. Produce all 180 B2 input previews with no API key/calls. The downloader already
-   supports case lists; `verify_handoff.py` currently supports only pilot/all, so
-   add an explicit held-out validation path rather than claiming its existing
-   CLI validates a selection it does not accept.
+5. Produce all 180 B2 input previews with no API key/calls. The downloader and
+   `verify_handoff.py` now both accept `--selection held_out`. This selection
+   preserves the manifest's existing split; no new split is generated.
 
 ## 4. Stage B: operational preflight and one B2 run (Ta-Chun)
 
@@ -102,8 +104,12 @@ faultline b2 --selection held_out --prepared data/prepared-held-out-v1 \
   --execute --output outputs/b2-luna-held-out-v1
 ```
 
-This is the intended diagnostic recipe; operational stop/recovery additions need
-their own tested version before execution. The current pilot shell script hardcodes
+This diagnostic recipe now has a tested, versioned operational policy. A 429
+stops the batch without automatic retries. After the saved cooldown expires,
+repeat the identical command with `--resume` to continue untouched cases only.
+The failed case remains an error, so a resumed batch can still be incomplete for
+strict paired scoring. Preview and execute are different frozen configurations:
+use a new output directory for the real run. The pilot shell script hardcodes
 `--selection pilot`, so it cannot be used unchanged for this run. Recorded prices
 are the project's existing simplified estimates, not verified current invoices.
 
@@ -198,3 +204,34 @@ roughly 936 B2 requests plus 360 verifier requests. The B2 hard cap is 1,440
 requests for 180 observations. These are workload estimates, not capacity or
 wall-time guarantees; preflight access on development examples and reserve time
 for data/provenance checks before committing the full held-out batch.
+
+## 8. Preparation checkpoint (December 1, 2026)
+
+The preparation branch starts at `0bc508d` plus planning commit `000bf9f`.
+Implementation is split into `2627914` (data selection), `acf4d61` (request-level
+checkpoints/safe HTTP metadata), `43be49a` (durable store), and `7ac573f` (CLI
+integration and recovery scenarios). No dependency was added; the process lock
+uses the POSIX standard-library `fcntl` available on this macOS environment.
+
+Local private artifacts:
+
+- Prepared data: `data/prepared-held-out-v1`; raw source: `data/raw`.
+- Full replay: `outputs/held-out-data-validation-v1.json`, with 60 incidents and
+  180 conditions passing source checksums, receipts, normalization, deterministic
+  corruption replay, unchanged non-target data, evidence lookup and metadata checks.
+- Input equivalence: `outputs/held-out-b1-input-match-v1.json`, 180/180 initial
+  summary hashes identical to Jim's saved B1 packets.
+- End-to-end preview: `outputs/b2-held-out-preview-readiness-v1/`, using the exact
+  recipe above without `--execute`: 180/180 completed, zero failures and zero
+  model calls. All summaries match Jim's B1. An actual `--resume` pass retained
+  all 363 completed case/seal/config/plan/result files byte-for-byte. This is input
+  validation, not B2 predictions.
+
+The complete offline test suite passes 175 tests. The checkpoint callback preserves
+the request messages, tool choices and decoding schema in the fixture comparison.
+
+The aggregate readiness record is `docs/results/held_out_readiness.json`.
+Raw telemetry, replies and transfer archives remain ignored by Git. Existing B1
+and pilot outputs are preserved. The remaining scientific dependency is Siva's
+common-policy source comparison and controls; operational readiness does not
+establish its validity or guarantee provider capacity for the full run.

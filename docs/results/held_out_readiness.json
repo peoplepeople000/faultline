@@ -1,0 +1,90 @@
+{
+  "base_main_commit": "0bc508d",
+  "branch": "feat/held-out-b2-readiness",
+  "data": {
+    "Jim_handoff_zip_sha256": "83927a8c3db61a7beef0ec3ab602145710e1431373c194d843f69c02603014af",
+    "all_initial_summary_hashes_match_Jim_B1": true,
+    "case_file_bytes": 622240333,
+    "conditions": [
+      "clean",
+      "missing_logs",
+      "stale_metrics"
+    ],
+    "downloaded_case_files": 240,
+    "incidents": 60,
+    "manifest_sha256": "019232d4418077957345b16c846790ddab4db44308f47415dbebe37c09f9431f",
+    "observations": 180,
+    "prepared": "data/prepared-held-out-v1",
+    "prepared_config_sha256": "1d0805c256f3f741bdf9e15156146769fff99fca6583a945c39adc0b36312173",
+    "raw": "data/raw",
+    "replay_checks": [
+      "source_checksums",
+      "index_row_counts",
+      "injection_timestamps",
+      "normalization_roundtrip",
+      "prepared_file_checksums",
+      "deterministic_perturbation_replay",
+      "non_target_data_unchanged",
+      "all_corruptions_have_effect",
+      "current_view_evidence_lookup",
+      "model_metadata_allowlist"
+    ],
+    "source_revision": "afeacb11bcc94dadfd1c8f483ee4377b2b8b614e"
+  },
+  "date": "2026-12-01",
+  "execution_policy": {
+    "automatic_retries": 0,
+    "checkpoint": "atomic_per_request_and_tool",
+    "completed_records": "immutable_sha256_seals",
+    "fallback_cooldown_seconds": 60,
+    "resume": "never_resample_started_cases",
+    "stop_on_http_429": true,
+    "version": "b2-durable-batch-v1"
+  },
+  "held_out_model_calls": 0,
+  "implementation_commit": "7ac573f",
+  "kind": "held_out_data_and_B2_operational_readiness_not_performance",
+  "offline_recovery_checks": [
+    "HTTP_429_stops_later_cases",
+    "provider_cooldown_blocks_early_resume",
+    "missing_retry_after_falls_back_to_60_seconds",
+    "resume_only_starts_untouched_cases",
+    "started_interruption_archived_and_retained_as_error",
+    "unknown_total_usage_not_invented",
+    "missing_final_artifact_and_cache_recovered_without_calls",
+    "changed_config_code_terminal_or_cache_rejected",
+    "concurrent_batch_owner_rejected",
+    "failed_atomic_replace_keeps_previous_file",
+    "checkpoint_callback_preserves_model_inputs"
+  ],
+  "preview": {
+    "diagnoses_generated": 0,
+    "directory": "outputs/b2-held-out-preview-readiness-v1",
+    "failures": 0,
+    "frozen_config_sha256": "f5e59dc9a23f525748c5efd55a2cf009fb6be972811836bde4de85b774029546",
+    "model_calls": 0,
+    "observations": 180,
+    "preserved_file_count": 363,
+    "resume_preserved_completed_files": true,
+    "usable_B3_caches": 0
+  },
+  "privacy": "Raw data, replies and archives stay local and Git-ignored; this report contains only aggregate validation metadata.",
+  "private_validation_artifacts": {
+    "outputs/held-out-b1-input-match-v1.json": "4e02e3b46222d4a190ef12a969d1fa3c5ba342c317f11ea373a63f2a7a8a9197",
+    "outputs/held-out-b2-preview-audit-v1.json": "9eb5c707bd0b16e1605041301951a98608e04dfafca27119ca7c81118a7c7306",
+    "outputs/held-out-data-validation-v1.json": "06c1d68cd76507dc2b627a177ad046aa0fde1ce3c0f6e915efc6be9b86f9b24e"
+  },
+  "remaining": [
+    "No live provider-capacity validation or new held-out B2/B3 inference performed.",
+    "Real execution must use a fresh directory; preview configuration cannot be resumed as execute.",
+    "Failed or interrupted B2 cases remain errors and do not create B3 caches; strict scoring may remain blocked.",
+    "Siva must freeze and validate the common verifier policy and both source settings before held-out B3.",
+    "Final held-out comparison table and grounding/failure analysis follow actual inference."
+  ],
+  "request_accounting": "Persisted request intents; an interruption can occur before the provider receives the request.",
+  "tests": {
+    "command": ".venv/bin/pytest -q",
+    "network_inference": false,
+    "passed": 175
+  }
+}
