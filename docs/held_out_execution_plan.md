@@ -5,6 +5,13 @@ not new benchmark results. No held-out model request was made while preparing it
 New implementation branches should start from this main revision or a reviewed
 descendant, preserving the merged Milestone 3 results.
 
+**Execution update (December 1):** B2 is now complete: 180/180 valid outputs,
+882 model requests, zero HTTP/rate-limit failures or retries, and 180 validated
+caches. The B1/B2 comparison and local ZIP handoff are documented in
+`docs/b2_held_out_results.md`. B3 held-out inference has not run: the user confirmed
+Siva has not yet supplied the common-policy metrics-only/full-source interface.
+The stages below retain the execution recipe and remaining acceptance criteria.
+
 ## 1. Handoff verified
 
 Jim added two reports after the merged Milestone 3 commit `aa22942`; agent and
@@ -39,15 +46,15 @@ Its integrity/readback audit is `outputs/jim-handoff-validation-2026-12-01.json`
 ## 2. Readiness gaps before inference
 
 Findings below distinguish the original main snapshot from preparation completed
-on `feat/held-out-b2-readiness` (December 1). No new held-out inference has run.
+on `feat/held-out-b2-readiness` (December 1). B2 inference is complete; B3 is pending.
 
 | Gap | Current finding | Action/owner |
 | --- | --- | --- |
 | Held-out telemetry | Ready locally: all 60 incidents prepared separately; all 180 conditions pass data replay and match Jim's B1 initial-summary hashes. | Ta-Chun: retain validation artifacts and receipts; transfer only when requested. |
 | Two verifier settings | No metrics-only source selector exists. Current v2 accepts only positive cross-source support or convergent metrics with a non-metric check. Removing logs/traces alone makes both routes impossible. | Siva: define and implement one common, meaningful decision policy for both source settings before freezing. |
 | Rejection-rule revision | Main still rejects the entire assessment if any active supporting metric lacks a qualifying comparison. The same check also blocked one review-insufficient case. | Siva: test any eligibility annotation/filter/reassessment fix on development data; do not simply delete the guard based on the four positives. |
-| B2 capacity/recovery | B2 now stops on HTTP 429, saves per-request/tool checkpoints, and supports explicit `--resume` for untouched cases. Started failures remain errors. B3 recovery still needs review for the eventual two-arm runner. | Ta-Chun: use the frozen B2 policy and retain all failures; see `docs/b2_implementation.md`. |
-| Final table | Strict paired scoring rejects B1's nine failures and accepts only system labels B1/B2/B3. Two B3 variants cannot simply be concatenated as duplicate B3 rows. | Ta-Chun: score each paired arm separately and aggregate a provenance-checked comparison; keep B1 contextual and report its raw/validated results explicitly. |
+| B2 capacity/recovery | B2 now stops on HTTP 429, saves per-request/tool checkpoints, and supports explicit `--resume` for untouched cases. The real 180-observation batch finished with no errors or retries. B3 recovery still needs review for the eventual two-arm runner. | Ta-Chun: B2 complete; preserve original caches. See `docs/b2_implementation.md`. |
+| Final table | Provenance-checked B1/B2 table is complete, with B1 raw/validated definitions separate. B3 rows remain explicitly pending; no source effect is claimed. | Ta-Chun: fill the two remaining arms after Siva's interface/controls are ready; score them separately. |
 
 ## 3. Stage A: acquire and validate data (Ta-Chun, can start first)
 
@@ -188,10 +195,10 @@ independent human review status and selection bias must stay explicit.
 
 ## 7. Immediate priorities and deliverables
 
-1. **Next implementation step:** data download/preparation and minimal tested B2
-   operational safeguards. These can proceed without waiting for Siva's final gate.
-2. **Before B2 calls:** 180 matching input previews and frozen diagnostic/failure
-   settings. Then produce one complete preserved B2 run/cache bundle.
+1. **Completed:** data preparation, 180 matching previews, tested B2 operational
+   safeguards, and one complete held-out B2 experiment with validated caches.
+2. **Completed:** B1/B2 descriptive comparison and local cache/prepared-data ZIP
+   handoff. See `docs/b2_held_out_results.md`; no B1/B2 rerun is needed.
 3. **Before B3 calls:** Siva's two-setting policy, common-rule fairness checks,
    development controls and 180-pair input preflight for both arms.
 4. **Final outputs:** held-out B2 bundle, two immutable B3 result bundles, paired
