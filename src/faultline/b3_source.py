@@ -15,7 +15,7 @@ from .contracts import Diagnosis
 from .model import ModelError
 from .telemetry import TelemetryView
 
-POLICY_VERSION = 'b3-common-source-policy-v1'
+POLICY_VERSION = 'b3-common-source-policy-v2'
 PACKET_VERSION = 'b3-common-metrics-added-sources-v1'
 ARMS = ('metrics_only', 'full_source')
 MAX_INPUT_BYTES = 14000
@@ -56,8 +56,15 @@ gap does not alone locate the delay. Do not claim all alternatives are excluded.
 
 positive_support_eligible_ids marks mechanical eligibility only, not truth.
 Only those IDs can be supporting_ids. Metrics without usable changed comparisons
-remain context/counterevidence and cannot be positive support. Choose actual
-informative signals; explain localization, cross_source_check (or limited source
+remain context/counterevidence and cannot be positive support.
+Use supporting_ids for the actual positive signals. Use checked_ids for context
+and comparisons, INCLUDING unchanged normal peers. counter_ids must be affirmative
+evidence AGAINST this candidate, such as a specifically failing dependency; normal
+peers, stable comparisons and evidence favoring the candidate are NOT counter_ids.
+Use alternative_ids only for positive evidence for another plausible root service,
+not merely normal peers checked. A supported verdict cannot have unresolved
+affirmative counterevidence. Choose actual informative signals; explain
+localization, cross_source_check (or limited source
 availability), alternative_check and limitations. Cite only supplied IDs and keep
 each explanation under 45 words. Use alternative_strength=not_established when
 no supplied alternative is established. Return the required JSON assessment.

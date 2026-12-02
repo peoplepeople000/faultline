@@ -76,3 +76,19 @@ comparison should pair accept/abstain transitions and retain all repetitions and
 conditions together when bootstrapping over groups. Record blocked wrong answers,
 withheld correct answers, remaining wrong accepts, support modes and incremental
 cost/latency; citation validity alone is not grounding.
+
+## Development log
+
+The first live control set (`outputs/b3-source-controls-v1`) stopped after its
+third request. Both source-removal/cross-source controls passed. In the positive
+metrics-only control, the raw judge said supported and described normal peers as
+supporting localization, but placed those same normal peer IDs in `counter_ids`.
+The unchanged conservative counterevidence guard therefore returned insufficient.
+No API/schema error occurred, and no benchmark inference was started.
+
+Common-source policy v2 clarifies the field roles: normal-peer comparisons belong
+in `checked_ids`; `counter_ids` is only affirmative evidence against the candidate,
+and `alternative_ids` needs positive evidence for a competing root. Gate logic,
+control fixtures, selection rules and numerical caps are unchanged. This is a
+development-only prompt revision, not a repair of saved judgments. Preserve v1
+controls and input previews; rebuild new snapshots and rerun the full control set.
