@@ -1,0 +1,23 @@
+{
+  "all_entries_readback_verified": true,
+  "analysis_status": "posthoc_supplement_separate_from_original_primary",
+  "bytes": 24479227,
+  "date": "2026-12-01",
+  "delivery_status": "local_only_no_handoff",
+  "files": 2609,
+  "kind": "verified_local_primary_plus_recovery_bundle",
+  "new_Drive_uploads": 0,
+  "new_calls": 4,
+  "path": "outputs/FAULTLINE_COMPLETED_EXPERIMENTS_v2.zip",
+  "primary_archive_v1_unchanged": true,
+  "primary_errors": 2,
+  "primary_valid_outputs": 358,
+  "secondary_valid_outputs": {
+    "full_source": 180,
+    "metrics_only": 180
+  },
+  "sha256": "32af89a9f94e3498889c9516bad8bd7bc4b52c4f9321dc7cc97085c24f2bdced",
+  "teammate_messages_sent": 0,
+  "tests_passed": 215,
+  "total_held_out_judge_calls": 364
+}

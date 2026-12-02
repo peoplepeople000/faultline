@@ -3,6 +3,12 @@
 Max completed the implementation, controls, integration and all planned inference before a single analysis handoff to Siva.
 This records execution/integrity, not the final source-effect or grounding analysis.
 
+**Completion follow-up:** The original results below remain unchanged. A
+separately frozen four-call post-hoc recovery supplement now provides 180/180
+valid pairs and complete strict secondary scores for both arms. See
+`docs/b3_completion_recovery_results.md`; it must not be relabeled as the
+original single-attempt experiment.
+
 | Source setting | Planned / attempted | Valid outputs | Invalid outputs | Strict paired scoring |
 | --- | ---: | ---: | ---: | --- |
 | metrics_only | 180 / 180 | 179 | 1 | blocked_without_exclusions |
