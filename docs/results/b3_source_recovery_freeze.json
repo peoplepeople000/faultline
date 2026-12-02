@@ -1,0 +1,78 @@
+{
+  "attempts": [
+    {
+      "b2_run_id": "r_c7bcb8f1b203e33054c8",
+      "b2_source_artifact_sha256": "6c9d4b28529dc3b49bf369bb569697a6a42e793f3bc6f9b86a6f5aea3238f1eb",
+      "condition": "clean",
+      "file_name": "01_metrics_only_r_b27dce0ffaeb36d8b1b4.json",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "preview_sha256": "2919541fc348708d6c36aec353bf39e816c7ac8ce8fe67326d7eb571e014b196",
+      "primary_artifact_sha256": "7c7f00e960a30ad2947d4a6b970f6ddbc5f3c7a63badf230fdb6621226a9c210",
+      "primary_status": "ok",
+      "run_id": "r_b27dce0ffaeb36d8b1b4",
+      "source_setting": "metrics_only"
+    },
+    {
+      "b2_run_id": "r_c7bcb8f1b203e33054c8",
+      "b2_source_artifact_sha256": "6c9d4b28529dc3b49bf369bb569697a6a42e793f3bc6f9b86a6f5aea3238f1eb",
+      "condition": "clean",
+      "file_name": "02_full_source_r_b27dce0ffaeb36d8b1b4.json",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "preview_sha256": "f5988240d592f39e9771a1aa886a4abdff0afe5bfb036da16d216a8b48539553",
+      "primary_artifact_sha256": "5a9731b7716d7ebd4ccd3bf21de218597558f4910f264f3b83e0e71abc37df07",
+      "primary_status": "error",
+      "run_id": "r_b27dce0ffaeb36d8b1b4",
+      "source_setting": "full_source"
+    },
+    {
+      "b2_run_id": "r_67665062d23961b01cc1",
+      "b2_source_artifact_sha256": "5d1799b7d0c2df1419d48aadb2fa0ece337eff4c27e8b48ddf0de88bda70a4c5",
+      "condition": "stale_metrics",
+      "file_name": "03_full_source_r_27405c92b21b38337180.json",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "preview_sha256": "6a5a364a7278f38a7e0fca66af492cf3a0fca0685fab1302d4938ef383f3fe99",
+      "primary_artifact_sha256": "d4ad7105889700b3aae27dff433756c665bccf4763496495fa470bcb8b310078",
+      "primary_status": "ok",
+      "run_id": "r_27405c92b21b38337180",
+      "source_setting": "full_source"
+    },
+    {
+      "b2_run_id": "r_67665062d23961b01cc1",
+      "b2_source_artifact_sha256": "5d1799b7d0c2df1419d48aadb2fa0ece337eff4c27e8b48ddf0de88bda70a4c5",
+      "condition": "stale_metrics",
+      "file_name": "04_metrics_only_r_27405c92b21b38337180.json",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "preview_sha256": "57a66f475ddc1fc56028b6501c63e05e91ac34c4b54f0d9af8480102babcbf44",
+      "primary_artifact_sha256": "e4b6d494344beaba42a730ab298b6718f7250e12d19ce1412f09b0cbbda4844d",
+      "primary_status": "error",
+      "run_id": "r_27405c92b21b38337180",
+      "source_setting": "metrics_only"
+    }
+  ],
+  "date": "2026-12-01",
+  "implementation_commit": "0aca125",
+  "kind": "pre_call_posthoc_recovery_freeze",
+  "max_calls": 4,
+  "max_output_tokens": 800,
+  "new_Drive_uploads": 0,
+  "plan_path": "outputs/b3-source-completion-recovery-v1/plan.json",
+  "plan_sha256": "ff31c03f92702220f6da4e7bc838105e4e905bb5bbcbbadec70690fb9b108bea",
+  "primary_tree_inventory_sha256": "78cf24d902f777be9774161c624a4ad0f14c958dd524fb51b35fa0b8ee5bcda9",
+  "protocol_commit": "83da124",
+  "recovery_code_sha256": "cc217d9b028a18e03150ad5c140d104548bbe1ee6e2bfc556bed2b01d852310c",
+  "recovery_requests_before_freeze": 0,
+  "selected_pairs": [
+    {
+      "condition": "clean",
+      "incident_id": "i_bf1694cec4ac1f8d"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_c2dd671c78fb3e27"
+    }
+  ],
+  "source_policy": "b3-common-source-policy-v3",
+  "status": "posthoc_supplement_not_replacement_of_primary",
+  "teammate_messages_sent": 0,
+  "tests_passed": 215
+}
