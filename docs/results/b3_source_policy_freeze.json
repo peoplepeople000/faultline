@@ -1,0 +1,82 @@
+{
+  "all_B2_implementation_hashes_unchanged": true,
+  "all_common_metric_packets_match": true,
+  "auditor_sha256": "06eac5125bfbe28784a24484a576419a1bc9a4a7780babbf34465efec867b014",
+  "controls_summary_sha256": "58e87a4571f55eb271d46ad1c8d3f972b9c85e4260a97b0faa153cf40d88817a",
+  "date": "2026-12-01",
+  "development_integrity_sha256": "8bec2796880521b570120e65543ffe7cb5be95c00813a90f4a3b7e2558206018",
+  "development_summary_sha256": {
+    "full_source": "1601374fdd0e17b5ed71b4d97f07598f927b30790fba829437fd0bcf50670108",
+    "metrics_only": "ed002c46eb29c6bbf938210be1bc4d08f67dd0be0ccfb4155002dd9d69d90c0e"
+  },
+  "do_not_tune_from_held_out_results": true,
+  "exact_same_input_pairs": 0,
+  "exposure": "B1/B2 held-out aggregate outcomes known; source-policy changes used synthetic controls and development incidents only.",
+  "frozen_at_utc": "2026-12-02T03:41:36.214993+00:00",
+  "full_source_pairs_trimmed_for_budget": 180,
+  "held_out_B3_model_calls_before_freeze": 0,
+  "held_out_input_bundle_sha256": "aa7420ec95d470b22b0bc8fbac7749a2b0caab5c395b41f00e9823cba682873b",
+  "held_out_packets": 360,
+  "held_out_pairs": 180,
+  "implementation_sha256": {
+    "b1.py": "7ab4fc1867747f71a81ab415751bdd80e1be6bf5f40113f6623635f810eddeac",
+    "b2_progress.py": "8aa65775466c10e6bcfcdade9a736f6c085ab9666b21c6e5f1633afc410064ef",
+    "b3.py": "1a41712cd8ef9283f29f0dde5a0135f8a1585a6f7320547633825a8b98299243",
+    "b3_cache.py": "f62bb400989974038fdd68c927d5c245e14848256d8b1abd4e7c2f2398f70111",
+    "b3_context_preview.py": "87da8a9165df75d7b12e4965c0aab41d97b81f157f6e841c23479c4936f535d4",
+    "b3_source.py": "3542e56b6145e597a963176f479c282427ef7c34dc6b4ac32270eca157d97dd5",
+    "b3_source_controls.py": "73a571cdf58f0c9c373ba6ae98b02b8cb153fd67c2e4bd661ab1a5b65968b835",
+    "b3_source_runner.py": "9cd97f127d11d12684c7515f62e03b0ede591d07ee3e0b4142c4af36c9df250d",
+    "b3_support.py": "db5910c829b8649e40cdf87a99ac5a0d67dcc4a0cd0bbd30b3ee3a8195e7598b",
+    "common.py": "415cd9ecc0f2715b6fcbdf288235afb1b5d5fb7e285b4ae80e2af7ec307ec102",
+    "contracts.py": "dc1c048dcd1c2d819621b20f086159452a7061ceb54648161be00c0a83cd79d8",
+    "evaluation.py": "2c3828b11f9eb251ae229e3bb7d91357a791cd0c33108fa3dbef248460e888fb",
+    "experiment.py": "4c6d4b826b898190837b85bc48156344bd0e0a162543477c01544346afef29db",
+    "model.py": "61aa6dacf965a0d57ab8a68fd4e9dcbfbd3e566ce8cf227e310ea3c1b2d2d7fd",
+    "telemetry.py": "e70fafee667746d9e08fa81c1343b4a6e7625a44a8a66fc7bf0d028c53079264",
+    "tools.py": "b01cf28d437bd5eaf08320cc542ff17d9b10024e90ae03e6d2d11053d54147f0"
+  },
+  "input_stats": {
+    "full_source": {
+      "bytes": {
+        "max": 11967,
+        "min": 10254
+      },
+      "evidence": {
+        "max": 23,
+        "min": 16
+      },
+      "nonmetric": {
+        "max": 12,
+        "min": 12
+      },
+      "positive": {
+        "max": 18,
+        "min": 13
+      }
+    },
+    "metrics_only": {
+      "bytes": {
+        "max": 7727,
+        "min": 6077
+      },
+      "evidence": {
+        "max": 11,
+        "min": 4
+      },
+      "nonmetric": {
+        "max": 0,
+        "min": 0
+      },
+      "positive": {
+        "max": 6,
+        "min": 3
+      }
+    }
+  },
+  "kind": "pre_inference_common_source_policy_freeze",
+  "pending": "Execute both held-out arms once, audit outputs, then provide one complete result bundle for Siva comparison and analysis.",
+  "policy_version": "b3-common-source-policy-v3",
+  "source_code_commit": "c1dac29",
+  "tests_passed": 211
+}
