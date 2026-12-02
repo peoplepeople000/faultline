@@ -1,4 +1,4 @@
-"""Compare complete original-decision audits on matched development cases."""
+"""Compare original-decision audits on a complete matched frozen selection."""
 import argparse
 import json
 from pathlib import Path
