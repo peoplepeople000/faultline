@@ -148,3 +148,42 @@ def test_failed_assessment_keeps_unknown_usage_and_safe_rate_limit_metadata():
     assert result['status'] == 'error' and result['provider_http_status'] == 429
     assert result['provider_retry_after_seconds'] == 120 and result['judge_calls'] == 1
     assert result['incremental_usage']['input_tokens'] is None and result['verdict'] == 'unverified'
+
+
+class ScriptedControls:
+    """A deterministic software fixture, not live semantic evaluation."""
+    def __init__(self):self.calls=0
+    def complete(self,messages,**kwargs):
+        self.calls+=1
+        packet=json.loads(messages[1]['content'])
+        assert 'expected_verdicts' not in packet and 'b2_claim' not in packet
+        if self.calls==2:
+            r=review(support_mode='cross_source',supporting_ids=['log-local','span-local'])
+        elif self.calls in (3,4):r=review()
+        else:r=review(verdict='insufficient',support_mode='none',supporting_ids=[])
+        return {'usage':{'prompt_tokens':100,'completion_tokens':30},'choices':[
+            {'finish_reason':'stop','message':{'content':json.dumps(r)}}]}
+
+
+def test_both_control_arms_must_pass_and_records_cannot_be_changed(prepared,tmp_path):
+    from faultline.b3_source_controls import run_controls,validate_controls
+    out=tmp_path/'controls';client=ScriptedControls()
+    result=run_controls(output=out,source_config={'inference':dict(model='fixture',base_url='http://localhost',
+        temperature=None,reasoning_effort=None),'pricing_usd_per_million':dict(input=1,output=2)},execute=True,client=client)
+    source=json.loads((out/'config.json').read_text())
+    config={'inference':source['model_settings']}
+    assert result['all_passed'] and result['passed']==8 and client.calls==8
+    assert validate_controls(out,config)
+    path=out/next(iter(result['artifact_sha256']));path.write_text('{}')
+    with pytest.raises(ValueError,match='artifact changed'):validate_controls(out,config)
+
+
+def test_control_failure_stops_later_source_calls(prepared,tmp_path):
+    from faultline.b3_source_controls import run_controls
+    class Broken:
+        calls=0
+        def complete(self,*args,**kwargs):self.calls+=1;raise ModelError('API HTTP status 429; no automatic retry')
+    judge=Broken();source={'inference':dict(model='fixture',base_url='http://localhost',temperature=None,reasoning_effort=None),
+                           'pricing_usd_per_million':dict(input=1,output=2)}
+    result=run_controls(output=tmp_path/'blocked',source_config=source,execute=True,client=judge)
+    assert judge.calls==1 and result['errors']==1 and result['not_run']==7 and not result['all_passed']
