@@ -12,6 +12,13 @@ caches. The B1/B2 comparison and local ZIP handoff are documented in
 Siva has not yet supplied the common-policy metrics-only/full-source interface.
 The stages below retain the execution recipe and remaining acceptance criteria.
 
+**Proposed ownership revision (December 1; awaiting Siva's agreement):** Max's
+front half is complete: B2/data preparation, the held-out B2 run, preserved
+candidates/evidence, B1/B2 table and verified Drive handoff. Siva is asked to own
+the remaining verifier implementation/integration, controls, both held-out B3
+arms, final comparison table, grounding review and failure analysis. Methodology
+and frozen B1/B2 artifacts are unchanged.
+
 ## 1. Handoff verified
 
 Jim added two reports after the merged Milestone 3 commit `aa22942`; agent and
@@ -54,7 +61,7 @@ on `feat/held-out-b2-readiness` (December 1). B2 inference is complete; B3 is pe
 | Two verifier settings | No metrics-only source selector exists. Current v2 accepts only positive cross-source support or convergent metrics with a non-metric check. Removing logs/traces alone makes both routes impossible. | Siva: define and implement one common, meaningful decision policy for both source settings before freezing. |
 | Rejection-rule revision | Main still rejects the entire assessment if any active supporting metric lacks a qualifying comparison. The same check also blocked one review-insufficient case. | Siva: test any eligibility annotation/filter/reassessment fix on development data; do not simply delete the guard based on the four positives. |
 | B2 capacity/recovery | B2 now stops on HTTP 429, saves per-request/tool checkpoints, and supports explicit `--resume` for untouched cases. The real 180-observation batch finished with no errors or retries. B3 recovery still needs review for the eventual two-arm runner. | Ta-Chun: B2 complete; preserve original caches. See `docs/b2_implementation.md`. |
-| Final table | Provenance-checked B1/B2 table is complete, with B1 raw/validated definitions separate. B3 rows remain explicitly pending; no source effect is claimed. | Ta-Chun: fill the two remaining arms after Siva's interface/controls are ready; score them separately. |
+| Final table | Provenance-checked B1/B2 table is complete, with B1 raw/validated definitions separate. B3 rows remain explicitly pending; no source effect is claimed. | Proposed Siva handoff: integrate/run the two arms after controls pass, score separately, and complete the table. |
 
 ## 3. Stage A: acquire and validate data (Ta-Chun, can start first)
 
@@ -160,7 +167,7 @@ Main has no source-arm CLI today. Siva's reviewed interface must be integrated
 and dry-run before issuing commands for these arms; `--diagnostic-support` alone
 does not implement the requested two-setting experiment.
 
-## 6. Stage D: execute two B3 arms and compare (Ta-Chun + Siva)
+## 6. Stage D: execute two B3 arms and compare (proposed Siva ownership)
 
 After B2 and stage C are ready, preflight both source packets for all 180 pairs.
 Run each arm in a fresh directory against the same immutable B2 caches:
@@ -188,9 +195,11 @@ injections/conditions together; do not subtract confidence-interval endpoints
 from separate B3-minus-B2 reports. Report costs incrementally and including B2;
 the reused B2 deployment cost is not new API spending for every arm.
 
-Siva owns grounding evaluation, interpretation of the two evidence modes, failure
-analysis and the proposed demo. Ta-Chun owns execution/provenance and the final
-comparison table. The AI-assisted 14-case review remains development evidence;
+The proposed revision asks Siva to own B3 integration/execution, its provenance,
+the final comparison table, grounding evaluation and failure analysis. Ta-Chun's
+B2 execution/provenance and B1/B2 table are complete. Siva's agreement is still
+pending; this document does not record teammate acceptance. The AI-assisted
+14-case review remains development evidence;
 independent human review status and selection bias must stay explicit.
 
 ## 7. Immediate priorities and deliverables

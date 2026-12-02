@@ -21,9 +21,9 @@
       "url": "https://drive.google.com/file/d/1CdaS3WiMDUtUch_jzIJAwf3Jq1Ih5Ch3/view?usp=drivesdk"
     },
     {
-      "bytes": 3053,
+      "bytes": 3642,
       "id": "138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA",
-      "local_sha256": "94ba57062ffba76afa3fc7084619b342441650171c2a555b3e50055feffba7c6",
+      "local_sha256": "41563d201cfe9ce53494ad4aeffe60c6b694cea5f3933af9a9925b27d3da575e",
       "name": "SIVA_HELD_OUT_HANDOFF_README.txt",
       "uploaded_by": "assistant",
       "url": "https://drive.google.com/file/d/138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA/view?usp=drivesdk"
@@ -34,7 +34,23 @@
     "url": "https://drive.google.com/drive/folders/1cIfQMaMdZGxmyU2kPX-HIxpHnSLSDXIv"
   },
   "kind": "verified_Drive_handoff_for_Siva",
-  "pending": "Siva supplies common-policy source settings and development controls; Max then integrates/runs paired held-out B3.",
+  "pending": "Proposed: Siva owns verifier integration/controls, both held-out B3 runs, final comparison table and grounding/failure analysis; awaiting Siva agreement.",
+  "proposed_responsibilities": {
+    "Max_completed": [
+      "held-out B2",
+      "preserved candidates/evidence and validated caches",
+      "B1/B2 comparison",
+      "verified Drive handoff"
+    ],
+    "Siva_requested": [
+      "verifier implementation and integration",
+      "development controls and common-policy freeze",
+      "both held-out B3 arms",
+      "complete final comparison table",
+      "grounding review and failure analysis"
+    ],
+    "status": "requested_by_Max_awaiting_Siva_confirmation"
+  },
   "verification": {
     "B2_request_attempts": 882,
     "B2_successful": 180,

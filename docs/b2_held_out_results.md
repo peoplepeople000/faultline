@@ -125,14 +125,21 @@ unzip -n /path/to/faultline-held-out-prepared-v1.zip -x TRANSFER_MANIFEST.json
 
 The teammate chat message is a draft for Max to send; no message was sent automatically.
 
+**Proposed responsibility revision (December 1; awaiting Siva's agreement):**
+Max has completed B2, saved evidence/caches, the B1/B2 comparison and the verified
+data handoff. Siva is asked to own the remaining B3 work end to end: verifier
+implementation, integration, development controls, both held-out arms, completion
+of the final comparison table, grounding review and failure analysis. This replaces
+the earlier proposal to return B3 execution to Max after verifier development.
+
 Siva should freeze the common decision policy, metrics-only/full-source filtering
-and positive/negative controls, then supply the code branch. Both settings must
+and positive/negative controls before held-out inference. Both settings must
 reuse these exact B2 candidates and shared metric evidence. Remove or neutralize
 the log/trace-bearing B2 rationale in both judge prompts to avoid source leakage.
 The old v2 non-metric-source requirement cannot be used unchanged for metrics-only.
 See `docs/held_out_execution_plan.md` for the comparison constraints.
 
-After that interface is available, Ta-Chun can run the two B3 arms and fill the
-remaining table rows; Siva owns grounding review, source interpretation and failure
-analysis. No further B1 or B2 inference is needed for that comparison. The source
+Under this proposed handoff, Siva would integrate and run the two B3 arms and fill
+the remaining table rows, then review grounding, source effects and failures.
+No further B1 or B2 inference is needed for that comparison. The source
 effect and its group-bootstrap uncertainty must wait for those actual outputs.
