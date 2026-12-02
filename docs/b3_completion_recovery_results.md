@@ -52,5 +52,18 @@ denominator and group dependence in final uncertainty analysis.
 
 Technical recovery and compatible scoring inputs are now complete. Siva can
 focus on comparison, grounding and failure analysis without implementing a
-repair or rerunning model calls. New files remain local; no Drive handoff or
-teammate message has been sent.
+repair or rerunning model calls. On 2026-12-02, branch
+`feat/b3-source-comparison` was pushed and the verified
+`FAULTLINE_COMPLETED_EXPERIMENTS_v2.zip` bundle was uploaded to Final Project.
+The [live delivery README](https://drive.google.com/file/d/138mevfyc2lMjGQEoNGyIQxO8xhMn5CnA/view)
+contains the current download links and analysis responsibilities. No teammate
+message has been sent; the user can send the prepared chat handoff.
+
+For grounding the secondary comparison, follow each source row's
+`selected_source_artifact`, mapping its original local path to the recipient's
+repository root. The two replaced pairs require their selected recovery
+judgments; the original primary audit remains the record of the original study.
+The README inside the immutable ZIP predates transfer; the live README records
+delivery status. Bundle hashes and cloud checks are in
+`docs/results/b3_source_bundle_v2.json` and
+`docs/results/siva_held_out_drive_handoff.json`.
