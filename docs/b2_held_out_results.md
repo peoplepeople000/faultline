@@ -28,7 +28,7 @@ Provider model fields and original file hashes are saved in comparison.json; a s
 B1 uses direct JSON output; B2 can use strict service/citation decoding and multiple tool turns. This compares workflows and does not isolate a tool-only effect.
 Costs are the project’s configured token-rate estimates, not invoices; full usage is in the audit JSONs.
 
-B3 source settings and controls must be frozen by Siva before the two-arm comparison. Both arms must reuse these same B2 candidates.
+B3 implementation and both source-arm executions are now complete; see `docs/b3_source_execution.md`. The pending cells above preserve the earlier B1/B2-only table, not the current execution status. Siva's final comparison must include the two B3 invalid outputs explicitly.
 
 ## What the results show
 
@@ -125,21 +125,14 @@ unzip -n /path/to/faultline-held-out-prepared-v1.zip -x TRANSFER_MANIFEST.json
 
 The teammate chat message is a draft for Max to send; no message was sent automatically.
 
-**Proposed responsibility revision (December 1; awaiting Siva's agreement):**
-Max has completed B2, saved evidence/caches, the B1/B2 comparison and the verified
-data handoff. Siva is asked to own the remaining B3 work end to end: verifier
-implementation, integration, development controls, both held-out arms, completion
-of the final comparison table, grounding review and failure analysis. This replaces
-the earlier proposal to return B3 execution to Max after verifier development.
+**Latest division (December 1):** Max completed the common-source verifier,
+controls, integration and both 180-request held-out B3 arms before the final
+analysis handoff. Each arm has 179 valid judgments and one preserved completion
+error. All B1/B2 originals remain unchanged. See `docs/b3_source_execution.md` and
+`docs/b3_source_comparison_plan.md` on `feat/b3-source-comparison`.
 
-Siva should freeze the common decision policy, metrics-only/full-source filtering
-and positive/negative controls before held-out inference. Both settings must
-reuse these exact B2 candidates and shared metric evidence. Remove or neutralize
-the log/trace-bearing B2 rationale in both judge prompts to avoid source leakage.
-The old v2 non-metric-source requirement cannot be used unchanged for metrics-only.
-See `docs/held_out_execution_plan.md` for the comparison constraints.
-
-Under this proposed handoff, Siva would integrate and run the two B3 arms and fill
-the remaining table rows, then review grounding, source effects and failures.
-No further B1 or B2 inference is needed for that comparison. The source
-effect and its group-bootstrap uncertainty must wait for those actual outputs.
+Siva is asked to complete the final comparison table, source-effect uncertainty,
+invalid-output handling, grounding review and failure analysis. No new verifier
+branch or model run needs to return to Max. This supersedes the earlier proposed
+handoff of B3 implementation/execution to Siva. Invalid judgments must remain
+distinct from semantic abstentions and cannot be silently excluded.

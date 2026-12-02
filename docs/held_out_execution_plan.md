@@ -5,19 +5,19 @@ not new benchmark results. No held-out model request was made while preparing it
 New implementation branches should start from this main revision or a reviewed
 descendant, preserving the merged Milestone 3 results.
 
-**Execution update (December 1):** B2 is now complete: 180/180 valid outputs,
-882 model requests, zero HTTP/rate-limit failures or retries, and 180 validated
-caches. The B1/B2 comparison and local ZIP handoff are documented in
-`docs/b2_held_out_results.md`. B3 held-out inference has not run: the user confirmed
-Siva has not yet supplied the common-policy metrics-only/full-source interface.
-The stages below retain the execution recipe and remaining acceptance criteria.
+**Completed execution update (December 1):** B2 has 180/180 valid outputs and
+validated caches, with 882 requests and no retries. Max then implemented the
+common-source verifier, passed controls/development checks, froze the policy and
+completed both held-out B3 arms: 360 requests, 358 valid outputs and two preserved
+completion-length errors. See `docs/b3_source_execution.md` and the pre-inference
+freeze record; neither error was repaired, retried or removed.
 
-**Proposed ownership revision (December 1; awaiting Siva's agreement):** Max's
-front half is complete: B2/data preparation, the held-out B2 run, preserved
-candidates/evidence, B1/B2 table and verified Drive handoff. Siva is asked to own
-the remaining verifier implementation/integration, controls, both held-out B3
-arms, final comparison table, grounding review and failure analysis. Methodology
-and frozen B1/B2 artifacts are unchanged.
+**Current division:** Max completed implementation, integration, all planned
+B2/B3 inference and provenance/data-quality checks. Siva is asked to do the final
+comparison table, uncertainty/invalid-output treatment, grounding review and
+failure analysis. Earlier proposals to hand verifier development back and forth
+are superseded. No new verifier branch or B2/B3 run is needed for this frozen
+study. The stages below retain the design and interpretation constraints.
 
 ## 1. Handoff verified
 
@@ -53,15 +53,16 @@ Its integrity/readback audit is `outputs/jim-handoff-validation-2026-12-01.json`
 ## 2. Readiness gaps before inference
 
 Findings below distinguish the original main snapshot from preparation completed
-on `feat/held-out-b2-readiness` (December 1). B2 inference is complete; B3 is pending.
+on the preparation branch and final `feat/b3-source-comparison` implementation.
+All planned B2/B3 requests are complete; final comparative analysis is pending.
 
 | Gap | Current finding | Action/owner |
 | --- | --- | --- |
-| Held-out telemetry | Ready locally: all 60 incidents prepared separately; all 180 conditions pass data replay and match Jim's B1 initial-summary hashes. | Ta-Chun: retain validation artifacts and receipts; transfer only when requested. |
-| Two verifier settings | No metrics-only source selector exists. Current v2 accepts only positive cross-source support or convergent metrics with a non-metric check. Removing logs/traces alone makes both routes impossible. | Siva: define and implement one common, meaningful decision policy for both source settings before freezing. |
-| Rejection-rule revision | Main still rejects the entire assessment if any active supporting metric lacks a qualifying comparison. The same check also blocked one review-insufficient case. | Siva: test any eligibility annotation/filter/reassessment fix on development data; do not simply delete the guard based on the four positives. |
-| B2 capacity/recovery | B2 now stops on HTTP 429, saves per-request/tool checkpoints, and supports explicit `--resume` for untouched cases. The real 180-observation batch finished with no errors or retries. B3 recovery still needs review for the eventual two-arm runner. | Ta-Chun: B2 complete; preserve original caches. See `docs/b2_implementation.md`. |
-| Final table | Provenance-checked B1/B2 table is complete, with B1 raw/validated definitions separate. B3 rows remain explicitly pending; no source effect is claimed. | Proposed Siva handoff: integrate/run the two arms after controls pass, score separately, and complete the table. |
+| Held-out telemetry | All 60 incidents/180 conditions passed replay and match Jim's B1 initial summaries; the matching complete data ZIP is in Drive. | Completed by Max; preserve original receipts. |
+| Two verifier settings | Common-source v3 supports metrics-only and bounded added logs/traces with identical common metrics and decision rules. Both arms have 180 attempted judgments. | Completed by Max; Siva interprets the source effect. |
+| Rejection-rule revision | Positive IDs need usable changed comparisons; other metrics remain context. Raw/canonical citation lists and any deduplication are recorded separately. Rules were developed on controls/pilot and frozen before held-out. | Siva reviews causal adequacy; old v2 remains unchanged. |
+| Capacity/recovery | Both runners have tested checkpoints, no automatic retries and explicit untouched-case resume. No held-out HTTP errors occurred. Two B3 replies hit the output cap and remain errors. | Execution complete; Siva must retain/report invalid outputs. |
+| Final table | B1/B2 table and all B3 records are available. Both B3 strict scores are blocked by their single invalid row; no exclusions were made. | Siva: complete the four-variant comparison with explicit failure handling and uncertainty. |
 
 ## 3. Stage A: acquire and validate data (Ta-Chun, can start first)
 
@@ -163,11 +164,12 @@ entire metrics-only diagnostic pipeline with an entire multimodal pipeline.
   policy commit plus arm-specific prompt/schema/input hashes before inference.
   No selection based on B1 held-out individual outcomes or later B2/B3 scores.
 
-Main has no source-arm CLI today. Siva's reviewed interface must be integrated
-and dry-run before issuing commands for these arms; `--diagnostic-support` alone
-does not implement the requested two-setting experiment.
+The original main/v2 CLI lacked a source selector. The separately versioned
+`faultline.b3_source_runner` now implements both arms; `--diagnostic-support`
+alone still refers to the historical v2 experiment. See the common-source plan
+and execution report for the implemented interface and frozen inputs.
 
-## 6. Stage D: execute two B3 arms and compare (proposed Siva ownership)
+## 6. Stage D: completed execution by Max; comparison by Siva
 
 After B2 and stage C are ready, preflight both source packets for all 180 pairs.
 Run each arm in a fresh directory against the same immutable B2 caches:
@@ -195,11 +197,10 @@ injections/conditions together; do not subtract confidence-interval endpoints
 from separate B3-minus-B2 reports. Report costs incrementally and including B2;
 the reused B2 deployment cost is not new API spending for every arm.
 
-The proposed revision asks Siva to own B3 integration/execution, its provenance,
-the final comparison table, grounding evaluation and failure analysis. Ta-Chun's
-B2 execution/provenance and B1/B2 table are complete. Siva's agreement is still
-pending; this document does not record teammate acceptance. The AI-assisted
-14-case review remains development evidence;
+Max completed B3 integration/execution and its provenance checks. Siva is asked
+to own the final comparison table, grounding evaluation and failure analysis;
+this records Max's requested division, not a claim of teammate acceptance. The
+AI-assisted 14-case review remains development evidence;
 independent human review status and selection bias must stay explicit.
 
 ## 7. Immediate priorities and deliverables
@@ -208,12 +209,11 @@ independent human review status and selection bias must stay explicit.
    safeguards, and one complete held-out B2 experiment with validated caches.
 2. **Completed:** B1/B2 descriptive comparison and local cache/prepared-data ZIP
    handoff. See `docs/b2_held_out_results.md`; no B1/B2 rerun is needed.
-3. **Before B3 calls:** Siva's two-setting policy, common-rule fairness checks,
-   development controls and 180-pair input preflight for both arms.
-4. **Final outputs:** held-out B2 bundle, two immutable B3 result bundles, paired
-   source-effect table, separate B1 raw/validated reference, and Siva's grounding
-   and failure-analysis artifacts. Do not add models, datasets, UI or unrelated
-   agent features to this scope.
+3. **Completed:** common-source policy, controls, 60 development outputs,
+   360 frozen held-out packets, both 180-request B3 arms and output audits.
+4. **Remaining for Siva:** final source-effect comparison, explicit invalid-output
+   handling, uncertainty, grounding and failure analysis. All original outcomes
+   and the B1 raw/validated reference are in the completed experiment bundle.
 
 Planning scale: the pilot averaged 5.2 B2 model requests per observation, suggesting
 roughly 936 B2 requests plus 360 verifier requests. The B2 hard cap is 1,440
@@ -248,6 +248,6 @@ the request messages, tool choices and decoding schema in the fixture comparison
 
 The aggregate readiness record is `docs/results/held_out_readiness.json`.
 Raw telemetry, replies and transfer archives remain ignored by Git. Existing B1
-and pilot outputs are preserved. The remaining scientific dependency is Siva's
-common-policy source comparison and controls; operational readiness does not
-establish its validity or guarantee provider capacity for the full run.
+and pilot outputs are preserved. This section records the earlier preparation
+checkpoint; the common-source execution report supersedes its readiness status.
+Grounding and final source-effect interpretation remain pending.

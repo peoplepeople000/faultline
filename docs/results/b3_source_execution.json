@@ -1,0 +1,139 @@
+{
+  "actual_judge_request_intents": 360,
+  "all_B1_B2_source_files_unchanged": true,
+  "all_outputs_valid": false,
+  "all_planned_requests_completed": true,
+  "analysis_records_sha256": "1d6ce0fdb873b59275cb27a80574dac2bb3a104152e39a637bc0008feee18807",
+  "automatic_retries": 0,
+  "baseline_files_rechecked": 366,
+  "branch": "feat/b3-source-comparison",
+  "completed_at_utc": "2026-12-02T03:59:24.878271+00:00",
+  "condition_counts": {
+    "full_source": {
+      "clean": 60,
+      "missing_logs": 60,
+      "stale_metrics": 60
+    },
+    "metrics_only": {
+      "clean": 60,
+      "missing_logs": 60,
+      "stale_metrics": 60
+    }
+  },
+  "date": "2026-12-01",
+  "diagnostic_api_calls": 0,
+  "errors": [
+    {
+      "condition": "stale_metrics",
+      "error_type": "ValueError",
+      "failure_stage": "assessment_validation",
+      "finish_reason": "length",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "output_tokens": 800,
+      "provider_http_status": null,
+      "run_id": "r_27405c92b21b38337180",
+      "source_artifact": "outputs/b3-source-held-out-v3/metrics_only/r_27405c92b21b38337180.json",
+      "source_setting": "metrics_only"
+    },
+    {
+      "condition": "clean",
+      "error_type": "ValueError",
+      "failure_stage": "assessment_validation",
+      "finish_reason": "length",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "output_tokens": 800,
+      "provider_http_status": null,
+      "run_id": "r_b27dce0ffaeb36d8b1b4",
+      "source_artifact": "outputs/b3-source-held-out-v3/full_source/r_b27dce0ffaeb36d8b1b4.json",
+      "source_setting": "full_source"
+    }
+  ],
+  "integrity_sha256": "c2ff8b605aac835fbb8097e65292ca407a58d141dfa18b937f2cbb72eba1bcb0",
+  "kind": "completed_B3_source_requests_with_explicit_invalid_output_inventory",
+  "limitations": [
+    "All planned requests completed is not the same as all outputs valid.",
+    "Invalid replies remain errors, never valid abstentions or missing-row exclusions.",
+    "Strict scoring stays blocked for any arm with an error; no bypass or post-hoc repair was made.",
+    "Both arms condition on the same multimodal B2 candidate and identical common metrics.",
+    "B1 is contextual and retains nine original validation errors.",
+    "One judge call per arm; stochastic/model/backend variation remains possible.",
+    "Citation and provenance replay is not independent human evidence-support adjudication."
+  ],
+  "model_fields": [
+    "gpt-6-luna"
+  ],
+  "next_owner": "Siva: final comparison table, uncertainty/invalid-output handling, grounding review and failure analysis.",
+  "normalization_observations": 1,
+  "original_incidents": 60,
+  "planned_judge_requests": 360,
+  "policy_unchanged_after_freeze": true,
+  "policy_version": "b3-common-source-policy-v3",
+  "pre_inference_freeze_commit": "e555d8a",
+  "service_fault_groups": 20,
+  "shared_metric_inputs_identical_for_all_180_pairs": true,
+  "source_arms": {
+    "full_source": {
+      "actual_request_attempts": 180,
+      "blocked_until_utc": null,
+      "diagnostic_api_calls": 0,
+      "failures": 1,
+      "incremental_usage_totals": {
+        "estimated_cost_usd": 0.0877026,
+        "input_tokens": 590441,
+        "latency_seconds": 531.446124301001,
+        "output_tokens": 57317,
+        "tool_calls": 0
+      },
+      "mode": "execute",
+      "performance_results": true,
+      "policy_version": "b3-common-source-policy-v3",
+      "records": 180,
+      "scoring": "blocked_without_exclusions",
+      "selection": "held_out",
+      "source_setting": "full_source",
+      "state": "complete_with_errors",
+      "status_counts": {
+        "error": 1,
+        "ok": 179
+      },
+      "successful": 179
+    },
+    "metrics_only": {
+      "actual_request_attempts": 180,
+      "blocked_until_utc": null,
+      "diagnostic_api_calls": 0,
+      "failures": 1,
+      "incremental_usage_totals": {
+        "estimated_cost_usd": 0.057596800000000004,
+        "input_tokens": 303043,
+        "latency_seconds": 495.74758691724855,
+        "output_tokens": 54585,
+        "tool_calls": 0
+      },
+      "mode": "execute",
+      "performance_results": true,
+      "policy_version": "b3-common-source-policy-v3",
+      "records": 180,
+      "scoring": "blocked_without_exclusions",
+      "selection": "held_out",
+      "source_setting": "metrics_only",
+      "state": "complete_with_errors",
+      "status_counts": {
+        "error": 1,
+        "ok": 179
+      },
+      "successful": 179
+    }
+  },
+  "status_counts": {
+    "full_source": {
+      "error": 1,
+      "ok": 179
+    },
+    "metrics_only": {
+      "error": 1,
+      "ok": 179
+    }
+  },
+  "tests_passed": 211
+}
