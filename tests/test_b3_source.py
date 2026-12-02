@@ -187,3 +187,31 @@ def test_control_failure_stops_later_source_calls(prepared,tmp_path):
                            'pricing_usd_per_million':dict(input=1,output=2)}
     result=run_controls(output=tmp_path/'blocked',source_config=source,execute=True,client=judge)
     assert judge.calls==1 and result['errors']==1 and result['not_run']==7 and not result['all_passed']
+
+
+@pytest.mark.parametrize('length',[2,5])
+def test_duplicate_support_cannot_create_two_signals_or_evade_raw_list_limit(length):
+    c,_=control_pair('positive_convergent_metrics')
+    r=review(supporting_ids=['cpu']*length)
+    eligible=policy.eligible_support_ids(c['records'],c['summaries'],c['onset'])
+    if length>4:
+        with pytest.raises(ValueError,match='citation list'):
+            policy.parse_assessment(json.dumps(r),c['records'],eligible)
+    else:
+        parsed=policy.parse_assessment(json.dumps(r),c['records'],eligible)
+        assert parsed['supporting_ids']==['cpu']
+        assert policy.gate_assessment(parsed,c['records'],c['summaries'],'worker',c['onset'])[0]=='insufficient'
+
+
+def test_duplicate_context_ids_are_annotated_without_changing_raw_judgment():
+    c,pair=control_pair('positive_convergent_metrics')
+    raw=review(checked_ids=['other-cpu','other-latency','other-cpu'])
+    class Judge:
+        def complete(self,*args,**kwargs):
+            return {'usage':{'prompt_tokens':100,'completion_tokens':20},'choices':[
+                {'finish_reason':'stop','message':{'content':json.dumps(raw)}}]}
+    result=policy.assess(pair['metrics_only'],Diagnosis('worker',False),c['onset'],Judge(),b2_usage={},rates=[1,2])
+    assert result['status']=='ok' and result['verdict']=='supported'
+    assert result['raw_review']==raw and result['review']['checked_ids']==['other-cpu','other-latency']
+    assert result['review']['verdict']==raw['verdict']
+    assert result['citation_normalization']=={'checked_ids':{'raw_count':3,'unique_count':2}}

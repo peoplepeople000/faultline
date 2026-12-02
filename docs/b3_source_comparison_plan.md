@@ -92,3 +92,17 @@ and `alternative_ids` needs positive evidence for a competing root. Gate logic,
 control fixtures, selection rules and numerical caps are unchanged. This is a
 development-only prompt revision, not a repair of saved judgments. Preserve v1
 controls and input previews; rebuild new snapshots and rerun the full control set.
+
+The v2 control set passed 8/8. Its metrics-only development arm completed all
+30 attempts, with 29 valid outputs and one error: a four-element checked-ID list
+contained a duplicate ID. The provider finished normally with a valid schema;
+the old uniqueness parser rejected it, so scoring remained blocked and the
+full-source arm did not start. Preserve this run without repair or exclusions.
+
+Prospective common-source v3 treats citation arrays as sets, retaining raw
+assessment JSON and an explicit duplicate-removal annotation. Raw length limits,
+field types, ID membership and positive-support eligibility remain enforced;
+verdicts/explanations are unchanged. Unique support IDs are counted by the gate,
+so repeating one observation cannot create two signals. No evidence is invented
+and no model request is retried. New complete development runs are required,
+with the same gate, data selection and caps; no held-out inference has occurred.

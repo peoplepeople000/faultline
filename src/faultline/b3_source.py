@@ -1,5 +1,6 @@
 """Common-policy verification packets: metrics alone versus added logs/traces."""
 import copy
+import json
 import math
 import re
 from dataclasses import replace
@@ -15,7 +16,7 @@ from .contracts import Diagnosis
 from .model import ModelError
 from .telemetry import TelemetryView
 
-POLICY_VERSION = 'b3-common-source-policy-v2'
+POLICY_VERSION = 'b3-common-source-policy-v3'
 PACKET_VERSION = 'b3-common-metrics-added-sources-v1'
 ARMS = ('metrics_only', 'full_source')
 MAX_INPUT_BYTES = 14000
@@ -67,7 +68,8 @@ affirmative counterevidence. Choose actual informative signals; explain
 localization, cross_source_check (or limited source
 availability), alternative_check and limitations. Cite only supplied IDs and keep
 each explanation under 45 words. Use alternative_strength=not_established when
-no supplied alternative is established. Return the required JSON assessment.
+no supplied alternative is established. Each citation list is a set: do not
+repeat an ID within one list. Return the required JSON assessment.
 """
 
 
@@ -111,7 +113,18 @@ def response_format(ids, eligible):
 
 
 def parse_assessment(content, records, eligible):
-    review = parse_v2(content, records)
+    raw=json.loads(content)
+    canonical=copy.deepcopy(raw)
+    # Citation arrays denote sets. Do not invent evidence, change verdicts or
+    # permit an over-budget response; preserve the raw assessment at the caller.
+    if isinstance(canonical,dict):
+        for key in ('supporting_ids','checked_ids','counter_ids','alternative_ids'):
+            values=canonical.get(key)
+            if isinstance(values,list):
+                if len(values)>4 or any(not isinstance(eid,str) for eid in values):
+                    raise ValueError('Invalid citation list')
+                canonical[key]=list(dict.fromkeys(values))
+    review = parse_v2(serialize(canonical), records)
     if not set(review['supporting_ids']) <= set(eligible):
         raise ValueError('Positive citation lacks a supplied usable comparison or post-onset record')
     return review
@@ -290,9 +303,13 @@ def assess(preview, original, onset, client, *, b2_usage, rates, progress_callba
         choice = reply['choices'][0]
         if choice['finish_reason'] != 'stop' or choice['message'].get('refusal') or choice['message'].get('tool_calls'):
             raise ValueError('Incomplete assessment')
+        result['raw_review']=json.loads(choice['message']['content'])
         review = parse_assessment(choice['message']['content'], preview['record_catalog'],
                                    preview['positive_support_eligible_ids'])
         result['review'] = review
+        result['citation_normalization']={key:dict(raw_count=len(result['raw_review'][key]),unique_count=len(review[key]))
+            for key in ('supporting_ids','checked_ids','counter_ids','alternative_ids')
+            if result['raw_review'][key]!=review[key]}
         stage = 'support_gate'
         verdict, checks = gate_assessment(review, preview['record_catalog'], preview['summary_catalog'],
                                            original.top_service, onset)
