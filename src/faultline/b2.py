@@ -1,9 +1,13 @@
 """Bounded tool-using RCA agent, without a separate verification stage."""
 import json
+import copy
+import re
+from datetime import datetime, timezone
 from time import perf_counter
 from .b1 import SYSTEM_PROMPT, serialize, evidence_ids, parse_diagnosis
 from .common import digest
 from .tools import TOOL_SCHEMAS, TelemetryTools, collect_evidence_ids
+from .model import ModelError
 
 
 PROMPT_VERSION = 'b2-diagnosis-v1'
@@ -49,7 +53,8 @@ def request_bytes(messages, response_format=None):
 
 def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
              max_context_bytes=96000, max_total_input_bytes=384000,
-             max_tool_result_bytes=8000, max_output_tokens=1200, constrain_output=False):
+             max_tool_result_bytes=8000, max_output_tokens=1200, constrain_output=False,
+             progress_callback=None):
     for value in (max_model_calls, max_context_bytes, max_total_input_bytes, max_output_tokens):
         if type(value) is not int or value < 1:
             raise ValueError('Model and context budgets must be positive integers')
@@ -68,6 +73,19 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
     usage_complete = True
     used_call_ids = set()
     start = perf_counter()
+
+    def checkpoint(phase, *, in_flight=False, usage_pending=False):
+        if progress_callback is None:
+            return
+        snapshot = copy.deepcopy(result)
+        snapshot.update(status='pending', known_token_usage=dict(known),
+                        visible_evidence_ids=sorted(visible_ids), transcript_sha256=digest(serialize(messages)),
+                        checkpoint={'phase': phase, 'request_in_flight': in_flight})
+        snapshot['usage'].update(known if usage_complete and not in_flight and not usage_pending else
+                                 {'input_tokens': None, 'output_tokens': None})
+        snapshot['usage'].update(tool_calls=tools.calls, latency_seconds=perf_counter()-start)
+        progress_callback(snapshot)
+
     stage = 'context_budget'
     try:
         for turn in range(max_model_calls):
@@ -93,6 +111,7 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                 'messages_sha256': digest(serialize(messages)), 'tool_choice': 'none' if final else 'auto',
                 'response_format': response_format})
             stage = 'model_request'
+            checkpoint('before_model_request', in_flight=True)
             request_start = perf_counter()
             try:
                 extra = {'response_format': response_format} if response_format is not None else {}
@@ -105,6 +124,7 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                 result['model_requests'][-1]['latency_seconds'] = perf_counter()-request_start
             result['model_responses'].append(reply)
             result['raw_response'] = reply
+            checkpoint('model_reply_received', usage_pending=True)
             stage = 'provider_usage'
             if not isinstance(reply, dict) or not isinstance(reply.get('usage'), dict):
                 usage_complete = False
@@ -115,6 +135,7 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                     usage_complete = False
                     raise ValueError('Missing or invalid provider usage')
                 known[target] += value
+            checkpoint('provider_usage_validated')
             stage = 'model_protocol'
             choice = reply['choices'][0]
             message = choice['message']
@@ -167,11 +188,22 @@ def infer_b2(packet, view, client, *, max_model_calls=8, max_tool_calls=12,
                 result['tool_trajectory'].append({'model_call': turn+1, 'call_id': call['id'],
                     'name': function['name'], 'arguments': arguments, 'result': response,
                     'dispatched': tools.calls > before, 'latency_seconds': perf_counter()-tool_start})
+                checkpoint('tool_result_delivered')
         else:
             raise ValueError('No final diagnosis within model budget')
     except Exception as exc:
         result['error_type'] = type(exc).__name__
         result['failure_stage'] = stage
+        if isinstance(exc, ModelError):
+            match = re.fullmatch(r'API HTTP status ([1-5][0-9]{2}); no automatic retry', str(exc))
+            if match:
+                result.update(provider_http_status=int(match[1]),
+                              provider_error_at_utc=datetime.now(timezone.utc).isoformat())
+            for field, attribute in [('provider_error_code', 'provider_code'),
+                                     ('provider_retry_after_seconds', 'retry_after_seconds'),
+                                     ('provider_rate_limit_bucket', 'rate_limit_bucket')]:
+                if getattr(exc, attribute, None) is not None:
+                    result[field] = getattr(exc, attribute)
     finally:
         result['usage'].update(known if usage_complete else {'input_tokens': None, 'output_tokens': None})
         result['known_token_usage'] = known
