@@ -7,6 +7,8 @@ from faultline.b3_cache import load_cached_b2
 from faultline.b3_controls import build_controls
 from faultline.b1 import serialize
 from faultline.common import digest
+from faultline.contracts import Diagnosis
+from faultline.model import ModelError
 from test_b3_runner import cached
 
 
@@ -111,3 +113,38 @@ def test_empty_original_citations_do_not_prevent_a_valid_abstained_candidate_pac
     bound['cache']['diagnosis'].update(abstain=True, evidence_ids=[])
     pair = policy.prepare_source_pair(bound)
     assert all(p['ready_within_input_budget'] and p['original_b2_citation_ids'] == [] for p in pair.values())
+
+
+@pytest.mark.parametrize('original_abstain', [False, True])
+def test_assessment_preserves_reply_candidate_abstention_and_combined_usage(original_abstain):
+    c, pair = control_pair('positive_convergent_metrics')
+    class Judge:
+        def complete(self, messages, **kwargs):
+            assert kwargs['max_output_tokens'] == 800
+            return {'usage': {'prompt_tokens': 100, 'completion_tokens': 20}, 'choices': [
+                {'finish_reason': 'stop', 'message': {'content': json.dumps(review())}}]}
+    snapshots=[]
+    original = Diagnosis('worker', original_abstain, ['cpu'], 'Private earlier rationale.')
+    base = dict(input_tokens=200, output_tokens=40, tool_calls=3, estimated_cost_usd=.001, latency_seconds=2.)
+    result = policy.assess(pair['metrics_only'], original, c['onset'], Judge(), b2_usage=base,
+                           rates=[1, 2], progress_callback=snapshots.append)
+    assert result['status'] == 'ok' and result['verdict'] == 'supported'
+    assert result['diagnosis']['top_service'] == 'worker' and result['diagnosis']['abstain'] is original_abstain
+    assert result['usage']['input_tokens'] == 300 and result['usage']['tool_calls'] == 3
+    assert result['usage']['estimated_cost_usd'] == pytest.approx(.00114)
+    assert snapshots[0]['model_calls'] == 1 and snapshots[0]['incremental_usage']['input_tokens'] is None
+    assert 'judge_reply' in snapshots[1] and snapshots[1]['incremental_usage']['input_tokens'] is None
+    assert snapshots[2]['incremental_usage']['input_tokens'] == 100
+
+
+def test_failed_assessment_keeps_unknown_usage_and_safe_rate_limit_metadata():
+    c, pair = control_pair('positive_convergent_metrics')
+    class Limited:
+        def complete(self, *args, **kwargs):
+            raise ModelError('API HTTP status 429; no automatic retry', retry_after_seconds=120,
+                             provider_code='rate_limit_exceeded')
+    result = policy.assess(pair['metrics_only'], Diagnosis('worker', False), c['onset'], Limited(),
+                           b2_usage={}, rates=[1,2])
+    assert result['status'] == 'error' and result['provider_http_status'] == 429
+    assert result['provider_retry_after_seconds'] == 120 and result['judge_calls'] == 1
+    assert result['incremental_usage']['input_tokens'] is None and result['verdict'] == 'unverified'

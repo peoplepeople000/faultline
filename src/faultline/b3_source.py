@@ -1,6 +1,10 @@
 """Common-policy verification packets: metrics alone versus added logs/traces."""
 import copy
 import math
+import re
+from dataclasses import replace
+from datetime import datetime, timezone
+from time import perf_counter
 
 from .b1 import serialize
 from .b3 import _present
@@ -8,6 +12,7 @@ from .b3_context_preview import _bound_records, delivered_observations
 from .b3_support import _change, _compact, parse_assessment as parse_v2
 from .common import digest
 from .contracts import Diagnosis
+from .model import ModelError
 from .telemetry import TelemetryView
 
 POLICY_VERSION = 'b3-common-source-policy-v1'
@@ -223,3 +228,89 @@ def prepare_source_pair(bound):
                        window=[round((descriptor[k] - onset) / 1e6, 6) for k in ('window_start_us', 'window_end_us')],
                        records={eid: pool[eid] for eid in ids}, summaries=summaries,
                        original_ids=diagnosis.evidence_ids)
+
+
+def assess(preview, original, onset, client, *, b2_usage, rates, progress_callback=None):
+    """One judge call; preserve raw replies and gate-only invariants, never retry."""
+    if (not preview['ready_within_input_budget']
+            or preview['prompt_sha256'] != digest(serialize(preview['messages']))
+            or preview['response_format_sha256'] != digest(serialize(preview['response_format']))):
+        raise ValueError('Source packet changed or exceeds its frozen budget')
+    result = dict(status='error', policy_version=POLICY_VERSION, source_setting=preview['source_setting'],
+                  common_metric_packet_sha256=preview['common_metric_packet_sha256'],
+                  judge_messages=preview['messages'], judge_response_format=preview['response_format'],
+                  judge_prompt_sha256=preview['prompt_sha256'],
+                  judge_response_format_sha256=preview['response_format_sha256'],
+                  supplied_evidence_ids=list(preview['record_catalog']),
+                  positive_support_eligible_ids=preview['positive_support_eligible_ids'],
+                  model_calls=0, judge_calls=0, actual_request_attempts=0, verdict='unverified',
+                  b2_diagnosis=original.to_dict(), b2_usage=copy.deepcopy(b2_usage))
+    known = dict(input_tokens=0, output_tokens=0)
+    extra = dict(input_tokens=None, output_tokens=None, tool_calls=0, estimated_cost_usd=None, latency_seconds=0.)
+    start = perf_counter(); verdict, checks = 'unverified', []; complete_usage = False
+
+    def usage():
+        result['known_token_usage'] = dict(known)
+        result['incremental_usage'] = dict(extra, latency_seconds=perf_counter() - start)
+        result['usage'] = {k: None if v is None or b2_usage.get(k) is None else b2_usage[k] + v
+                           for k, v in result['incremental_usage'].items()}
+
+    def checkpoint(phase, in_flight=False):
+        usage()
+        if progress_callback:
+            progress_callback(copy.deepcopy(result | dict(status='pending', checkpoint={
+                'phase': phase, 'request_in_flight': in_flight})))
+
+    stage = 'model_request'
+    try:
+        result.update(model_calls=1, judge_calls=1, actual_request_attempts=1)
+        checkpoint('before_model_request', True)
+        reply = client.complete(preview['messages'], max_output_tokens=MAX_OUTPUT_TOKENS,
+                                response_format=preview['response_format'])
+        result['judge_reply'] = reply
+        checkpoint('model_reply_received')
+        stage = 'provider_usage'
+        for source, target in (('prompt_tokens', 'input_tokens'), ('completion_tokens', 'output_tokens')):
+            value = reply['usage'][source]
+            if type(value) is not int or value < 0:
+                raise ValueError('Invalid provider usage')
+            known[target] = value
+        extra.update(known); complete_usage = True
+        if all(r is not None for r in rates):
+            extra['estimated_cost_usd'] = (known['input_tokens'] * rates[0] + known['output_tokens'] * rates[1]) / 1e6
+        checkpoint('provider_usage_validated')
+        stage = 'assessment_validation'
+        choice = reply['choices'][0]
+        if choice['finish_reason'] != 'stop' or choice['message'].get('refusal') or choice['message'].get('tool_calls'):
+            raise ValueError('Incomplete assessment')
+        review = parse_assessment(choice['message']['content'], preview['record_catalog'],
+                                   preview['positive_support_eligible_ids'])
+        result['review'] = review
+        stage = 'support_gate'
+        verdict, checks = gate_assessment(review, preview['record_catalog'], preview['summary_catalog'],
+                                           original.top_service, onset)
+        result['status'] = 'ok'
+    except (ModelError, OSError, ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+        result.update(error_type=type(exc).__name__, failure_stage=stage)
+        if isinstance(exc, ModelError):
+            match = re.fullmatch(r'API HTTP status ([1-5][0-9]{2}); no automatic retry', str(exc))
+            if match:
+                result.update(provider_http_status=int(match[1]), provider_error_at_utc=datetime.now(timezone.utc).isoformat())
+            for name, attribute in (('provider_error_code', 'provider_code'),
+                                    ('provider_retry_after_seconds', 'retry_after_seconds'),
+                                    ('provider_rate_limit_bucket', 'rate_limit_bucket')):
+                if getattr(exc, attribute, None) is not None: result[name] = getattr(exc, attribute)
+    finally:
+        if not complete_usage:
+            extra.update(input_tokens=None, output_tokens=None, estimated_cost_usd=None)
+        usage()
+    review = result.get('review', {})
+    accept = result['status'] == 'ok' and verdict == 'supported' and not original.abstain
+    diagnosis = replace(original, abstain=not accept,
+                        evidence_ids=list(dict.fromkeys(review.get('supporting_ids', []) + review.get('checked_ids', [])))
+                        if accept else original.evidence_ids,
+                        explanation=verdict + ': ' + review.get('localization', 'Verification failed.'))
+    result.update(diagnosis=diagnosis.to_dict(), verdict=verdict, decision='accept' if accept else 'abstain',
+                  support_mode=review.get('support_mode', 'none'), semantic_gate_checks=checks,
+                  upstream_abstention_retained=original.abstain)
+    return result
