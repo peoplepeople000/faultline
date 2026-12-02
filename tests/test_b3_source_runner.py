@@ -103,3 +103,26 @@ def test_held_out_development_gate_rejects_small_fixture_as_full_pilot(ready,tmp
         run_arm(**ready,arm=arm,output=tmp_path/arm,execute=True,client=Insufficient())
     with pytest.raises(ValueError,match='30-view'):
         validate_development(tmp_path,json.loads((cached/'config.json').read_text()))
+
+
+def test_audit_replays_both_arms_and_keeps_human_judgments_blank(ready,tmp_path):
+    import csv
+    from faultline.b3_source_audit import audit
+    for arm in ('metrics_only','full_source'):
+        run_arm(**ready,arm=arm,output=tmp_path/arm,execute=True,client=Insufficient())
+    out=tmp_path/'audit'
+    summary=audit(inputs=ready['inputs'],runs=tmp_path,output=out)
+    assert summary['all_complete_valid'] and summary['records']==6 and summary['actual_judge_request_intents']==6
+    assert summary['same_candidate_and_metric_inputs']
+    with (out/'grounding_review.csv').open() as f:rows=list(csv.DictReader(f))
+    assert len(rows)==6 and all(r['reviewer']==r['support_judgment']==r['failure_reason']=='' for r in rows)
+
+
+def test_audit_rejects_modified_completed_response(ready,tmp_path):
+    from faultline.b3_source_audit import audit
+    for arm in ('metrics_only','full_source'):
+        run_arm(**ready,arm=arm,output=tmp_path/arm,execute=True,client=Insufficient())
+    path=next((tmp_path/'metrics_only').glob('r_*.json'));row=json.loads(path.read_text())
+    row['judge_reply']['choices'][0]['message']['content']='changed';path.write_text(json.dumps(row))
+    with pytest.raises(ValueError,match='immutable completion'):
+        audit(inputs=ready['inputs'],runs=tmp_path,output=tmp_path/'bad-audit')
