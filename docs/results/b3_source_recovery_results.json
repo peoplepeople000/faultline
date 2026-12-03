@@ -1,0 +1,97 @@
+{
+  "analysis_classification": "posthoc_supplement_not_replacement_of_primary",
+  "date": "2026-12-01",
+  "kind": "posthoc_paired_completion_recovery_results",
+  "new_Drive_uploads": 0,
+  "original_valid_partner_decision_changes": [],
+  "plan_sha256": "ff31c03f92702220f6da4e7bc838105e4e905bb5bbcbbadec70690fb9b108bea",
+  "primary_complete_matched_pairs": 178,
+  "primary_error_rate_per_arm": 0.005555555555555556,
+  "primary_errors": 2,
+  "primary_requests": 360,
+  "primary_tree_unchanged": true,
+  "primary_valid_outputs": 358,
+  "recovery_calls": [
+    {
+      "condition": "clean",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "new_decision": "abstain",
+      "new_status": "ok",
+      "new_verdict": "insufficient",
+      "original_status": "ok",
+      "output_tokens": 309,
+      "run_id": "r_b27dce0ffaeb36d8b1b4",
+      "same_messages_and_schema": true,
+      "source_setting": "metrics_only"
+    },
+    {
+      "condition": "clean",
+      "incident_id": "i_bf1694cec4ac1f8d",
+      "new_decision": "abstain",
+      "new_status": "ok",
+      "new_verdict": "insufficient",
+      "original_status": "error",
+      "output_tokens": 309,
+      "run_id": "r_b27dce0ffaeb36d8b1b4",
+      "same_messages_and_schema": true,
+      "source_setting": "full_source"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "new_decision": "abstain",
+      "new_status": "ok",
+      "new_verdict": "insufficient",
+      "original_status": "ok",
+      "output_tokens": 362,
+      "run_id": "r_27405c92b21b38337180",
+      "same_messages_and_schema": true,
+      "source_setting": "full_source"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_c2dd671c78fb3e27",
+      "new_decision": "accept",
+      "new_status": "ok",
+      "new_verdict": "supported",
+      "original_status": "error",
+      "output_tokens": 322,
+      "run_id": "r_27405c92b21b38337180",
+      "same_messages_and_schema": true,
+      "source_setting": "metrics_only"
+    }
+  ],
+  "recovery_requests": 4,
+  "recovery_usage": {
+    "estimated_cost_usd": 0.0016581,
+    "input_tokens": 10071,
+    "latency_seconds": 14.026977707981132,
+    "output_tokens": 1302
+  },
+  "recovery_valid_outputs": 4,
+  "result_directory": "outputs/b3-source-completion-recovery-v1",
+  "same_inputs_model_schema_gate_and_800_token_cap": true,
+  "secondary_scoring": {
+    "full_source": "complete",
+    "metrics_only": "complete"
+  },
+  "secondary_summary_sha256": "6027f5f6ba73de67cebdbe52977d4e15217540b3b28874f95be01c54ed58d1b8",
+  "secondary_valid_outputs": {
+    "full_source": 180,
+    "metrics_only": 180
+  },
+  "selected_pairs": [
+    {
+      "condition": "clean",
+      "incident_id": "i_bf1694cec4ac1f8d"
+    },
+    {
+      "condition": "stale_metrics",
+      "incident_id": "i_c2dd671c78fb3e27"
+    }
+  ],
+  "teammate_messages_sent": 0,
+  "tests_passed": 215,
+  "total_held_out_judge_requests": 364,
+  "workflow_cost_includes_original_and_new_judgments_B2_once": true
+}

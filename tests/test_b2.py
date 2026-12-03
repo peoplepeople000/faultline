@@ -155,3 +155,49 @@ def test_large_citation_enums_are_chunked(case):
     schema = diagnosis_format(packet, {f'e_{i:024x}' for i in range(500)})
     branches = schema['json_schema']['schema']['properties']['evidence_ids']['items']['anyOf']
     assert len(branches) == 3 and all(len(b['enum']) <= 200 for b in branches)
+
+
+def test_rate_limit_preserves_only_safe_diagnostics_and_known_partial_usage(case):
+    from faultline.model import ModelError
+    class Limited:
+        calls = 0
+        def complete(self, *args, **kwargs):
+            self.calls += 1
+            if self.calls == 1: return reply(calls=[query()])
+            raise ModelError('API HTTP status 429; no automatic retry', provider_code='rate_limit_exceeded',
+                             retry_after_seconds=120, rate_limit_bucket='tokens')
+    snapshots=[]; view=TelemetryView(case); client=Limited()
+    result=infer_b2(build_summary(view),view,client,progress_callback=snapshots.append)
+    assert client.calls == 2 and result['provider_http_status'] == 429
+    assert result['provider_retry_after_seconds'] == 120 and result['provider_rate_limit_bucket'] == 'tokens'
+    assert result['usage']['input_tokens'] is None and result['known_token_usage']['input_tokens'] == 100
+    assert snapshots[-1]['checkpoint'] == {'phase':'before_model_request','request_in_flight':True}
+    assert snapshots[-1]['model_calls'] == 2 and len(snapshots[-1]['model_responses']) == 1
+    assert snapshots[-1]['messages'][-1]['role'] == 'tool'
+
+
+def test_checkpoints_do_not_change_messages_tool_choices_or_schema(case):
+    import copy
+    view=TelemetryView(case); packet=build_summary(view); eid=sorted(evidence_ids(packet))[0]
+    class Recorder:
+        def __init__(self): self.requests=[]
+        def complete(self,messages,**kwargs):
+            self.requests.append(copy.deepcopy((messages,kwargs)))
+            return reply(diagnosis(eid))
+    first,second=Recorder(),Recorder(); snapshots=[]
+    a=infer_b2(packet,view,first,constrain_output=True)
+    b=infer_b2(packet,view,second,constrain_output=True,progress_callback=snapshots.append)
+    assert first.requests == second.requests and a['diagnosis'] == b['diagnosis']
+    assert a['model_calls'] == b['model_calls'] == 1
+    assert snapshots[0]['usage']['input_tokens'] is None
+    assert snapshots[-1]['known_token_usage'] == {'input_tokens':100,'output_tokens':20}
+    assert snapshots[0]['model_responses'] == []  # Earlier snapshots cannot mutate later.
+
+
+def test_arbitrary_provider_exception_text_is_not_logged(case):
+    from faultline.model import ModelError
+    class Broken:
+        def complete(self,*args,**kwargs): raise ModelError('private-server-detail-with-key')
+    view=TelemetryView(case)
+    result=infer_b2(build_summary(view),view,Broken())
+    assert result['status']=='error' and 'private-server-detail' not in json.dumps(result)

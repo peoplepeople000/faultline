@@ -117,3 +117,39 @@ def test_strict_b2_scoring_retains_failure_rejection(scoring_inputs):
     rows[0]['status'] = 'error'
     with pytest.raises(ValueError, match='Failed'):
         score_baseline_results(rows, manifest, config)
+
+
+def test_capacity_stopped_audit_keeps_untouched_cases_and_unknown_accuracy(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    artifacts = audit_artifacts(rows)
+    for a in artifacts: a['system'] = 'B2'
+    untouched = artifacts[0]
+    untouched.update(status='not_run', model_calls=0)
+    for key in ('packet', 'raw_response', 'diagnosis'): untouched.pop(key)
+    untouched['usage'] = dict(input_tokens=0, output_tokens=0, tool_calls=0,
+                              latency_seconds=0., estimated_cost_usd=0.)
+    report = audit_baseline_outputs(artifacts, manifest, config)
+    clean = report['by_condition']['clean']
+    assert clean['n'] == 2 and clean['raw_readable'] == 1
+    assert clean['raw_top1_accuracy'] is None and clean['raw_top1_logical_bounds'] == [.5, 1.]
+    assert clean['status_counts'] == {'not_run': 1, 'ok': 1}
+    assert clean['accepted_answered'] == clean['accepted_correct_definitive'] == 1
+    assert clean['accepted_coverage_over_all'] == .5
+    with pytest.raises(ValueError, match='Failed'):
+        score_baseline_results(artifacts, manifest, config)
+
+
+def test_raw_and_validated_answers_stay_distinct_and_held_out_is_labeled(scoring_inputs):
+    rows, manifest, config = copy.deepcopy(scoring_inputs)
+    for c in manifest['cases']: c.update(split='held_out', pilot=False)
+    manifest.pop('manifest_sha256')
+    manifest['manifest_sha256'] = digest(json.dumps(manifest, sort_keys=True))
+    for r in rows: r['manifest_sha256'] = manifest['manifest_sha256']
+    artifacts = audit_artifacts(rows)
+    artifacts[1]['status'] = 'error'  # Wrong raw answer is rejected by the app.
+    report = audit_b1_outputs(artifacts, manifest, config, selection='held_out')
+    missing = report['by_condition']['missing_logs']
+    assert missing['raw_wrong_definitive'] == 2 and missing['accepted_wrong_definitive'] == 1
+    assert missing['accepted_unsafe_rate_over_all'] == .5
+    assert any('held_out' in text for text in report['interpretation'])
+    assert not any('Development only' in text for text in report['interpretation'])

@@ -128,7 +128,9 @@ faultline b2 --selection pilot --output outputs/b2-preview-new
 bash scripts/run_b2_luna_pilot.sh outputs/b2-luna-pilot-new
 ```
 
-Use a new output directory. The execution recipe uses the existing
+Use a new output directory for a new run. An existing durable B2 run can be
+continued with the same command and `--resume`, subject to the rules below.
+The execution recipe uses the existing
 `OPENAI_API_KEY`, never prints it, and records explicit pricing as a simple token
 estimate rather than an invoice. If an automation shell reads stale credentials,
 run from the interactive shell in which the key has been verified.
@@ -139,6 +141,55 @@ recorded. For Luna Chat Completions tools, effort must be `none`; other efforts
 are rejected for B2 execution. Official references:
 [Luna compatibility](https://developers.openai.com/api/docs/models/gpt-6-luna) and
 [function calling](https://developers.openai.com/api/docs/guides/function-calling).
+
+## Durable batches and rate-limit stops
+
+The held-out preparation branch adds operational policy `b2-durable-batch-v1`.
+It does not change the diagnostic prompt, numerical budgets, tools, model
+settings or final-output validation. Checkpoint I/O adds runtime overhead, so
+end-to-end latency should not be assumed identical to the earlier pilot.
+
+- Before each model request, save its intent, request hash and request counter.
+  Save the raw reply as soon as it arrives, then validated usage and each delivered
+  tool result. Atomic replacement prevents a failed write from truncating the
+  previous checkpoint. It cannot guarantee receipt of an API response lost during
+  a crash or network failure.
+- Each `r_*.json` is the latest full case record; `progress.json` records current
+  case, status counts, request counters and any cooldown deadline. `results.jsonl`
+  is a compact snapshot at case boundaries and orderly interruption. Inspect the
+  per-case file/progress for finer-grained state during a model investigation.
+- HTTP 429 stops new cases immediately, preserves the error as a failure, and
+  marks untouched cases `not_run`. The cooldown uses numeric `Retry-After`, or
+  60 seconds if unavailable. Only fixed HTTP/code/category fields and a numeric
+  delay are retained; arbitrary provider error text is not copied into diagnostics.
+  A cooldown is a minimum delay, not a guarantee that quota or billing is restored.
+- There are **zero automatic retries**. After resolving capacity and waiting for
+  the saved deadline, repeat the identical command, directory and settings with
+  `--resume`. Frozen configuration, implementation hashes and prepared receipts
+  are checked before any new model call. Preview cannot be converted into execute
+  in place; use a fresh directory for actual inference.
+- Resume starts only untouched cases. Completed or failed cases are never
+  resampled. A pending case with saved request intent is archived under
+  `interrupted/` and finalized as `InterruptedInvestigation`, retaining the raw
+  checkpoint and unknown total usage. A pending case with zero request intents
+  can safely start. Even a crash just before the network call counts conservatively
+  as started: `actual_request_attempts` counts persisted request intents and is
+  not proof that the provider received or billed every request.
+- Terminal records are sealed under `completed/<run_id>/<sha256>.json`; resume
+  validates them and rejects changes to frozen outputs or caches. Missing final
+  case/cache files can be rebuilt from an intact sealed original without API
+  calls. A process lock prevents two runners from sharing the same output folder.
+
+Errors stay in the original 180-observation denominator. Total tokens/cost are unknown
+when an in-flight request's usage is unavailable; known partial counts remain
+separate. Successful B2 cases still emit the existing B3 cache contract. Errors,
+pending and not-run cases do not emit usable caches and can prevent strict paired
+scoring. Do not silently exclude them or reinterpret an infrastructure failure as
+an abstention. No B3 retry/source-ablation policy is added by this B2 change.
+
+Fixture tests cover 429 stop/cooldown/resume, missing Retry-After, interruption,
+atomic-write failure, immutable records, cache recovery/tampering, changed settings
+and concurrent access. These are offline tests, not live provider-capacity tests.
 
 ## B3 handoff
 

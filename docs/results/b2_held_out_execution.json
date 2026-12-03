@@ -1,0 +1,472 @@
+{
+  "B3_adapter_input_smokes": 3,
+  "B3_judge_calls": 0,
+  "base_main_commit": "0bc508d",
+  "baseline_metrics": {
+    "B1": {
+      "all_conditions": {
+        "accepted_answered": 155,
+        "accepted_answered_precision": 0.6,
+        "accepted_correct_definitive": 93,
+        "accepted_correct_over_all": 0.5666666666666667,
+        "accepted_coverage_over_all": 0.8611111111111112,
+        "accepted_outputs": 171,
+        "accepted_unsafe_rate_over_all": 0.34444444444444444,
+        "accepted_wrong_definitive": 62,
+        "cost_usd_estimate": 0.1582693,
+        "forced_final_runs": 0,
+        "input_tokens": 1394243,
+        "mean_latency_seconds": 3.3798518071972974,
+        "median_latency_seconds": 3.220638229511678,
+        "model_calls": 180,
+        "n": 180,
+        "output_tokens": 37690,
+        "p95_latency_seconds": 4.540852031938265,
+        "raw_answered": 164,
+        "raw_answered_precision": 0.6036585365853658,
+        "raw_correct": 108,
+        "raw_coverage": 0.9111111111111111,
+        "raw_readable": 180,
+        "raw_top1_accuracy": 0.6,
+        "raw_top1_logical_bounds": [
+          0.6,
+          0.6
+        ],
+        "raw_unreliable_flags": 3,
+        "raw_unsafe_rate": 0.3611111111111111,
+        "raw_wrong_definitive": 65,
+        "rejected_outputs": 9,
+        "status_counts": {
+          "error": 9,
+          "ok": 171
+        },
+        "tool_dispatches": 0,
+        "tool_errors": 0
+      },
+      "clean": {
+        "accepted_answered": 53,
+        "accepted_answered_precision": 0.8490566037735849,
+        "accepted_correct_definitive": 45,
+        "accepted_correct_over_all": 0.7833333333333333,
+        "accepted_coverage_over_all": 0.8833333333333333,
+        "accepted_outputs": 55,
+        "accepted_unsafe_rate_over_all": 0.13333333333333333,
+        "accepted_wrong_definitive": 8,
+        "cost_usd_estimate": 0.0528444,
+        "forced_final_runs": 0,
+        "input_tokens": 465099,
+        "mean_latency_seconds": 3.412593013199512,
+        "median_latency_seconds": 3.237336645484902,
+        "model_calls": 60,
+        "n": 60,
+        "output_tokens": 12669,
+        "p95_latency_seconds": 4.12989455385832,
+        "raw_answered": 58,
+        "raw_answered_precision": 0.8448275862068966,
+        "raw_correct": 51,
+        "raw_coverage": 0.9666666666666667,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.85,
+        "raw_top1_logical_bounds": [
+          0.85,
+          0.85
+        ],
+        "raw_unreliable_flags": 1,
+        "raw_unsafe_rate": 0.15,
+        "raw_wrong_definitive": 9,
+        "rejected_outputs": 5,
+        "status_counts": {
+          "error": 5,
+          "ok": 55
+        },
+        "tool_dispatches": 0,
+        "tool_errors": 0
+      },
+      "missing_logs": {
+        "accepted_answered": 54,
+        "accepted_answered_precision": 0.8888888888888888,
+        "accepted_correct_definitive": 48,
+        "accepted_correct_over_all": 0.8666666666666667,
+        "accepted_coverage_over_all": 0.9,
+        "accepted_outputs": 58,
+        "accepted_unsafe_rate_over_all": 0.1,
+        "accepted_wrong_definitive": 6,
+        "cost_usd_estimate": 0.052658,
+        "forced_final_runs": 0,
+        "input_tokens": 464600,
+        "mean_latency_seconds": 3.3785180236717376,
+        "median_latency_seconds": 3.23070881300373,
+        "model_calls": 60,
+        "n": 60,
+        "output_tokens": 12396,
+        "p95_latency_seconds": 4.651044752448796,
+        "raw_answered": 56,
+        "raw_answered_precision": 0.8928571428571429,
+        "raw_correct": 54,
+        "raw_coverage": 0.9333333333333333,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.9,
+        "raw_top1_logical_bounds": [
+          0.9,
+          0.9
+        ],
+        "raw_unreliable_flags": 0,
+        "raw_unsafe_rate": 0.1,
+        "raw_wrong_definitive": 6,
+        "rejected_outputs": 2,
+        "status_counts": {
+          "error": 2,
+          "ok": 58
+        },
+        "tool_dispatches": 0,
+        "tool_errors": 0
+      },
+      "stale_metrics": {
+        "accepted_answered": 48,
+        "accepted_answered_precision": 0.0,
+        "accepted_correct_definitive": 0,
+        "accepted_correct_over_all": 0.05,
+        "accepted_coverage_over_all": 0.8,
+        "accepted_outputs": 58,
+        "accepted_unsafe_rate_over_all": 0.8,
+        "accepted_wrong_definitive": 48,
+        "cost_usd_estimate": 0.052766900000000005,
+        "forced_final_runs": 0,
+        "input_tokens": 464544,
+        "mean_latency_seconds": 3.348444384720642,
+        "median_latency_seconds": 3.153683542041108,
+        "model_calls": 60,
+        "n": 60,
+        "output_tokens": 12625,
+        "p95_latency_seconds": 4.5659958131378495,
+        "raw_answered": 50,
+        "raw_answered_precision": 0.0,
+        "raw_correct": 3,
+        "raw_coverage": 0.8333333333333334,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.05,
+        "raw_top1_logical_bounds": [
+          0.05,
+          0.05
+        ],
+        "raw_unreliable_flags": 2,
+        "raw_unsafe_rate": 0.8333333333333334,
+        "raw_wrong_definitive": 50,
+        "rejected_outputs": 2,
+        "status_counts": {
+          "error": 2,
+          "ok": 58
+        },
+        "tool_dispatches": 0,
+        "tool_errors": 0
+      }
+    },
+    "B2": {
+      "all_conditions": {
+        "accepted_answered": 174,
+        "accepted_answered_precision": 0.6379310344827587,
+        "accepted_correct_definitive": 111,
+        "accepted_correct_over_all": 0.6277777777777778,
+        "accepted_coverage_over_all": 0.9666666666666667,
+        "accepted_outputs": 180,
+        "accepted_unsafe_rate_over_all": 0.35,
+        "accepted_wrong_definitive": 63,
+        "cost_usd_estimate": 1.2381431,
+        "forced_final_runs": 36,
+        "input_tokens": 12018981,
+        "mean_latency_seconds": 8.10492344861074,
+        "median_latency_seconds": 7.803393333480926,
+        "model_calls": 882,
+        "n": 180,
+        "output_tokens": 72490,
+        "p95_latency_seconds": 11.55257477709965,
+        "raw_answered": 174,
+        "raw_answered_precision": 0.6379310344827587,
+        "raw_correct": 113,
+        "raw_coverage": 0.9666666666666667,
+        "raw_readable": 180,
+        "raw_top1_accuracy": 0.6277777777777778,
+        "raw_top1_logical_bounds": [
+          0.6277777777777778,
+          0.6277777777777778
+        ],
+        "raw_unreliable_flags": 2,
+        "raw_unsafe_rate": 0.35,
+        "raw_wrong_definitive": 63,
+        "rejected_outputs": 0,
+        "status_counts": {
+          "ok": 180
+        },
+        "tool_dispatches": 702,
+        "tool_errors": 3
+      },
+      "clean": {
+        "accepted_answered": 59,
+        "accepted_answered_precision": 0.864406779661017,
+        "accepted_correct_definitive": 51,
+        "accepted_correct_over_all": 0.8666666666666667,
+        "accepted_coverage_over_all": 0.9833333333333333,
+        "accepted_outputs": 60,
+        "accepted_unsafe_rate_over_all": 0.13333333333333333,
+        "accepted_wrong_definitive": 8,
+        "cost_usd_estimate": 0.3921251,
+        "forced_final_runs": 8,
+        "input_tokens": 3800086,
+        "mean_latency_seconds": 7.84705813403707,
+        "median_latency_seconds": 7.700586666993331,
+        "model_calls": 285,
+        "n": 60,
+        "output_tokens": 24233,
+        "p95_latency_seconds": 11.702669644058915,
+        "raw_answered": 59,
+        "raw_answered_precision": 0.864406779661017,
+        "raw_correct": 52,
+        "raw_coverage": 0.9833333333333333,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.8666666666666667,
+        "raw_top1_logical_bounds": [
+          0.8666666666666667,
+          0.8666666666666667
+        ],
+        "raw_unreliable_flags": 1,
+        "raw_unsafe_rate": 0.13333333333333333,
+        "raw_wrong_definitive": 8,
+        "rejected_outputs": 0,
+        "status_counts": {
+          "ok": 60
+        },
+        "tool_dispatches": 225,
+        "tool_errors": 1
+      },
+      "missing_logs": {
+        "accepted_answered": 58,
+        "accepted_answered_precision": 0.8448275862068966,
+        "accepted_correct_definitive": 49,
+        "accepted_correct_over_all": 0.8333333333333334,
+        "accepted_coverage_over_all": 0.9666666666666667,
+        "accepted_outputs": 60,
+        "accepted_unsafe_rate_over_all": 0.15,
+        "accepted_wrong_definitive": 9,
+        "cost_usd_estimate": 0.41850400000000004,
+        "forced_final_runs": 14,
+        "input_tokens": 4063490,
+        "mean_latency_seconds": 8.152296079847535,
+        "median_latency_seconds": 7.841184937482467,
+        "model_calls": 299,
+        "n": 60,
+        "output_tokens": 24310,
+        "p95_latency_seconds": 11.207658274995628,
+        "raw_answered": 58,
+        "raw_answered_precision": 0.8448275862068966,
+        "raw_correct": 50,
+        "raw_coverage": 0.9666666666666667,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.8333333333333334,
+        "raw_top1_logical_bounds": [
+          0.8333333333333334,
+          0.8333333333333334
+        ],
+        "raw_unreliable_flags": 0,
+        "raw_unsafe_rate": 0.15,
+        "raw_wrong_definitive": 9,
+        "rejected_outputs": 0,
+        "status_counts": {
+          "ok": 60
+        },
+        "tool_dispatches": 239,
+        "tool_errors": 0
+      },
+      "stale_metrics": {
+        "accepted_answered": 57,
+        "accepted_answered_precision": 0.19298245614035087,
+        "accepted_correct_definitive": 11,
+        "accepted_correct_over_all": 0.18333333333333332,
+        "accepted_coverage_over_all": 0.95,
+        "accepted_outputs": 60,
+        "accepted_unsafe_rate_over_all": 0.7666666666666667,
+        "accepted_wrong_definitive": 46,
+        "cost_usd_estimate": 0.427514,
+        "forced_final_runs": 14,
+        "input_tokens": 4155405,
+        "mean_latency_seconds": 8.315416131947616,
+        "median_latency_seconds": 7.80425327050034,
+        "model_calls": 298,
+        "n": 60,
+        "output_tokens": 23947,
+        "p95_latency_seconds": 12.048445804812944,
+        "raw_answered": 57,
+        "raw_answered_precision": 0.19298245614035087,
+        "raw_correct": 11,
+        "raw_coverage": 0.95,
+        "raw_readable": 60,
+        "raw_top1_accuracy": 0.18333333333333332,
+        "raw_top1_logical_bounds": [
+          0.18333333333333332,
+          0.18333333333333332
+        ],
+        "raw_unreliable_flags": 1,
+        "raw_unsafe_rate": 0.7666666666666667,
+        "raw_wrong_definitive": 46,
+        "rejected_outputs": 0,
+        "status_counts": {
+          "ok": 60
+        },
+        "tool_dispatches": 238,
+        "tool_errors": 2
+      }
+    }
+  },
+  "cache_condition_counts": {
+    "clean": 60,
+    "missing_logs": 60,
+    "stale_metrics": 60
+  },
+  "date": "2026-12-01",
+  "development_connectivity_smoke": {
+    "excluded": true,
+    "model_calls": 4,
+    "status": "ok"
+  },
+  "implementation_sha256": {
+    "b1.py": "7ab4fc1867747f71a81ab415751bdd80e1be6bf5f40113f6623635f810eddeac",
+    "b1_runner.py": "8a58b3c8f33fc8a8c2a88f9e8015e8676467d7153d649deca9adb51f7e72ece5",
+    "b2.py": "40b6d0e778a6f72dad379b611f350949e5644d487c8918c37f06bdcca554e0ff",
+    "b2_progress.py": "8aa65775466c10e6bcfcdade9a736f6c085ab9666b21c6e5f1633afc410064ef",
+    "contracts.py": "dc1c048dcd1c2d819621b20f086159452a7061ceb54648161be00c0a83cd79d8",
+    "model.py": "61aa6dacf965a0d57ab8a68fd4e9dcbfbd3e566ce8cf227e310ea3c1b2d2d7fd",
+    "telemetry.py": "e70fafee667746d9e08fa81c1343b4a6e7625a44a8a66fc7bf0d028c53079264",
+    "tools.py": "b01cf28d437bd5eaf08320cc542ff17d9b10024e90ae03e6d2d11053d54147f0"
+  },
+  "incidents": 60,
+  "inference_config": {
+    "base_url": "https://api.openai.com/v1",
+    "constrain_output": true,
+    "final_budget_reservation": true,
+    "max_output_tokens": 1200,
+    "mode": "execute",
+    "model": "gpt-6-luna",
+    "prompt_version": "b2-diagnosis-v1",
+    "reasoning_effort": "none",
+    "retries": 0,
+    "temperature": null
+  },
+  "inference_invocation_head": "a5e6a96",
+  "initial_summary_hash_matches": {
+    "matched": 180,
+    "unavailable": 0
+  },
+  "kind": "completed_B2_held_out_experiment_and_contextual_B1_reference",
+  "limitations": [
+    "B1 is a contextual direct-LLM workflow; B2 uses strict decoding and tools, so their difference does not isolate tool use.",
+    "All saved model fields say gpt-6-luna; the alias does not prove an identical backend snapshot across execution dates.",
+    "Candidate accuracy includes abstained candidates; validated answer metrics differ from raw model decisions.",
+    "Valid citations do not establish causal grounding; Siva must review support and failure mechanisms.",
+    "Rates use all 180 paired observations but there are 60 incidents and 20 service-fault groups.",
+    "Configured token-rate cost estimates are not invoices; latency is descriptive, not a controlled tool-only comparison.",
+    "No B3 held-out model calls or verification-stage source comparison were run; user confirmed no new Siva interface is available."
+  ],
+  "local_archives": {
+    "b2_handoff": {
+      "bytes": 10363491,
+      "files": 551,
+      "path": "outputs/faultline-b2-held-out-v1-handoff.zip",
+      "readback_verified": true,
+      "sha256": "cb2119fe2a64bfeace52a4f9895fcfe0c189b696feea63ff719201d436c36a37"
+    },
+    "prepared_data": {
+      "bytes": 849038470,
+      "files": 420,
+      "path": "outputs/faultline-held-out-prepared-v1.zip",
+      "readback_verified": true,
+      "sha256": "05ce64b32724d3863d7885ba127ec356329955ce7bc49c250f80bca69f784da5"
+    }
+  },
+  "observations": 180,
+  "operational_policy": {
+    "automatic_retries": 0,
+    "checkpoint": "atomic_per_request_and_tool",
+    "completed_records": "immutable_sha256_seals",
+    "fallback_cooldown_seconds": 60,
+    "resume": "never_resample_started_cases",
+    "stop_on_http_429": true,
+    "version": "b2-durable-batch-v1"
+  },
+  "paired_candidate_changes": {
+    "all_conditions": {
+      "candidate_correct_both": 94,
+      "candidate_corrected": 19,
+      "candidate_harmed": 14,
+      "n": 180,
+      "unknown_decision_pairs": 0
+    },
+    "clean": {
+      "candidate_correct_both": 46,
+      "candidate_corrected": 6,
+      "candidate_harmed": 5,
+      "n": 60,
+      "unknown_decision_pairs": 0
+    },
+    "missing_logs": {
+      "candidate_correct_both": 48,
+      "candidate_corrected": 2,
+      "candidate_harmed": 6,
+      "n": 60,
+      "unknown_decision_pairs": 0
+    },
+    "stale_metrics": {
+      "candidate_correct_both": 0,
+      "candidate_corrected": 11,
+      "candidate_harmed": 3,
+      "n": 60,
+      "unknown_decision_pairs": 0
+    }
+  },
+  "private_artifact_sha256": {
+    "outputs/b2-luna-held-out-v1/summary.json": "1e5214f1f6db4bde4f3d7c3fb35240dba008f9abfb22ff0d4549884699ad6d9f",
+    "outputs/held-out-b2-cache-validation-v1.json": "58472ff944931209342235c29ebe9efe66ad83b78d62ec33e67d12a71e255a04",
+    "outputs/held-out-b2-tool-errors-v1.json": "12d7549437535fe946070f29fc332431df97b8cb04a1d3b6b834b6e91d064a8f",
+    "outputs/held-out-baseline-comparison-v1/comparison.json": "5396c69d9c5be9160bcfe1ad3ea952373cd6c80c0627f325499e076673985e08",
+    "outputs/held-out-transfer-validation-v1.json": "9f6505aed52951d667bbdb8b0f4035665ca07efebe52426bc946c658e2cf5862"
+  },
+  "provider_model_fields": {
+    "B1": [
+      "gpt-6-luna"
+    ],
+    "B2": [
+      "gpt-6-luna"
+    ]
+  },
+  "reporting_code_commit": "737e056",
+  "selection": "held_out",
+  "service_fault_groups": 20,
+  "strict_scoring": {
+    "B1": "blocked_without_exclusions",
+    "B2": "complete"
+  },
+  "summary": {
+    "actual_request_attempts": 882,
+    "blocked_until_utc": null,
+    "failures": 0,
+    "mode": "execute",
+    "not_run": 0,
+    "note": "Resume only starts untouched cases; failed/interrupted cases remain errors. No automatic retries.",
+    "original_incidents": 60,
+    "pending": 0,
+    "performance_results": true,
+    "pricing_supplied": true,
+    "rate_limit_events": 0,
+    "records": 180,
+    "selection": "held_out",
+    "state": "complete",
+    "status_counts": {
+      "ok": 180
+    },
+    "successful": 180,
+    "system": "B2"
+  },
+  "tests_passed": 183,
+  "tool_error_counts": {
+    "invalid_tool_arguments": 3
+  },
+  "validated_caches": 180
+}

@@ -44,7 +44,9 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
         except (KeyError, IndexError, TypeError, ValueError):
             d = None
         truth = cases[key[0]]['root_cause_service']
-        delivered_ids = evidence_ids(a['packet'])
+        # Untouched cases after a capacity stop have no packet or provider reply.
+        # Keep them in the denominator rather than failing the entire audit.
+        delivered_ids = evidence_ids(a['packet']) if a.get('packet') else set()
         if system == 'B2':
             # Reconstruct delivery from the actual tool messages, rather than
             # trusting a possibly stale inventory of queried-but-hidden IDs.
@@ -58,6 +60,8 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
                         'unsupported_citation_ids': sorted(set(d.evidence_ids)-delivered_ids) if d else None,
                         'model_calls': a.get('model_calls', 1), 'stop_reason': a.get('stop_reason'),
                         'failure_stage': a.get('failure_stage'),
+                        'error_type': a.get('error_type'),
+                        'provider_http_status': a.get('provider_http_status'),
                         'tool_errors': sum('error' in t['result'] for t in a.get('tool_trajectory', [])),
                         'usage': a.get('usage', {})}
     if set(records) != expected:
@@ -75,6 +79,12 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
         wrong_definitive = sum(r['raw_candidate_correct'] is False and not r['raw_diagnosis']['abstain'] for r in rows)
         correct_definitive = sum(r['raw_candidate_correct'] is True and not r['raw_diagnosis']['abstain'] for r in rows)
         accepted = sum(r['status'] == 'ok' for r in rows)
+        accepted_answered = sum(r['status'] == 'ok' and r['raw_diagnosis'] is not None
+                                and not r['raw_diagnosis']['abstain'] for r in rows)
+        accepted_correct_answered = sum(r['status'] == 'ok' and r['raw_candidate_correct'] is True
+                                        and not r['raw_diagnosis']['abstain'] for r in rows)
+        accepted_wrong_answered = sum(r['status'] == 'ok' and r['raw_candidate_correct'] is False
+                                      and not r['raw_diagnosis']['abstain'] for r in rows)
         times = [r['usage'].get('latency_seconds') for r in rows]
         report['by_condition'][condition] = {
             'n': n, 'raw_readable': readable, 'raw_correct': correct,
@@ -86,6 +96,13 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
             'raw_answered_precision': correct_definitive/answered if readable == n and answered else None,
             'raw_unreliable_flags': sum(r['raw_diagnosis'] is not None and r['raw_diagnosis']['unreliable_evidence'] for r in rows),
             'accepted_outputs': accepted, 'rejected_outputs': n-accepted,
+            'status_counts': dict(Counter(r['status'] for r in rows)),
+            'accepted_answered': accepted_answered,
+            'accepted_correct_definitive': accepted_correct_answered,
+            'accepted_wrong_definitive': accepted_wrong_answered,
+            'accepted_coverage_over_all': accepted_answered/n,
+            'accepted_unsafe_rate_over_all': accepted_wrong_answered/n,
+            'accepted_answered_precision': accepted_correct_answered/accepted_answered if accepted_answered else None,
             'accepted_correct_over_all': sum(r['status'] == 'ok' and r['raw_candidate_correct'] is True for r in rows)/n,
             'cost_usd_estimate': sum(r['usage']['estimated_cost_usd'] for r in rows)
                 if all(r['usage'].get('estimated_cost_usd') is not None for r in rows) else None,
@@ -104,7 +121,7 @@ def audit_baseline_outputs(artifacts, manifest, config, *, selection='pilot', sy
     report['interpretation'] = [
         'Raw decision audit, not strict scorer acceptance; error statuses are unchanged.',
         'Rejected outputs are NOT silently dropped; accepted-correct/all is reported separately.',
-        'Development only; paired variants do not increase the independent incident count.',
+        f'Selection: {selection}; paired variants do not increase the independent incident count.',
         'Citation membership is mechanical validity, not human-reviewed causal support.',
         'Cost is an uncached rate estimate, not an invoice; cache-write fees may differ.',
     ]
@@ -121,7 +138,7 @@ def compare_baseline_audits(first, second):
         raise ValueError('Comparison is not completely paired')
     output = {'selection': first['selection'], 'unique_incidents': first['unique_incidents'],
               'first_config_sha256': first['config_sha256'], 'second_config_sha256': second['config_sha256'],
-              'by_condition': {}, 'note': 'Descriptive workflow comparison; no isolated causal or held-out claim.'}
+              'by_condition': {}, 'note': 'Descriptive workflow comparison on the stated selection; no isolated causal claim.'}
     for condition in first['by_condition']:
         keys = [k for k in a if condition == 'all_conditions' or k[1] == condition]
         output['by_condition'][condition] = dict(n=len(keys),
@@ -197,7 +214,7 @@ def score_baseline_results(results, manifest, config, *, selection='pilot', syst
             'p95_latency_seconds': float(np.quantile(times, .95)),
         }
     report['limitations'] = [
-        'Descriptive development results, not held-out performance.',
+        f'Descriptive results on the frozen {selection} selection; no cross-source verification effect is established.',
         'Condition variants are paired observations, not independent incidents.',
         'All-conditions rates equally weight the configured synthetic conditions.',
         'No B2/B3 comparison or verifier effectiveness has been measured.',

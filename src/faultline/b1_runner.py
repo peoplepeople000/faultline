@@ -10,7 +10,7 @@ from .common import digest, sha256_file, write_json
 from .experiment import select_cases, run_plan
 from .model import ChatClient
 from .telemetry import TelemetryView
-from .b2 import infer_b2, initial_messages, DEFAULT_BUDGETS, PROMPT_VERSION as B2_PROMPT_VERSION
+from .b2 import DEFAULT_BUDGETS, PROMPT_VERSION as B2_PROMPT_VERSION
 from .tools import TOOL_SCHEMAS, TOOLS_VERSION
 
 
@@ -18,9 +18,11 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
            execute=False, client=None, model=None, base_url='https://api.openai.com/v1',
            temperature=None, reasoning_effort=None, max_bytes=24000, records_per_source=2,
            max_output_tokens=1200, input_rate=None, output_rate=None, system='B1', agent_options=None,
-           constrain_output=False):
+           constrain_output=False, resume=False):
     if system not in ('B1', 'B2'):
         raise ValueError('Unsupported baseline system')
+    if resume and system != 'B2':
+        raise ValueError('Resume is supported only for durable B2 batches')
     budgets = {**DEFAULT_BUDGETS, **(agent_options or {})}
     if set(budgets) != set(DEFAULT_BUDGETS) or any(type(v) is not int or v < 1 for v in budgets.values()):
         raise ValueError('Invalid B2 budgets')
@@ -60,7 +62,9 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
                            'prompt_version': PROMPT_VERSION if system == 'B1' else B2_PROMPT_VERSION,
                            'mode': 'execute' if execute else 'preview'}
     if system == 'B2':
+        from .b2_progress import POLICY, run_batch
         config['b2_budgets'] = budgets
+        config['b2_execution'] = copy.deepcopy(POLICY)
         config['tools_version'] = TOOLS_VERSION
         config['inference']['constrain_output'] = constrain_output
         config['inference']['final_budget_reservation'] = True
@@ -73,8 +77,11 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
                                        for name in ('b1.py', 'b1_runner.py', 'model.py', 'telemetry.py', 'contracts.py')}
     if system == 'B2':
         config['implementation_sha256'].update({name: sha256_file(Path(__file__).with_name(name))
-                                                for name in ('b2.py', 'tools.py')})
+                                                for name in ('b2.py', 'tools.py', 'b2_progress.py')})
     plan = run_plan(manifest, config, selection)
+    if system == 'B2':
+        return run_batch(config=config, plan=plan, prepared=prepared, output=output,
+                         selection=selection, execute=execute, client=client, resume=resume)
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / 'config.json', config)
     write_json(output / 'plan.json', plan)
@@ -90,18 +97,14 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
             try:
                 view = TelemetryView.open(prepared / 'evidence' / run['incident_id'], run['condition'])
                 packet = build_summary(view, max_bytes=max_bytes, records_per_source=records_per_source)
-                artifact.update({'packet': packet, 'messages': messages_for(packet) if system == 'B1' else initial_messages(packet),
+                artifact.update({'packet': packet, 'messages': messages_for(packet),
                                  'summary_sha256': digest(serialize(packet)), 'status': 'pending'})
-                if system == 'B2':
-                    artifact['tool_schemas'] = TOOL_SCHEMAS
                 write_json(path, artifact)  # Preserve intent if interrupted during the API call.
                 if execute:
-                    inference = infer_b1(packet, client, max_output_tokens=max_output_tokens) if system == 'B1' else infer_b2(
-                        packet, view, client, max_output_tokens=max_output_tokens,
-                        constrain_output=constrain_output, **budgets)
+                    inference = infer_b1(packet, client, max_output_tokens=max_output_tokens)
                     artifact.update(inference)
                     usage = artifact['usage']
-                    artifact['api_latency_seconds' if system == 'B1' else 'agent_latency_seconds'] = usage['latency_seconds']
+                    artifact['api_latency_seconds'] = usage['latency_seconds']
                     usage['latency_seconds'] = perf_counter() - start
                     if input_rate is not None and all(usage[k] is not None for k in ('input_tokens', 'output_tokens')):
                         usage['estimated_cost_usd'] = (usage['input_tokens']*input_rate + usage['output_tokens']*output_rate)/1e6
@@ -113,21 +116,6 @@ def run_baseline(*, prepared, manifest, source_config, output, selection='pilot'
                 del view
             failures += artifact['status'] == 'error'
             write_json(path, artifact)
-            if system == 'B2' and artifact['status'] == 'ok':
-                # An invalid output must never masquerade as a reusable initial
-                # diagnosis. B3 receives a pointer to this exact transcript/view.
-                receipt = prepared/'private'/(run['incident_id']+'.json')
-                write_json(output/'b2_cache'/(run['run_id']+'.json'), {
-                    'schema_version': 1, 'b2_run_id': run['run_id'], 'system': 'B2',
-                    'manifest_sha256': plan['manifest_sha256'], 'config_sha256': plan['config_sha256'],
-                    'view_ref': {'incident_id': run['incident_id'], 'condition': run['condition'],
-                                 'prepared_config_sha256': source_hash, 'receipt_sha256': sha256_file(receipt)},
-                    'diagnosis': artifact['diagnosis'], 'usage': artifact['usage'],
-                    'source_artifact': path.name, 'source_artifact_sha256': sha256_file(path),
-                    'transcript_sha256': artifact['transcript_sha256'],
-                    'visible_evidence_ids': artifact['visible_evidence_ids'],
-                    'inference_config': config['inference'],
-                })
             stream.write(serialize({k: v for k, v in artifact.items()
                                     if k not in ('packet', 'messages', 'raw_response', 'tool_schemas',
                                                  'model_responses', 'tool_trajectory')}) + '\n')
@@ -154,7 +142,9 @@ def add_parser(sub, *, system='B1'):
     p.add_argument('--prepared', type=Path, default=Path('data/prepared'))
     p.add_argument('--manifest', type=Path, default=Path('manifests/cases.json'))
     p.add_argument('--config', type=Path, default=Path('configs/pilot.json'))
-    p.add_argument('--output', type=Path, required=True, help='New directory; never overwritten')
+    p.add_argument('--output', type=Path, required=True,
+                   help='New directory, or the same batch with --resume' if system == 'B2'
+                   else 'New directory; never overwritten')
     p.add_argument('--selection', choices=['pilot', 'development', 'held_out'], default='pilot')
     p.add_argument('--execute', action='store_true', help='Actually send telemetry to the configured API')
     p.add_argument('--model', default='gpt-6-luna')
@@ -168,6 +158,7 @@ def add_parser(sub, *, system='B1'):
     p.add_argument('--input-usd-per-million', type=float)
     p.add_argument('--output-usd-per-million', type=float)
     if system == 'B2':
+        p.add_argument('--resume', action='store_true', help='Continue untouched cases in an unchanged B2 batch; never retry started cases')
         p.add_argument('--constrain-output', action='store_true', help='Constrain service and citation IDs using a strict JSON schema')
         for name, default in DEFAULT_BUDGETS.items():
             p.add_argument('--'+name.replace('_', '-'), type=int, default=default)
@@ -185,7 +176,7 @@ def from_args(a):
                             base_url=a.base_url, temperature=a.temperature, reasoning_effort=effort)
     runner = run_b2 if a.command == 'b2' else run_b1
     extra = {'agent_options': {name: getattr(a, name) for name in DEFAULT_BUDGETS},
-             'constrain_output': a.constrain_output} if a.command == 'b2' else {}
+             'constrain_output': a.constrain_output, 'resume': getattr(a, 'resume', False)} if a.command == 'b2' else {}
     return runner(prepared=a.prepared, manifest=json.loads(a.manifest.read_text()),
                   source_config=json.loads(a.config.read_text()), output=a.output, selection=a.selection,
                   execute=a.execute, client=client, model=a.model, base_url=a.base_url,

@@ -1,0 +1,36 @@
+{
+  "all_entries_readback_verified": true,
+  "analysis_status": "posthoc_supplement_separate_from_original_primary",
+  "archive_entries_including_transfer_manifest": 2610,
+  "archived_readme_status": "immutable pre-transfer snapshot; live Drive README is current",
+  "branch": "feat/b3-source-comparison",
+  "branch_pushed": true,
+  "bytes": 24479227,
+  "date": "2026-12-01",
+  "delivery_date": "2026-12-02",
+  "delivery_status": "uploaded_branch_pushed_ready_for_user_to_send_handoff",
+  "drive": {
+    "folder_id": "1cIfQMaMdZGxmyU2kPX-HIxpHnSLSDXIv",
+    "id": "1sOKIu6SNcZsHxw7hur7G1Ldc0w0r545B",
+    "name_size_folder_membership_verified": true,
+    "remote_content_checksum_verified": false,
+    "url": "https://drive.google.com/file/d/1sOKIu6SNcZsHxw7hur7G1Ldc0w0r545B/view"
+  },
+  "files": 2609,
+  "files_definition": "payload files; excludes the transfer manifest itself",
+  "kind": "verified_delivered_primary_plus_recovery_bundle",
+  "new_Drive_uploads": 1,
+  "new_calls": 4,
+  "path": "outputs/FAULTLINE_COMPLETED_EXPERIMENTS_v2.zip",
+  "primary_archive_v1_unchanged": true,
+  "primary_errors": 2,
+  "primary_valid_outputs": 358,
+  "secondary_valid_outputs": {
+    "full_source": 180,
+    "metrics_only": 180
+  },
+  "sha256": "32af89a9f94e3498889c9516bad8bd7bc4b52c4f9321dc7cc97085c24f2bdced",
+  "teammate_messages_sent": 0,
+  "tests_passed": 215,
+  "total_held_out_judge_calls": 364
+}

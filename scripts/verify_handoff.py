@@ -15,7 +15,7 @@ from faultline.perturb import perturb
 from faultline.telemetry import TelemetryView
 
 p=argparse.ArgumentParser()
-p.add_argument('--selection', choices=['pilot','all'], default='all')
+p.add_argument('--selection', choices=['pilot','development','held_out','all'], default='all')
 p.add_argument('--raw', type=Path, default=Path('data/raw'))
 p.add_argument('--prepared', type=Path, default=Path('data/prepared'))
 p.add_argument('--output', type=Path, default=Path('outputs/handoff_validation.json'))
